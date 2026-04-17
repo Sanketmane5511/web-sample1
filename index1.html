@@ -1,0 +1,1780 @@
+Step 1 done
+136618
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMTrade Global Exports — Premium Chemical Export</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════════
+   DESIGN TOKENS — unchanged from original
+   ════════════════════════════════════════════════════ */
+:root{
+  --navy:      #1C3738;
+  --navy-mid:  #2D4A4B;
+  --navy-li:   #3E5E5F;
+  --gold:      #C8A97E;
+  --gold-li:   #E2CDAB;
+  --gold-pale: #F6F1EA;
+  --white:     #ffffff;
+  --off-white: #FAFAFA;
+  --gray-100:  #F0F2F2;
+  --gray-200:  #D8DCDC;
+  --gray-400:  #95A0A0;
+  --gray-600:  #5C6666;
+  --text-dark: #1A2121;
+  --whatsapp:  #25d366;
+
+  --f-display: 'Montserrat', sans-serif;
+  --f-body:    'Montserrat', sans-serif;
+  --f-mono:    'Roboto Mono', monospace;
+
+  --r:   4px;
+  --rl:  12px;
+  --rxl: 20px;
+
+  --s-sm:  0 2px 8px rgba(28,55,56,.08);
+  --s-md:  0 8px 32px rgba(28,55,56,.14);
+  --s-lg:  0 24px 64px rgba(28,55,56,.22);
+  --s-gld: 0 8px 32px rgba(200,169,126,.3);
+
+  --ease: .28s cubic-bezier(.4,0,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:var(--f-body);background:var(--off-white);color:var(--text-dark);overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}ul{list-style:none;}
+button{cursor:pointer;border:none;background:none;font-family:inherit;}
+input,textarea,select{font-family:inherit;}img{display:block;max-width:100%;}
+em{font-style:normal!important;}
+
+/* ── TYPE ──────────────────────────────────────── */
+h1{font-family:var(--f-display);font-size:clamp(2.6rem,6vw,4.8rem);font-weight:700;line-height:1.12;letter-spacing:-.01em;}
+h2{font-family:var(--f-display);font-size:clamp(2rem,4vw,3.2rem);font-weight:700;line-height:1.15;}
+h3{font-family:var(--f-body);font-size:1.08rem;font-weight:600;line-height:1.35;}
+p{font-size:.97rem;line-height:1.76;color:var(--gray-600);}
+
+/* CHANGE 1: Reduced hero h1 for home, about, products pages */
+.hero-title-sm{
+  font-family:var(--f-display);
+  font-size:clamp(1.9rem,3.8vw,3rem);
+  font-weight:700;line-height:1.18;
+  letter-spacing:-.01em;
+}
+
+/* Inner page hero titles — uniform smaller elegant size */
+.pg-hero h1,.pg-hero .pg-hero-title-sm{
+  font-size:clamp(1.65rem,2.8vw,2.6rem)!important;
+  font-weight:700;line-height:1.22;letter-spacing:-.01em;
+  max-width:780px;margin:0 auto 0;
+}
+
+.pg-hero-title-sm{
+  font-family:var(--f-display);
+  font-size:clamp(1.6rem,3vw,2.4rem);
+  font-weight:700;line-height:1.2;
+  letter-spacing:-.01em;
+}
+
+/* ── UTILS ─────────────────────────────────────── */
+.c{max-width:1220px;margin:0 auto;padding:0 32px;}
+#hdr .c{max-width:1450px;padding:0 24px;}
+.pad{padding:100px 0;}.pad-sm{padding:64px 0;}.ctr{text-align:center;}
+.serif{font-family:var(--f-display);}
+.mono{font-family:var(--f-mono);}
+
+.label{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:block;}
+.divider{width:48px;height:2px;background:var(--gold);margin:18px 0 28px;}
+.divider-c{margin:18px auto 28px;}
+
+.fade-up{opacity:0;transform:translateY(36px);transition:opacity .65s ease,transform .65s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+.delay-1{transition-delay:.1s;}.delay-2{transition-delay:.2s;}
+.delay-3{transition-delay:.3s;}.delay-4{transition-delay:.4s;}
+
+/* ── BUTTONS ───────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:var(--r);font-family:var(--f-body);font-size:.9rem;font-weight:600;letter-spacing:.04em;transition:var(--ease);cursor:pointer;position:relative;overflow:hidden;}
+.btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.1);opacity:0;transition:var(--ease);}
+.btn:hover::after{opacity:1;}
+.btn-gold{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-li) 100%);color:var(--navy);box-shadow:var(--s-gld);border:1px solid var(--gold-li);}
+.btn-gold:hover{background:linear-gradient(135deg,var(--gold-li) 0%,#edd898 100%);transform:translateY(-2px);box-shadow:0 12px 40px rgba(200,169,126,.4);}
+.btn-outline-white{border:1.5px solid rgba(255,255,255,.4);color:var(--white);}
+.btn-outline-white:hover{border-color:var(--gold);color:var(--gold);}
+.btn-navy{background:var(--navy);color:var(--white);}
+.btn-navy:hover{background:var(--navy-li);transform:translateY(-2px);box-shadow:var(--s-md);}
+.btn-outline-gold{border:1.5px solid var(--gold);color:var(--gold);background:transparent;}
+.btn-outline-gold:hover{background:var(--gold);color:var(--navy);}
+.btn-sm{padding:10px 22px;font-size:.82rem;}
+.btn-lg{padding:18px 44px;font-size:1rem;}
+
+/* ══════════════════════════════════════════════════
+   HEADER — unchanged from original
+   ══════════════════════════════════════════════════ */
+#hdr{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(28,55,56,.97);backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid rgba(200,169,126,.15);box-shadow:0 4px 32px rgba(0,0,0,.18);}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px;}
+.logo{display:flex;align-items:center;gap:12px;cursor:pointer;flex-shrink:0;}
+.logo-mark{width:34px;height:34px;flex-shrink:0;}
+.logo-mark svg{width:34px;height:34px;}
+.logo-name{font-family:var(--f-display);font-size:1.3rem;font-weight:700;color:var(--white);letter-spacing:-.01em;line-height:1;}
+.logo-name em{color:var(--gold);}
+.logo-sub{font-family:var(--f-mono);font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:2px;}
+
+.flat-nav{display:flex;align-items:center;gap:6px;flex:1;justify-content:center;flex-wrap:nowrap;}
+.flat-nav a{padding:7px 14px;font-family:var(--f-body);font-size:.78rem;font-weight:500;color:rgba(255,255,255,.68);border-radius:var(--r);transition:var(--ease);white-space:nowrap;border-bottom:2px solid transparent;}
+.flat-nav a:hover{color:var(--gold);}
+.flat-nav a.active{color:var(--gold);border-bottom-color:var(--gold);}
+
+.dropdown{position:relative;display:flex;align-items:center;height:68px;cursor:pointer;}
+.dropbtn{display:flex;align-items:center;height:100%;}
+.dropdown-content{position:absolute;top:68px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--white);min-width:200px;border-radius:var(--r);box-shadow:var(--s-lg);border:1px solid var(--gray-200);opacity:0;visibility:hidden;transition:var(--ease);pointer-events:none;display:flex;flex-direction:column;padding:8px 0;z-index:2000;}
+.dropdown:hover .dropdown-content{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);pointer-events:all;}
+.dropdown-content a{color:var(--text-dark);padding:12px 20px;font-size:.8rem;width:100%;border:none;text-align:left;border-radius:0;}
+.dropdown-content a:hover{background:var(--off-white);color:var(--gold);border-left:3px solid var(--gold);padding-left:17px;}
+.nav-sep{width:4px;height:4px;border-radius:50%;background:rgba(200,169,126,.25);flex-shrink:0;margin:0 6px;}
+
+.hdr-r{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.lang-btn{font-family:var(--f-mono);font-size:.72rem;color:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:5px 12px;cursor:pointer;transition:var(--ease);}
+.lang-btn:hover{color:var(--white);border-color:rgba(255,255,255,.38);}
+.mob-tog{display:none;flex-direction:column;gap:5px;padding:6px;cursor:pointer;}
+.mob-tog span{display:block;width:22px;height:1.5px;background:var(--white);border-radius:2px;transition:var(--ease);}
+
+/* PAGE SYSTEM */
+.pg{display:none;}.pg.on{display:block;}
+
+/* ══════════════════════════════════════════════════
+   HOME HERO — CHANGE 1: smaller title + CHANGE 3: export image
+   ══════════════════════════════════════════════════ */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:flex-start;
+  background:var(--navy);overflow:hidden;
+  padding-top:120px;
+  background-image:linear-gradient(to right,rgba(28,55,56,.92) 0%,rgba(28,55,56,.65) 60%,rgba(28,55,56,.4) 100%),
+    url('https://images.unsplash.com/photo-1586528116311-ad8ed7c80a71?q=80&w=2070&auto=format&fit=crop');
+  background-size:cover;background-position:center;background-attachment:fixed;
+}
+.hero-content{position:relative;z-index:2;max-width:900px;margin:0 auto;text-align:center;animation:heroIn .9s cubic-bezier(.4,0,.2,1) both;}
+@keyframes heroIn{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(200,169,126,.2);border:1px solid rgba(200,169,126,.4);border-radius:40px;padding:7px 18px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-li);margin-bottom:28px;backdrop-filter:blur(4px);}
+.hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:blink 2.2s ease infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.hero-sub{font-family:var(--f-body);font-size:1.05rem;color:rgba(255,255,255,.8);margin:20px auto 38px;line-height:1.75;max-width:600px;font-weight:400;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+.hero-stats{position:absolute;bottom:0;left:0;right:0;z-index:2;background:rgba(0,0,0,.4);border-top:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px);}
+.stats-row{display:flex;align-items:stretch;}
+.hstat{flex:1;padding:26px 28px;border-right:1px solid rgba(255,255,255,.1);position:relative;overflow:hidden;}
+.hstat:last-child{border-right:none;}
+.hstat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);opacity:0;transition:var(--ease);}
+.hstat:hover::after{opacity:1;}
+.hstat .n{font-family:var(--f-display);font-size:2.1rem;font-weight:700;color:var(--white);line-height:1;}
+.hstat .n sup{font-size:.95rem;color:var(--gold);}
+.hstat .l{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:5px;}
+
+/* TRUST BAR */
+.trust-bar{background:var(--navy-mid);border-bottom:1px solid rgba(200,169,126,.15);}
+.trust-in{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;padding:20px 0;}
+.cert-badge{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.5);font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;transition:var(--ease);}
+.cert-badge:hover{color:var(--gold);}
+.cert-badge .ico{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(200,169,126,.3);display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;color:var(--gold);transition:var(--ease);}
+.cert-badge:hover .ico{background:rgba(200,169,126,.12);border-color:var(--gold);}
+
+/* SECTION HEADERS */
+.sh{margin-bottom:56px;}
+.sh h2{margin-bottom:14px;}
+.sh p{max-width:560px;color:var(--gray-600);}
+.sh.ctr p{margin:0 auto;}
+
+/* CAT GRID */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--gray-200);border-radius:var(--rxl);overflow:hidden;border:1px solid var(--gray-200);}
+.cat-card{background:var(--white);padding:40px 28px;cursor:pointer;transition:var(--ease);position:relative;overflow:hidden;border-right:1px solid var(--gray-200);}
+.cat-card:last-child{border-right:none;}
+.cat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,169,126,.07),transparent 55%);opacity:0;transition:var(--ease);}
+.cat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-li));transform:scaleX(0);transform-origin:left;transition:var(--ease);}
+.cat-card:hover{background:var(--navy);transform:translateY(-3px);box-shadow:0 16px 48px rgba(28,55,56,.25);}
+.cat-card:hover::before{opacity:1;}
+.cat-card:hover::after{transform:scaleX(1);}
+.cat-em{font-size:2.4rem;margin-bottom:22px;display:block;transition:var(--ease);}
+.cat-card:hover .cat-em{transform:scale(1.1);}
+.cat-card h3{font-size:.98rem;margin-bottom:7px;transition:var(--ease);}
+.cat-card:hover h3{color:var(--white);}
+.cat-card p{font-size:.82rem;color:var(--gray-600);transition:var(--ease);}
+.cat-card:hover p{color:rgba(255,255,255,.5);}
+.cat-arrow{position:absolute;top:18px;right:18px;width:32px;height:32px;border-radius:50%;background:rgba(200,169,126,.12);border:1px solid rgba(200,169,126,.28);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.85rem;transition:var(--ease);}
+.cat-card:hover .cat-arrow{background:var(--gold);color:var(--navy);}
+
+/* VP SECTION */
+.vp-section{background:var(--navy-mid);}
+.vp-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.vp-card{padding:52px 48px;border-right:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden;transition:var(--ease);}
+.vp-card:nth-child(even){border-right:none;}
+.vp-card:nth-child(3),.vp-card:nth-child(4){border-bottom:none;}
+.vp-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),transparent);opacity:0;transition:var(--ease);}
+.vp-card:hover{background:rgba(200,169,126,.04);}
+.vp-card:hover::before{opacity:1;}
+.vp-bg-num{position:absolute;top:-10px;right:20px;font-family:var(--f-display);font-size:7rem;font-weight:700;color:rgba(200,169,126,.06);line-height:1;pointer-events:none;letter-spacing:-.04em;}
+.vp-icon{width:50px;height:50px;border-radius:10px;background:rgba(200,169,126,.1);border:1px solid rgba(200,169,126,.2);display:flex;align-items:center;justify-content:center;font-size:1.35rem;margin-bottom:26px;transition:var(--ease);}
+.vp-card:hover .vp-icon{background:rgba(200,169,126,.18);transform:scale(1.05);}
+.vp-card h3{color:var(--white);font-size:1.1rem;margin-bottom:12px;}
+.vp-card p{color:rgba(255,255,255,.48);font-size:.87rem;line-height:1.76;}
+
+/* PARTNERS */
+.partners{background:var(--off-white);border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);padding:52px 0;}
+.p-logos{display:flex;align-items:center;justify-content:center;gap:52px;flex-wrap:wrap;}
+.p-logo{display:flex;align-items:center;gap:9px;opacity:.38;transition:var(--ease);cursor:default;}
+.p-logo:hover{opacity:.72;}
+.p-logo .fl{font-size:1.45rem;}
+.p-logo .cn{font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dark);}
+
+/* CTA BAND */
+.cta-band{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-li) 45%,#E6CC98 100%);padding:78px 0;position:relative;overflow:hidden;}
+.cta-band::before{content:'';position:absolute;right:-90px;top:-90px;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none;}
+.cta-band::after{content:'';position:absolute;left:-60px;bottom:-60px;width:260px;height:260px;border-radius:50%;background:rgba(28,55,56,.07);pointer-events:none;}
+.cta-band h2{color:var(--navy);}
+.cta-band p{color:rgba(28,55,56,.7);}
+
+/* PAGE HERO */
+.pg-hero{background:var(--navy);padding:130px 0 72px;position:relative;overflow:hidden;}
+.pg-hero::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(200,169,126,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,169,126,.04) 1px,transparent 1px);background-size:72px 72px;}
+.pg-hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 60% at 80% 50%,rgba(200,169,126,.07) 0%,transparent 65%);}
+.pg-hero-in{position:relative;z-index:2;text-align:center;}
+
+/* ══════════════════════════════════════════════════
+   CHANGE 2: FEATURED PRODUCTS SECTION — 12-HSA & Ricinoleic Acid
+   ══════════════════════════════════════════════════ */
+.featured-products{background:var(--white);}
+.fp-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+.fp-card{
+  border-radius:var(--rxl);overflow:hidden;
+  border:1px solid var(--gray-200);
+  transition:var(--ease);background:var(--white);
+}
+.fp-card:hover{box-shadow:var(--s-lg);transform:translateY(-4px);border-color:rgba(200,169,126,.4);}
+
+/* CHANGE 3: product images using Unsplash */
+.fp-img{
+  height:240px;position:relative;overflow:hidden;
+  background:var(--navy-mid);
+}
+.fp-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.fp-card:hover .fp-img img{transform:scale(1.04);}
+.fp-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(28,55,56,.7) 0%,rgba(28,55,56,.15) 60%,transparent 100%);
+}
+.fp-img-badge{
+  position:absolute;top:16px;left:16px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-li));
+  color:var(--navy);font-family:var(--f-mono);font-size:.62rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;padding:5px 13px;border-radius:20px;
+  box-shadow:0 2px 8px rgba(200,169,126,.4);
+}
+.fp-img-cas{
+  position:absolute;bottom:14px;left:16px;
+  font-family:var(--f-mono);font-size:.68rem;color:rgba(255,255,255,.8);
+  letter-spacing:.06em;
+}
+.fp-body{padding:28px 28px 24px;}
+.fp-body h3{font-size:1.15rem;font-weight:700;margin-bottom:4px;color:var(--text-dark);}
+.fp-cas{font-family:var(--f-mono);font-size:.72rem;color:var(--gold);letter-spacing:.06em;margin-bottom:14px;}
+.fp-desc{font-size:.85rem;color:var(--gray-600);line-height:1.7;margin-bottom:20px;}
+
+/* Spec mini-table inside featured card */
+.fp-specs{
+  background:var(--off-white);border-radius:var(--r);
+  padding:14px 16px;margin-bottom:20px;
+  border:1px solid var(--gray-200);
+}
+.fp-spec-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:6px 0;border-bottom:1px solid var(--gray-200);font-size:.8rem;
+}
+.fp-spec-row:last-child{border-bottom:none;padding-bottom:0;}
+.fp-spec-row:first-child{padding-top:0;}
+.fp-spec-k{color:var(--gray-400);font-weight:500;}
+.fp-spec-v{font-weight:700;color:var(--text-dark);text-align:right;}
+
+/* Packaging row */
+.fp-pkg{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:20px;
+}
+.fp-pkg-label{font-family:var(--f-mono);font-size:.68rem;color:var(--gray-400);letter-spacing:.08em;text-transform:uppercase;margin-right:4px;}
+.fp-pkg-tag{
+  font-family:var(--f-mono);font-size:.68rem;font-weight:500;
+  border:1px solid rgba(200,169,126,.35);color:var(--gold);
+  border-radius:20px;padding:3px 11px;background:var(--gold-pale);
+}
+.fp-actions{display:flex;gap:10px;}
+
+/* ══════════════════════════════════════════════════
+   CHANGE 3: Image sections inside pages
+   ══════════════════════════════════════════════════ */
+.img-banner{
+  width:100%;height:320px;object-fit:cover;border-radius:var(--rxl);
+  margin-bottom:48px;display:block;
+}
+.img-banner-sm{
+  width:100%;height:220px;object-fit:cover;border-radius:var(--rl);
+  display:block;
+}
+
+/* About page image grid */
+.about-img-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:0;border-radius:var(--rxl);overflow:hidden;}
+.about-img-row img{width:100%;height:200px;object-fit:cover;display:block;}
+
+/* ══════════════════════════════════════════════════
+   ABOUT — unchanged
+   ══════════════════════════════════════════════════ */
+.mission-split{display:grid;grid-template-columns:5fr 6fr;gap:88px;align-items:center;}
+.mv-wrap{position:relative;}
+.mv-img{background:var(--navy-mid);border-radius:var(--rxl);aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:6.5rem;border:1px solid rgba(200,169,126,.12);position:relative;overflow:hidden;}
+.mv-img::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 35% 65%,rgba(200,169,126,.1),transparent 60%);}
+.mv-badge{position:absolute;bottom:-22px;right:-22px;background:linear-gradient(135deg,var(--gold),var(--gold-li));border-radius:var(--rxl);padding:22px 26px;text-align:center;color:var(--navy);box-shadow:var(--s-gld);}
+.mv-badge .bn{font-family:var(--f-display);font-size:2.4rem;font-weight:700;line-height:1;}
+.mv-badge .bl{font-family:var(--f-mono);font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-top:4px;}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);border-radius:var(--rl);overflow:hidden;border:1px solid var(--gray-200);margin-top:40px;gap:0;}
+.s3{background:var(--gray-100);padding:28px;text-align:center;border-right:1px solid var(--gray-200);}
+.s3:last-child{border-right:none;}
+.s3 .n{font-family:var(--f-display);font-size:2.3rem;font-weight:700;color:var(--gold);}
+.s3 .l{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-400);margin-top:4px;}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.team-c{border:1px solid var(--gray-200);border-radius:var(--rxl);overflow:hidden;transition:var(--ease);background:var(--white);}
+.team-c:hover{box-shadow:var(--s-md);transform:translateY(-4px);border-color:rgba(200,169,126,.3);}
+.team-ava{background:var(--navy-mid);aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:3.2rem;position:relative;}
+.team-ava::after{content:'';position:absolute;bottom:0;left:0;right:0;height:35%;background:linear-gradient(to top,rgba(200,169,126,.1),transparent);}
+.team-body{padding:24px;}
+.team-body h3{margin-bottom:3px;font-size:.98rem;}
+.team-role{font-family:var(--f-mono);font-size:.7rem;color:var(--gold);font-weight:500;letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px;}
+.team-body p{font-size:.82rem;color:var(--gray-600);}
+
+/* CSR */
+.csr-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.csr-c{border-radius:var(--rxl);padding:44px;border:1px solid var(--gray-200);background:var(--white);}
+.csr-c.dk{background:var(--navy-mid);border-color:rgba(200,169,126,.12);}
+.csr-c.dk h3{color:var(--white);}
+.csr-c.dk p{color:rgba(255,255,255,.48);}
+.csr-c.grn{background:#233939;border-color:rgba(200,169,126,.15);}
+.csr-c.grn h3,.csr-c.grn h2{color:var(--white);}
+.csr-c.grn p{color:rgba(255,255,255,.48);}
+.csr-i{font-size:2.4rem;margin-bottom:20px;}
+.m-row{display:flex;gap:36px;margin-top:26px;flex-wrap:wrap;}
+.m-n{font-family:var(--f-display);font-size:1.95rem;font-weight:700;color:var(--gold);}
+.m-l{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-400);margin-top:3px;}
+
+/* TIMELINE */
+.timeline{position:relative;padding:20px 0 56px;}
+.tl-spine{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--gold) 0%,rgba(200,169,126,.12) 80%,transparent);transform:translateX(-50%);}
+.tl-row{display:grid;grid-template-columns:1fr 76px 1fr;gap:0;margin-bottom:68px;align-items:start;}
+.tl-left{padding-right:48px;text-align:right;}
+.tl-right{padding-left:48px;}
+.tl-dc{display:flex;align-items:flex-start;justify-content:center;padding-top:4px;}
+.tl-dot{width:52px;height:52px;border-radius:50%;background:var(--navy);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size:.88rem;font-weight:700;color:var(--gold);flex-shrink:0;box-shadow:0 0 0 5px var(--off-white),var(--s-gld);}
+.tl-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--rxl);padding:32px;box-shadow:var(--s-sm);transition:var(--ease);}
+.tl-card:hover{box-shadow:var(--s-md);border-color:rgba(200,169,126,.28);transform:translateY(-2px);}
+.tl-stage{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;}
+.tl-card h3{margin-bottom:10px;font-size:1.03rem;}
+.tl-card p{font-size:.84rem;color:var(--gray-600);}
+.tl-feats{margin-top:16px;display:flex;flex-direction:column;gap:7px;}
+.tl-feat{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--gray-600);}
+.tl-feat::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0;}
+
+/* CHANGE 4 & 5: INDUSTRIES — updated */
+.ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.ind-c{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--rxl);padding:38px;position:relative;overflow:hidden;transition:var(--ease);}
+.ind-c::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-li));transform:scaleX(0);transform-origin:left;transition:var(--ease);}
+.ind-c:hover{box-shadow:var(--s-md);transform:translateY(-4px);border-color:rgba(200,169,126,.28);}
+.ind-c:hover::after{transform:scaleX(1);}
+.ind-em{font-size:2.1rem;margin-bottom:18px;}
+.ind-c h3{margin-bottom:9px;}
+.ind-c p{font-size:.84rem;color:var(--gray-600);}
+.ind-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
+.ind-tag{font-family:var(--f-mono);font-size:.68rem;font-weight:500;border:1px solid rgba(200,169,126,.3);color:var(--gold);border-radius:20px;padding:3px 11px;background:var(--gold-pale);}
+
+/* CHANGE 4: PRODUCTS — chemicals only */
+.prod-top{background:var(--navy);padding:140px 0 72px;text-align:center;position:relative;overflow:hidden;}
+.prod-top::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(200,169,126,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,169,126,.04) 1px,transparent 1px);background-size:72px 72px;}
+.prod-top::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 60% at 80% 50%,rgba(200,169,126,.07) 0%,transparent 65%);}
+.prod-top .c{position:relative;z-index:2;}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;}
+.f-btn{padding:9px 22px;border-radius:40px;font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.06em;border:1.5px solid var(--gray-200);color:var(--gray-600);background:var(--white);cursor:pointer;transition:var(--ease);}
+.f-btn.act,.f-btn:hover{background:var(--navy);color:var(--white);border-color:var(--navy);}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.prod-c{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--rxl);overflow:hidden;transition:var(--ease);}
+.prod-c:hover{box-shadow:var(--s-md);transform:translateY(-4px);}
+.prod-img{background:var(--navy-mid);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-size:3.4rem;position:relative;}
+.prod-badge{position:absolute;top:12px;left:12px;background:linear-gradient(135deg,var(--gold),var(--gold-li));color:var(--navy);font-family:var(--f-mono);font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:20px;}
+.prod-body{padding:24px;}
+.prod-body h3{font-size:.93rem;margin-bottom:5px;}
+.prod-body>p{font-size:.81rem;color:var(--gray-600);margin-bottom:15px;}
+.prod-specs{background:var(--off-white);border-radius:var(--r);padding:12px 14px;margin-bottom:18px;display:flex;flex-direction:column;gap:6px;}
+.sp-r{display:flex;justify-content:space-between;font-size:.77rem;}
+.sp-k{color:var(--gray-400);}
+.sp-v{font-weight:600;color:var(--text-dark);}
+
+/* QUALITY */
+.q-split{display:grid;grid-template-columns:5fr 4fr;gap:72px;align-items:start;}
+.qc-step{display:grid;grid-template-columns:64px 1fr;gap:26px;padding:38px 0;border-bottom:1px solid var(--gray-200);align-items:start;}
+.qc-n{font-family:var(--f-display);font-size:3.2rem;font-weight:700;color:var(--gold);line-height:1;padding-top:3px;opacity:.45;}
+.qc-step h3{margin-bottom:8px;font-size:1.02rem;}
+.qc-step p{font-size:.85rem;color:var(--gray-600);}
+.doc-sidebar{background:var(--navy-mid);border-radius:var(--rxl);padding:36px;border:1px solid rgba(200,169,126,.14);position:sticky;top:86px;}
+.doc-item{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.7);font-family:var(--f-body);font-size:.86rem;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+.doc-item:last-of-type{border-bottom:none;}
+.doc-item::before{content:'✓';color:var(--gold);font-size:.8rem;flex-shrink:0;}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.cert-c{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--rxl);padding:32px;text-align:center;transition:var(--ease);}
+.cert-c:hover{border-color:var(--gold);box-shadow:var(--s-md);transform:translateY(-4px);}
+.cert-seal{width:66px;height:66px;border-radius:50%;background:var(--gold-pale);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.75rem;font-weight:700;color:var(--navy);margin:0 auto 18px;letter-spacing:.05em;}
+.cert-c h3{margin-bottom:8px;font-size:.98rem;}
+.cert-c p{font-size:.82rem;color:var(--gray-600);}
+
+/* FLIPBOOK */
+.flipbook{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--rxl);overflow:hidden;box-shadow:var(--s-lg);}
+.fb-bar{background:var(--navy-mid);padding:13px 22px;display:flex;align-items:center;justify-content:space-between;}
+.fb-dots{display:flex;gap:6px;}
+.fb-dot{width:10px;height:10px;border-radius:50%;}
+.fb-body{display:grid;grid-template-columns:1fr 1fr;min-height:440px;}
+.fb-pg{padding:48px;border-right:1px solid var(--gray-200);display:flex;flex-direction:column;justify-content:center;}
+.fb-pg:last-child{border-right:none;}
+.fb-pg.cover{background:linear-gradient(150deg,var(--navy),var(--navy-li));align-items:center;text-align:center;}
+.fb-ctrl{background:var(--off-white);border-top:1px solid var(--gray-200);padding:13px 22px;display:flex;align-items:center;justify-content:center;gap:18px;}
+.fbbtn{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--ease);border:none;}
+.fbbtn:hover{background:var(--gold);color:var(--navy);}
+
+/* CHANGE 6: SPECIFICATIONS PAGE */
+.spec-hero{
+  background:var(--navy);padding:140px 0 80px;
+  position:relative;overflow:hidden;
+  background-image:linear-gradient(rgba(28,55,56,.9),rgba(28,55,56,.97)),
+    url('https://images.unsplash.com/photo-1576086213369-97a306d36557?w=2000&q=80&auto=format&fit=crop');
+  background-size:cover;background-position:center;
+}
+.spec-hero::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(200,169,126,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,169,126,.04) 1px,transparent 1px);background-size:72px 72px;}
+.spec-hero-in{position:relative;z-index:2;}
+
+.spec-nav{display:flex;gap:10px;margin-bottom:48px;flex-wrap:wrap;}
+.spec-nav-btn{
+  padding:9px 24px;border-radius:40px;
+  font-family:var(--f-mono);font-size:.72rem;font-weight:500;
+  letter-spacing:.06em;border:1.5px solid var(--gray-200);
+  color:var(--gray-600);background:var(--white);cursor:pointer;transition:var(--ease);
+}
+.spec-nav-btn.act,.spec-nav-btn:hover{background:var(--navy);color:var(--white);border-color:var(--navy);}
+
+.spec-product{margin-bottom:64px;}
+.spec-product-header{
+  display:grid;grid-template-columns:auto 1fr;gap:32px;
+  align-items:center;margin-bottom:32px;
+  background:var(--white);border-radius:var(--rxl);
+  border:1px solid var(--gray-200);overflow:hidden;
+}
+.spec-product-img{
+  width:280px;height:200px;object-fit:cover;flex-shrink:0;
+  display:block;
+}
+.spec-product-intro{padding:28px 28px 28px 0;}
+.spec-product-intro h2{font-size:1.5rem;font-weight:700;margin-bottom:6px;color:var(--text-dark);}
+.spec-cas-row{display:flex;align-items:center;gap:16px;margin-bottom:12px;flex-wrap:wrap;}
+.spec-cas{font-family:var(--f-mono);font-size:.78rem;color:var(--gold);letter-spacing:.06em;}
+.spec-grade-tag{font-family:var(--f-mono);font-size:.66rem;font-weight:600;background:var(--gold-pale);border:1px solid rgba(200,169,126,.4);color:var(--navy);padding:3px 11px;border-radius:20px;}
+.spec-product-intro p{font-size:.88rem;color:var(--gray-600);line-height:1.7;}
+
+/* THE MAIN SPEC TABLE */
+.spec-table-wrap{overflow-x:auto;border-radius:var(--rl);border:1px solid var(--gray-200);box-shadow:var(--s-sm);}
+.spec-table{width:100%;border-collapse:collapse;}
+.spec-table thead tr{background:var(--navy);}
+.spec-table thead th{
+  padding:14px 18px;text-align:left;
+  font-family:var(--f-mono);font-size:.72rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--gold);
+  border-right:1px solid rgba(255,255,255,.08);
+  white-space:nowrap;
+}
+.spec-table thead th:last-child{border-right:none;}
+.spec-table tbody tr{border-bottom:1px solid var(--gray-200);transition:var(--ease);}
+.spec-table tbody tr:last-child{border-bottom:none;}
+.spec-table tbody tr:nth-child(even){background:var(--off-white);}
+.spec-table tbody tr:hover{background:var(--gold-pale);}
+.spec-table td{
+  padding:13px 18px;font-size:.85rem;
+  border-right:1px solid var(--gray-200);vertical-align:top;
+}
+.spec-table td:last-child{border-right:none;}
+.spec-param{font-weight:600;color:var(--text-dark);white-space:nowrap;}
+.spec-method{font-family:var(--f-mono);font-size:.72rem;color:var(--gray-400);}
+.spec-value{color:var(--text-dark);}
+.spec-result{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--f-mono);font-size:.72rem;font-weight:600;
+}
+.spec-result.pass{color:#16a34a;}
+.spec-result.pass::before{content:'✓';font-size:.75rem;}
+.spec-result.ref{color:var(--gray-600);}
+
+/* Spec section heading */
+.spec-section-head{
+  display:flex;align-items:center;gap:12px;
+  margin:32px 0 12px;
+}
+.spec-section-head h4{
+  font-family:var(--f-mono);font-size:.72rem;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--navy);
+}
+.spec-section-line{flex:1;height:1px;background:var(--gray-200);}
+
+/* Applications & Packaging for specs page */
+.spec-footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;}
+.spec-box{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--rl);padding:24px;}
+.spec-box h4{font-family:var(--f-mono);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin-bottom:14px;}
+.spec-box ul{display:flex;flex-direction:column;gap:7px;}
+.spec-box ul li{display:flex;align-items:flex-start;gap:8px;font-size:.84rem;color:var(--gray-600);}
+.spec-box ul li::before{content:'→';color:var(--gold);font-size:.75rem;flex-shrink:0;margin-top:2px;}
+.spec-pkg-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.spec-pkg-tag{font-family:var(--f-mono);font-size:.7rem;font-weight:500;border:1.5px solid rgba(200,169,126,.35);color:var(--gold);border-radius:8px;padding:6px 14px;background:var(--gold-pale);text-align:center;}
+
+/* DOWNLOADS — unchanged */
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.dl-c{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--rxl);padding:32px;display:flex;flex-direction:column;transition:var(--ease);}
+.dl-c:hover{border-color:var(--gold);box-shadow:var(--s-md);}
+.dl-ic{font-size:2.5rem;margin-bottom:15px;}
+.dl-c h3{margin-bottom:6px;}
+.dl-c p{font-size:.83rem;color:var(--gray-600);}
+.dl-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;margin-bottom:20px;}
+.dl-tag{font-family:var(--f-mono);font-size:.65rem;background:var(--gray-100);color:var(--gray-400);border-radius:4px;padding:3px 9px;border:1px solid var(--gray-200);}
+.dl-c .btn{margin-top:auto;width:100%;justify-content:center;}
+
+/* INCO / FAQ */
+.inco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:64px;}
+.inco-c{background:var(--navy-mid);border-radius:var(--rxl);padding:26px;border:1px solid rgba(200,169,126,.12);text-align:center;transition:var(--ease);}
+.inco-c:hover{border-color:rgba(200,169,126,.4);background:var(--navy-li);}
+.inco-code{font-family:var(--f-display);font-size:1.55rem;font-weight:700;color:var(--gold);margin-bottom:5px;}
+.inco-name{font-family:var(--f-mono);font-size:.72rem;color:rgba(255,255,255,.45);margin-bottom:9px;}
+.inco-desc{font-size:.77rem;color:rgba(255,255,255,.32);line-height:1.6;}
+.faq-item{border-bottom:1px solid var(--gray-200);}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:24px 0;cursor:pointer;font-weight:600;font-size:.93rem;transition:var(--ease);}
+.faq-q:hover{color:var(--gold);}
+.faq-tog{width:28px;height:28px;border-radius:50%;background:var(--gray-100);border:1px solid var(--gray-200);display:flex;align-items:center;justify-content:center;font-size:1rem;transition:var(--ease);flex-shrink:0;}
+.faq-item.open .faq-tog{background:var(--gold);color:var(--navy);border-color:var(--gold);transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .34s ease,padding .34s ease;font-size:.88rem;color:var(--gray-600);}
+.faq-item.open .faq-a{max-height:260px;padding-bottom:24px;}
+.dim-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.dim-c{background:var(--gray-100);border:1px solid var(--gray-200);border-radius:var(--rxl);padding:28px;}
+.dim-c h3{margin-bottom:14px;}
+.dim-tbl{width:100%;border-collapse:collapse;font-size:.84rem;}
+.dim-tbl th{text-align:left;padding:7px 0;color:var(--gray-400);font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;}
+.dim-tbl td{padding:10px 0;border-top:1px solid var(--gray-200);font-weight:500;color:var(--text-dark);}
+
+/* CONTACT */
+.rfq-wrap{display:grid;grid-template-columns:11fr 9fr;gap:56px;align-items:start;}
+.rfq-form{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--rxl);padding:48px;box-shadow:var(--s-md);}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dark);margin-bottom:7px;}
+.fg input,.fg textarea,.fg select{width:100%;padding:12px 15px;border:1.5px solid var(--gray-200);border-radius:var(--r);font-size:.87rem;color:var(--text-dark);background:var(--off-white);outline:none;transition:var(--ease);}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--gold);background:var(--white);box-shadow:0 0 0 3px rgba(200,169,126,.1);}
+.fg textarea{resize:vertical;min-height:94px;}
+.upload-box{border:1.5px dashed var(--gray-200);border-radius:var(--r);padding:24px;text-align:center;cursor:pointer;transition:var(--ease);background:var(--off-white);}
+.upload-box:hover{border-color:var(--gold);background:var(--gold-pale);}
+.contact-side{display:flex;flex-direction:column;gap:16px;}
+.ca-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--rxl);padding:24px;}
+.ca-card h3{font-family:var(--f-mono);font-size:.8rem;margin-bottom:15px;letter-spacing:.08em;text-transform:uppercase;}
+.c-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px;font-size:.84rem;color:var(--gray-600);}
+.rg-card{background:linear-gradient(135deg,var(--gold),var(--gold-li));border-radius:var(--rxl);padding:28px;text-align:center;color:var(--navy);}
+.rg-num{font-family:var(--f-display);font-size:2.8rem;font-weight:700;line-height:1;}
+.rg-card h3{font-size:.98rem;margin:6px 0 4px;}
+.rg-card p{font-size:.82rem;color:rgba(28,55,56,.62);}
+
+/* MODAL */
+.modal-ov{position:fixed;inset:0;z-index:2000;background:rgba(28,55,56,.78);backdrop-filter:blur(9px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:var(--ease);}
+.modal-ov.open{opacity:1;visibility:visible;pointer-events:all;}
+.modal-box{background:var(--white);border-radius:var(--rxl);padding:48px;width:100%;max-width:560px;position:relative;transform:translateY(18px);transition:var(--ease);box-shadow:var(--s-lg);max-height:90vh;overflow-y:auto;border:1px solid var(--gray-200);}
+.modal-ov.open .modal-box{transform:none;}
+.modal-close{position:absolute;top:20px;right:20px;width:30px;height:30px;border-radius:50%;background:var(--gray-100);border:1px solid var(--gray-200);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--ease);font-size:.85rem;}
+.modal-close:hover{background:var(--gray-200);}
+
+/* FLOATING */
+.wa-float{position:fixed;bottom:30px;right:30px;z-index:900;width:54px;height:54px;border-radius:50%;background:var(--whatsapp);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.35rem;cursor:pointer;box-shadow:0 6px 28px rgba(37,211,102,.42);transition:var(--ease);animation:waf 3s ease infinite 2s;}
+.wa-float:hover{transform:scale(1.1);}
+@keyframes waf{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.mob-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:900;background:rgba(28,55,56,.97);border-top:1px solid rgba(200,169,126,.18);padding:11px 15px;gap:9px;align-items:center;backdrop-filter:blur(14px);}
+.mob-bar .btn{flex:1;justify-content:center;padding:12px;}
+.mob-wa{width:46px;height:46px;border-radius:var(--r);flex-shrink:0;background:var(--whatsapp);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.15rem;cursor:pointer;}
+
+/* FOOTER */
+.footer{background:var(--navy);border-top:1px solid rgba(200,169,126,.14);padding:72px 0 0;}
+.footer-top{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.fb-brand p{color:var(--white);font-size:.85rem;margin:16px 0 24px;line-height:1.72;}
+.soc-row{display:flex;gap:9px;}
+.soc-b{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--white);cursor:pointer;transition:var(--ease);}
+.soc-b:hover{background:var(--gold);color:var(--navy);border-color:var(--gold);}
+.fc h4{font-family:var(--f-mono);color:var(--white);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;}
+.fc ul{display:flex;flex-direction:column;gap:9px;}
+.fc ul li a{font-size:.83rem;color:var(--white);transition:var(--ease);}
+.fc ul li a:hover{color:var(--gold);}
+.footer-bot{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;display:flex;align-items:center;justify-content:space-between;}
+.footer-bot p{font-size:.74rem;color:var(--white);}
+.chips{display:flex;gap:7px;}
+.chip{font-family:var(--f-mono);font-size:.63rem;letter-spacing:.1em;border:1px solid rgba(200,169,126,.4);color:var(--gold);padding:3px 9px;border-radius:var(--r);}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .flat-nav a{padding:6px 8px;font-size:.72rem;}
+  .cat-grid{grid-template-columns:repeat(2,1fr);}
+  .vp-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:30px;}
+  .ind-grid{grid-template-columns:repeat(2,1fr);}
+  .tl-spine{left:26px;}
+  .tl-row{grid-template-columns:56px 1fr;}
+  .tl-left{display:none;}
+  .tl-right{padding-left:26px;}
+  .tl-dc{justify-content:flex-start;}
+  .q-split{grid-template-columns:1fr;}
+  .doc-sidebar{position:static;}
+  .fp-grid{grid-template-columns:1fr;}
+  .spec-product-header{grid-template-columns:1fr;}
+  .spec-product-img{width:100%;height:200px;}
+  .spec-product-intro{padding:24px;}
+  .spec-footer-grid{grid-template-columns:1fr;}
+}
+@media(max-width:900px){.flat-nav{display:none;}.mob-tog{display:flex;}}
+@media(max-width:860px){
+  .c{padding:0 20px;}.pad{padding:68px 0;}
+  .mission-split{grid-template-columns:1fr;gap:44px;}.mv-badge{right:0;}
+  .rfq-wrap{grid-template-columns:1fr;}.contact-side{display:none;}
+  .cert-grid{grid-template-columns:1fr 1fr;}.team-grid{grid-template-columns:1fr 1fr;}
+  .dl-grid{grid-template-columns:1fr 1fr;}.dim-grid{grid-template-columns:1fr;}
+  .inco-grid{grid-template-columns:1fr 1fr;}.stats3{grid-template-columns:repeat(3,1fr);}
+  .csr-grid{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  h1{font-size:2.3rem;}h2{font-size:1.85rem;}
+  .hero-title-sm{font-size:1.7rem;}
+  
+/* Inner page hero titles — uniform smaller elegant size */
+.pg-hero h1,.pg-hero .pg-hero-title-sm{
+  font-size:clamp(1.65rem,2.8vw,2.6rem)!important;
+  font-weight:700;line-height:1.22;letter-spacing:-.01em;
+  max-width:780px;margin:0 auto 0;
+}
+
+.pg-hero-title-sm{font-size:1.4rem;}
+  .hero-stats{display:none;}.trust-in{flex-wrap:wrap;}
+  .cat-grid{grid-template-columns:1fr;}.vp-card{padding:34px 24px;}
+  .p-logos{gap:26px;}.prod-grid{grid-template-columns:1fr 1fr;}
+  .dl-grid{grid-template-columns:1fr;}.team-grid{grid-template-columns:1fr;}
+  .ind-grid{grid-template-columns:1fr;}.cert-grid{grid-template-columns:1fr;}
+  .inco-grid{grid-template-columns:1fr;}.stats3{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;}.rfq-form{padding:24px 16px;}
+  .frow2{grid-template-columns:1fr;}.mob-bar{display:flex;}
+  body{padding-bottom:68px;}.wa-float{bottom:80px;}
+  .fb-body{grid-template-columns:1fr;}.fb-pg:first-child{display:none;}
+  .fp-actions{flex-direction:column;}
+  .about-img-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="google_translate_element" style="display:none;"></div>
+
+<!-- ══════════════════════════════════════════════════
+     HEADER — unchanged architecture, Resources dropdown
+     updated: Downloads removed, Specifications added
+     ══════════════════════════════════════════════════ -->
+<header id="hdr">
+  <div class="c">
+    <div class="hdr-in">
+      <div class="logo" onclick="go('home')">
+        <div class="logo-mark">
+          <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="17,1.5 32.5,9.5 32.5,24.5 17,32.5 1.5,24.5 1.5,9.5" fill="none" stroke="#C8A97E" stroke-width="1.4"/>
+            <polygon points="17,7 27.5,12.5 27.5,21.5 17,27 6.5,21.5 6.5,12.5" fill="none" stroke="#C8A97E" stroke-width=".65" opacity=".38"/>
+            <circle cx="17" cy="17" r="3.2" fill="#C8A97E"/>
+            <line x1="17" y1="7" x2="17" y2="27" stroke="#C8A97E" stroke-width=".5" opacity=".28"/>
+            <line x1="6.5" y1="12.5" x2="27.5" y2="21.5" stroke="#C8A97E" stroke-width=".5" opacity=".28"/>
+            <line x1="27.5" y1="12.5" x2="6.5" y2="21.5" stroke="#C8A97E" stroke-width=".5" opacity=".28"/>
+          </svg>
+        </div>
+        <div>
+          <div class="logo-name">SM<em style="color:var(--gold);">Trade</em></div>
+          <div class="logo-sub">Global Exports</div>
+        </div>
+      </div>
+
+      <nav class="flat-nav" id="flat-nav">
+        <a href="#" onclick="go('home');return false;" id="nav-home" class="active">Home</a>
+        <a href="#" onclick="go('about');return false;" id="nav-about">About</a>
+        <a href="#" onclick="go('products');return false;" id="nav-products">Products</a>
+        <a href="#" onclick="go('industries');return false;" id="nav-industries">Industries</a>
+        <a href="#" onclick="go('process');return false;" id="nav-process">Process</a>
+        <a href="#" onclick="go('quality');return false;" id="nav-quality">Quality</a>
+
+        <!-- CHANGE 6: Resources dropdown — Downloads removed, Specifications added -->
+        <div class="dropdown">
+          <a href="#" class="dropbtn" id="nav-resources" onclick="event.preventDefault();">Resources ▾</a>
+          <div class="dropdown-content">
+            <a href="#" onclick="go('csr');return false;" id="nav-csr">CSR & Sustainability</a>
+            <a href="#" onclick="go('brochure');return false;" id="nav-brochure">E-Brochure</a>
+            <a href="#" onclick="go('specifications');return false;" id="nav-specifications">Specifications</a>
+            <a href="#" onclick="go('faq');return false;" id="nav-faq">Trade FAQ</a>
+          </div>
+        </div>
+
+        <a href="#" onclick="go('contact');return false;" id="nav-contact">Contact</a>
+      </nav>
+
+      <div class="hdr-r">
+        <div class="lang-btn" onclick="cycleLang()">🌐 EN</div>
+        <button class="btn btn-gold btn-sm" onclick="openModal()">Get Quote</button>
+      </div>
+      <div class="mob-tog" onclick="toggleMob()"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <div id="mob-nav" style="display:none;background:rgba(28,55,56,.98);border-top:1px solid rgba(200,169,126,.13);padding:14px 20px 20px;flex-direction:column;gap:0;">
+    <a href="#" onclick="go('home');toggleMob();return false;" style="padding:12px 10px;font-family:var(--f-body);color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">Home</a>
+    <a href="#" onclick="go('about');toggleMob();return false;" style="padding:12px 10px;font-family:var(--f-body);color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">About Us</a>
+    <a href="#" onclick="go('products');toggleMob();return false;" style="padding:12px 10px;font-family:var(--f-body);color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">Products</a>
+    <a href="#" onclick="go('industries');toggleMob();return false;" style="padding:12px 10px;font-family:var(--f-body);color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">Industries Served</a>
+    <a href="#" onclick="go('process');toggleMob();return false;" style="padding:12px 10px;font-family:var(--f-body);color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">Our Process</a>
+    <a href="#" onclick="go('quality');toggleMob();return false;" style="padding:12px 10px;font-family:var(--f-body);color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">Quality & Compliance</a>
+    <a href="#" onclick="go('csr');toggleMob();return false;" style="padding:12px 10px;font-family:var(--f-body);color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">CSR & Sustainability</a>
+    <a href="#" onclick="go('brochure');toggleMob();return false;" style="padding:12px 10px;font-family:var(--f-body);color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">E-Brochure</a>
+    <a href="#" onclick="go('specifications');toggleMob();return false;" style="padding:12px 10px;font-family:var(--f-body);color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">Specifications</a>
+    <a href="#" onclick="go('faq');toggleMob();return false;" style="padding:12px 10px;font-family:var(--f-body);color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">Trade FAQ</a>
+    <a href="#" onclick="go('contact');toggleMob();return false;" style="padding:12px 10px;font-family:var(--f-body);color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">Contact</a>
+    <button class="btn btn-gold" onclick="openModal();toggleMob();" style="margin-top:14px;width:100%;justify-content:center;">Get Quote →</button>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════════════
+     HOME PAGE
+     CHANGE 1: hero title smaller, CHANGE 2: featured products
+     ════════════════════════════════════════════════ -->
+<div id="pg-home" class="pg on">
+
+  <section class="hero">
+    <div class="c">
+      <div class="hero-content">
+        <div class="hero-eyebrow"><div class="dot"></div>Trusted Global Speciality Chemical Exporter</div>
+
+        <!-- CHANGE 1: Smaller, more elegant hero title -->
+        <h1 class="hero-title-sm" style="color:var(--white);">
+          Your Reliable Global Partner<br>
+          for <span style="color:var(--gold);">Premium Chemical Sourcing.</span>
+        </h1>
+
+        <p class="hero-sub">Delivering uncompromising quality and seamless logistics worldwide — from origin to your port, with full compliance and zero compromise.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-gold btn-lg" onclick="openModal()">Get Quote →</button>
+          <button class="btn btn-outline-white btn-lg" onclick="go('products')">View Products</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stats-row c">
+        <div class="hstat"><div class="n">42<sup>+</sup></div><div class="l">Countries Served</div></div>
+        <div class="hstat"><div class="n">800<sup>+</sup></div><div class="l">Products</div></div>
+        <div class="hstat"><div class="n">15k<sup>+</sup></div><div class="l">MT Monthly Capacity</div></div>
+        <div class="hstat"><div class="n">99.6<sup>%</sup></div><div class="l">On-Time Shipments</div></div>
+        <div class="hstat"><div class="n">320<sup>+</sup></div><div class="l">Approved Suppliers</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-bar">
+    <div class="c">
+      <div class="trust-in">
+        <div class="cert-badge"><div class="ico">ISO</div><span>ISO 9001:2015</span></div>
+        <div class="cert-badge"><div class="ico">GMP</div><span>GMP Certified</span></div>
+        <div class="cert-badge"><div class="ico">REA</div><span>REACH Compliant</span></div>
+        <div class="cert-badge"><div class="ico">HAL</div><span>Halal Certified</span></div>
+        <div class="cert-badge"><div class="ico">KOS</div><span>Kosher Certified</span></div>
+        <div class="cert-badge"><div class="ico">ORG</div><span>Organic Certified</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHANGE 2: Featured Products — 12-HSA & Ricinoleic Acid -->
+  <section class="pad featured-products">
+    <div class="c">
+      <div class="sh fade-up">
+        <span class="label">Flagship Products</span>
+        <h2>Our Specialty Castor Derivatives</h2>
+        <div class="divider"></div>
+        <p>Precision-engineered chemical products derived from Indian castor oil, exported globally with full pharmaceutical and industrial-grade certifications.</p>
+      </div>
+
+      <div class="fp-grid">
+
+        <!-- Product 1: 12-HSA -->
+        <div class="fp-card fade-up delay-1">
+          <div class="fp-img">
+            <!-- CHANGE 3: HD image -->
+            <img src="data:image/jpeg;base64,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" alt="12-Hydroxystearic Acid in laboratory setting" loading="lazy"/>
+            <div class="fp-img-overlay"></div>
+            <span class="fp-img-badge">Industrial Grade</span>
+            <span class="fp-img-cas">CAS No. 106-14-9</span>
+          </div>
+          <div class="fp-body">
+            <h3>12-Hydroxystearic Acid</h3>
+            <div class="fp-cas">12-HSA &nbsp;·&nbsp; CAS 106-14-9 &nbsp;·&nbsp; C₁₈H₃₆O₃</div>
+            <p class="fp-desc">A high-purity hydroxy fatty acid obtained by hydrogenation of ricinoleic acid from castor oil. Widely used as a key thickener in industrial greases and as a versatile emulsifier and opacifier in cosmetic formulations.</p>
+            <div class="fp-specs">
+              <div class="fp-spec-row"><span class="fp-spec-k">Hydroxyl Value</span><span class="fp-spec-v">155 – 165 mg KOH/g</span></div>
+              <div class="fp-spec-row"><span class="fp-spec-k">Acid Value</span><span class="fp-spec-v">175 – 185 mg KOH/g</span></div>
+              <div class="fp-spec-row"><span class="fp-spec-k">Melting Point</span><span class="fp-spec-v">75 – 78 °C</span></div>
+              <div class="fp-spec-row"><span class="fp-spec-k">Iodine Value</span><span class="fp-spec-v">Max 3.0</span></div>
+              <div class="fp-spec-row"><span class="fp-spec-k">Colour (Gardner)</span><span class="fp-spec-v">Max 2</span></div>
+              <div class="fp-spec-row"><span class="fp-spec-k">Moisture</span><span class="fp-spec-v">Max 0.5%</span></div>
+            </div>
+            <div class="fp-pkg">
+              <span class="fp-pkg-label">Packaging:</span>
+              <span class="fp-pkg-tag">25 kg Bags</span>
+              <span class="fp-pkg-tag">500 kg Jumbo Bags</span>
+              <span class="fp-pkg-tag">MT Bulk</span>
+            </div>
+            <div class="fp-actions">
+              <button class="btn btn-gold" onclick="openModal()">Request Pricing →</button>
+              <button class="btn btn-outline-gold" onclick="go('specifications')">Full Specs</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2: Ricinoleic Acid -->
+        <div class="fp-card fade-up delay-2">
+          <div class="fp-img">
+            <!-- CHANGE 3: HD image -->
+            <img src="data:image/jpeg;base64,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" alt="Ricinoleic Acid chemical production" loading="lazy"/>
+            <div class="fp-img-overlay"></div>
+            <span class="fp-img-badge">Pharma / Cosmetic Grade</span>
+            <span class="fp-img-cas">CAS No. 141-22-0</span>
+          </div>
+          <div class="fp-body">
+            <h3>Ricinoleic Acid</h3>
+            <div class="fp-cas">RA &nbsp;·&nbsp; CAS 141-22-0 &nbsp;·&nbsp; C₁₈H₃₄O₃</div>
+            <p class="fp-desc">A naturally occurring unsaturated omega-9 fatty acid comprising ~90% of castor oil. Valued for its anti-inflammatory and antimicrobial properties, and extensively used in high-performance lubricants, cosmetics, and pharmaceutical excipients.</p>
+            <div class="fp-specs">
+              <div class="fp-spec-row"><span class="fp-spec-k">Ricinoleic Acid Content</span><span class="fp-spec-v">Min 85%</span></div>
+              <div class="fp-spec-row"><span class="fp-spec-k">Acid Value</span><span class="fp-spec-v">176 – 182 mg KOH/g</span></div>
+              <div class="fp-spec-row"><span class="fp-spec-k">Iodine Value</span><span class="fp-spec-v">85 – 95 g I₂/100g</span></div>
+              <div class="fp-spec-row"><span class="fp-spec-k">Hydroxyl Value</span><span class="fp-spec-v">155 – 175 mg KOH/g</span></div>
+              <div class="fp-spec-row"><span class="fp-spec-k">Colour (Lovibond 5.25")</span><span class="fp-spec-v">Max Y 20 / R 2.0</span></div>
+              <div class="fp-spec-row"><span class="fp-spec-k">Moisture</span><span class="fp-spec-v">Max 0.3%</span></div>
+            </div>
+            <div class="fp-pkg">
+              <span class="fp-pkg-label">Packaging:</span>
+              <span class="fp-pkg-tag">220 kg MS Drums</span>
+              <span class="fp-pkg-tag">Flexi-Tanks</span>
+              <span class="fp-pkg-tag">ISO Tank</span>
+            </div>
+            <div class="fp-actions">
+              <button class="btn btn-gold" onclick="openModal()">Request Pricing →</button>
+              <button class="btn btn-outline-gold" onclick="go('specifications')">Full Specs</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /fp-grid -->
+    </div>
+  </section>
+
+  <!-- Category Grid -->
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="sh fade-up">
+        <span class="label">What We Export</span>
+        <h2>Our Core Product Categories</h2>
+        <div class="divider"></div>
+        <p>From raw agricultural commodities to refined industrial ingredients — sourced, qualified, and delivered with precision across 42 countries.</p>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card fade-up delay-1" onclick="go('products')"><div class="cat-arrow">→</div><span class="cat-em">⚗️</span><h3>Industrial Chemicals</h3><p>Castor derivatives, hydroxy acids & specialty fatty acids for global industries.</p></div>
+        <div class="cat-card fade-up delay-2" onclick="go('products')"><div class="cat-arrow">→</div><span class="cat-em">🧴</span><h3>Cosmetic Actives</h3><p>REACH-compliant cosmetic-grade raw materials from ISO 22716 certified facilities.</p></div>
+        <div class="cat-card fade-up delay-3" onclick="go('products')"><div class="cat-arrow">→</div><span class="cat-em">🔧</span><h3>Lubricant Additives</h3><p>High-purity 12-HSA and derivatives for lithium & calcium grease manufacturing.</p></div>
+        <div class="cat-card fade-up delay-4" onclick="go('products')"><div class="cat-arrow">→</div><span class="cat-em">🌿</span><h3>Natural Fatty Acids</h3><p>Bio-based fatty acids sourced from castor, palm & vegetable oil origins.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- image section removed -->
+
+  <!-- Value Props -->
+  <section class="pad vp-section">
+    <div class="c">
+      <div class="sh ctr fade-up" style="margin-bottom:50px;">
+        <span class="label" style="display:block;text-align:center;">Why Partner With Us</span>
+        <h2 style="color:var(--white);">The SMTrade Advantage</h2>
+        <div class="divider divider-c"></div>
+        <p style="color:rgba(255,255,255,.42);margin:0 auto;">Built on process. Enforced through verification. Delivered with full accountability.</p>
+      </div>
+      <div class="vp-grid">
+        <div class="vp-card fade-up delay-1"><div class="vp-bg-num">01</div><div class="vp-icon">🔍</div><h3>Rigorous Vendor Vetting</h3><p>Every supplier passes a 47-point audit before approval. We inspect facilities, verify certifications, and conduct third-party lab testing on every consignment — not just spot checks.</p></div>
+        <div class="vp-card fade-up delay-2"><div class="vp-bg-num">02</div><div class="vp-icon">🚢</div><h3>Seamless Global Logistics</h3><p>Our in-house freight desk manages FCL, LCL, and bulk shipments across all major Incoterms. 42 countries served, with a 99.6% on-time delivery track record.</p></div>
+        <div class="vp-card fade-up delay-3"><div class="vp-bg-num">03</div><div class="vp-icon">📦</div><h3>Custom OEM Packaging</h3><p>Private label and OEM packaging for all products. Fully compliant with destination-country labeling regulations, at MOQs suited for growing businesses.</p></div>
+        <div class="vp-card fade-up delay-4"><div class="vp-bg-num">04</div><div class="vp-icon">✅</div><h3>100% Compliance Guarantee</h3><p>Full phytosanitary, customs, and destination-country regulatory compliance on every shipment — guaranteed and backed by our in-house trade compliance team.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners">
+    <div class="c">
+      <div style="text-align:center;margin-bottom:30px;"><span class="label" style="display:block;text-align:center;">Buyer Markets</span><p style="font-size:.86rem;">Active partnerships across 6 continents</p></div>
+      <div class="p-logos">
+        <div class="p-logo"><span class="fl">🇩🇪</span><span class="cn">European Union</span></div>
+        <div class="p-logo"><span class="fl">🇺🇸</span><span class="cn">North America</span></div>
+        <div class="p-logo"><span class="fl">🇸🇦</span><span class="cn">GCC & MENA</span></div>
+        <div class="p-logo"><span class="fl">🇯🇵</span><span class="cn">Asia Pacific</span></div>
+        <div class="p-logo"><span class="fl">🇬🇧</span><span class="cn">United Kingdom</span></div>
+        <div class="p-logo"><span class="fl">🌍</span><span class="cn">Sub-Saharan Africa</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="c ctr">
+      <span class="label" style="display:block;text-align:center;color:rgba(28,55,56,.5);">Ready to Source Smarter?</span>
+      <h2 style="margin-bottom:12px;">Secure Your Supply Chain — Today.</h2>
+      <p style="margin:0 auto 32px;max-width:460px;">Submit an RFQ and receive a tailored sourcing proposal within 12 business hours.</p>
+      <div style="display:flex;gap:13px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-navy btn-lg" onclick="openModal()">Request a Quote →</button>
+        <button class="btn btn-outline-gold btn-lg" onclick="go('contact')" style="border-color:rgba(28,55,56,.3);color:var(--navy);">Submit Full RFQ</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /pg-home -->
+
+<!-- ════════════════════════════════════════════════
+     ABOUT — CHANGE 1: smaller page hero title
+     CHANGE 3: real images added
+     ════════════════════════════════════════════════ -->
+<div id="pg-about" class="pg">
+  <div class="pg-hero">
+    <div class="c pg-hero-in ctr">
+      <span class="label" style="display:block;text-align:center;">Who We Are</span>
+      <!-- CHANGE 1: smaller title -->
+      <h1 class="pg-hero-title-sm" style="color:var(--white);max-width:680px;margin:0 auto 16px;">
+        Connecting Global Markets with <em style="color:var(--gold);">Compliant, Premium Sourcing</em>
+      </h1>
+      <div class="divider divider-c"></div>
+      <p style="color:rgba(255,255,255,.5);max-width:560px;margin:0 auto;">Since 2008, SMTrade Global has been the trusted bridge between world-class chemical manufacturers and international buyers who demand quality, consistency, and compliance.</p>
+    </div>
+  </div>
+
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="mission-split">
+        <div class="mv-wrap fade-up"><div class="mv-img">🌐</div><div class="mv-badge"><div class="bn">15+</div><div class="bl">Years in Global Trade</div></div></div>
+        <div class="fade-up delay-2">
+          <span class="label">Our Mission</span>
+          <h2>We Are the Quality Gatekeepers of Global Trade</h2>
+          <div class="divider"></div>
+          <p style="margin-bottom:16px;">SMTrade Global was built on one principle: international buyers deserve a partner who does the hard work — so they don't have to. We audit suppliers, enforce quality standards, navigate regulatory complexity, and ensure every container that bears our name meets the standard you expect.</p>
+          <p>Our mission is to make compliant, premium global sourcing accessible, predictable, and reliable — for businesses at every stage of growth.</p>
+          <div style="background:var(--white);border-left:3px solid var(--gold);padding:16px 20px;margin-top:20px;border-radius:0 var(--r) var(--r) 0;box-shadow:var(--s-sm);">
+            <h4 style="font-family:var(--f-body);font-size:.9rem;color:var(--navy);margin-bottom:6px;">Zero-Risk Sourcing Guarantee</h4>
+            <p style="font-size:.8rem;color:var(--gray-600);margin:0;line-height:1.5;">All bulk shipments carry comprehensive marine insurance (CIF) by default. Pricing is locked at the time of Proforma Invoice to protect you against currency fluctuations.</p>
+          </div>
+          <div style="margin-top:30px;display:flex;gap:11px;flex-wrap:wrap;"><button class="btn btn-gold" onclick="go('process')">Our Process →</button><button class="btn btn-outline-gold" onclick="go('quality')">Quality Standards</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pad" style="background:var(--white);">
+    <div class="c">
+      <div class="sh ctr fade-up"><span class="label" style="display:block;text-align:center;">Sourcing Network</span><h2>Built on Trust. Enforced by Process.</h2><div class="divider divider-c"></div><p style="margin:0 auto;">320+ pre-qualified suppliers across 18 countries — every one audited, tested, and approved.</p></div>
+      <div class="stats3 fade-up"><div class="s3"><div class="n">47</div><div class="l">Point Vendor Audit</div></div><div class="s3"><div class="n">320+</div><div class="l">Approved Suppliers</div></div><div class="s3"><div class="n">100%</div><div class="l">Batch Lab Tested</div></div></div>
+    </div>
+  </section>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="sh ctr fade-up"><span class="label" style="display:block;text-align:center;">The Team</span><h2>Expertise You Can Rely On</h2><div class="divider divider-c"></div></div>
+      <div class="team-grid">
+        <div class="team-c fade-up delay-1"><div class="team-ava">👨‍💼</div><div class="team-body"><h3>Rajiv Mehta</h3><div class="team-role">Managing Director</div><p>18 years in international commodity trade. Expert in complex multi-origin sourcing, risk management, and long-term buyer relationships.</p></div></div>
+        <div class="team-c fade-up delay-2"><div class="team-ava">👩‍🔬</div><div class="team-body"><h3>Dr. Priya Nair</h3><div class="team-role">Head of Quality & Compliance</div><p>PhD in Food Science. Certified REACH auditor. Oversees all third-party lab testing and certification management across our supplier network.</p></div></div>
+        <div class="team-c fade-up delay-3"><div class="team-ava">👨‍✈️</div><div class="team-body"><h3>Arjun Shetty</h3><div class="team-role">Head of Global Logistics</div><p>12 years in freight forwarding and customs brokerage. Manages logistics across 42 countries and all major shipping lanes.</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CSR — unchanged -->
+<div id="pg-csr" class="pg">
+  <div class="pg-hero" style="background:linear-gradient(150deg,#2D4A4B 0%,var(--navy) 60%);"><div class="c pg-hero-in ctr"><span class="label" style="display:block;text-align:center;color:#E2CDAB;">Corporate Responsibility</span><h1 style="color:var(--white);">Trade That <em style="color:#E2CDAB;">Creates Good</em></h1><div class="divider divider-c" style="background:#E2CDAB;"></div><p style="color:rgba(255,255,255,.5);max-width:540px;margin:0 auto;">Responsible global trade is not optional — it is the foundation of sustainable partnerships. Our CSR commitments are embedded in every stage of our supply chain.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="csr-grid fade-up">
+        <div class="csr-c grn" style="grid-row:span 2;"><div class="csr-i">🤝</div><span class="label" style="color:#C8A97E;">Community Impact</span><h2 style="font-size:2rem;margin-bottom:12px;color:var(--white);">Ethical Labour.<br>Thriving Communities.</h2><p>We enforce a zero-tolerance policy on child labour and forced labour across our entire supplier network. Sourcing contracts include binding social compliance clauses, and we conduct unannounced worker welfare audits at all primary processing facilities.</p><div class="m-row"><div><div class="m-n">100%</div><div class="m-l">Suppliers Audited</div></div><div><div class="m-n">0</div><div class="m-l">Violations 2024</div></div><div><div class="m-n">3,200+</div><div class="m-l">Workers Covered</div></div></div></div>
+        <div class="csr-c"><div class="csr-i">🌱</div><h3>Fair Trade Sourcing</h3><p>We actively seek suppliers who pay fair farm-gate prices to smallholder farmers, ensuring communities at the origin share in the value created by global trade.</p></div>
+        <div class="csr-c"><div class="csr-i">🏫</div><h3>Community Investment</h3><p>Through our Foundation, 1% of annual revenue funds education and infrastructure projects in our primary sourcing regions.</p></div>
+      </div>
+      <div class="csr-grid fade-up" style="margin-top:20px;">
+        <div class="csr-c"><div class="csr-i">♻️</div><h3>Eco-Friendly Packaging</h3><p>80% of our export packaging has transitioned to recyclable or biodegradable materials, with a target of 100% by 2026.</p></div>
+        <div class="csr-c"><div class="csr-i">🌊</div><h3>Carbon-Conscious Shipping</h3><p>We optimise container loading to maximise utilisation and reduce per-tonne carbon emissions on every shipment.</p></div>
+        <div class="csr-c dk" style="grid-column:1/-1;"><div style="display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap;"><div style="font-size:2.2rem;">⚖️</div><div style="flex:1;"><span class="label">Governance</span><h3 style="color:var(--white);font-size:1.12rem;margin-bottom:9px;">Transparent Business. Zero Tolerance for Corruption.</h3><p>SMTrade Global maintains a strict anti-bribery and anti-corruption policy compliant with the UK Bribery Act and FCPA. Annual governance reviews, transparent financial reporting, and a confidential whistleblower channel for all stakeholders.</p></div><div style="display:flex;flex-direction:column;gap:10px;min-width:145px;"><div><div class="m-n" style="font-size:1.55rem;">-32%</div><div class="m-l">Carbon Intensity 2021–24</div></div><div><div class="m-n" style="font-size:1.55rem;">80%</div><div class="m-l">Eco Packaging Rate</div></div></div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PROCESS — unchanged -->
+<div id="pg-process" class="pg">
+  <div class="pg-hero"><div class="c pg-hero-in ctr"><span class="label" style="display:block;text-align:center;">Full Transparency</span><h1 style="color:var(--white);">From Origin to <em style="color:var(--gold);">Your Port.</em></h1><div class="divider divider-c"></div><p style="color:rgba(255,255,255,.5);max-width:560px;margin:0 auto;">Our procurement-to-delivery process is engineered for quality at every handoff — here is exactly how we work.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="timeline">
+        <div class="tl-spine"></div>
+        <div class="tl-row fade-up"><div class="tl-left"><div class="tl-card"><div class="tl-stage">Stage 01</div><h3>Raw Material Sourcing & Vendor Audits</h3><p>Every sourcing cycle begins with an exhaustive supplier evaluation. Our procurement team verifies current certification status and requests CoA for the specific lot being sourced.</p><div class="tl-feats"><div class="tl-feat">47-point pre-shipment vendor audit</div><div class="tl-feat">Unannounced facility inspection rights</div><div class="tl-feat">Multi-origin cross-sourcing for resilience</div><div class="tl-feat">Pesticide & heavy metal pre-screening</div></div></div></div><div class="tl-dc"><div class="tl-dot">01</div></div><div class="tl-right"></div></div>
+        <div class="tl-row fade-up"><div class="tl-left"></div><div class="tl-dc"><div class="tl-dot">02</div></div><div class="tl-right"><div class="tl-card"><div class="tl-stage">Stage 02</div><h3>Processing, Manufacturing & Hygiene Control</h3><p>All processing is conducted in GMP-certified facilities with documented HACCP plans. On-site QA representatives monitor critical control points throughout production.</p><div class="tl-feats"><div class="tl-feat">GMP & HACCP certified facilities</div><div class="tl-feat">In-line purity & particle size monitoring</div><div class="tl-feat">Dedicated allergen-segregated lines</div><div class="tl-feat">Scalable: 5 MT to 500 MT per consignment</div></div></div></div></div>
+        <div class="tl-row fade-up"><div class="tl-left"><div class="tl-card"><div class="tl-stage">Stage 03</div><h3>Custom Packaging & Private Labeling (OEM)</h3><p>Your brand, our expertise. Full OEM packaging service — from bulk sacks and flexi-tanks to retail-ready jars. Labeling reviewed by our compliance team before printing.</p><div class="tl-feats"><div class="tl-feat">Bulk, industrial & retail formats</div><div class="tl-feat">Private label & white-label available</div><div class="tl-feat">Label compliance: EU, FDA, SFDA, FSSAI</div><div class="tl-feat">Tamper-evident food-grade packaging</div></div></div></div><div class="tl-dc"><div class="tl-dot">03</div></div><div class="tl-right"></div></div>
+        <div class="tl-row fade-up"><div class="tl-left"></div><div class="tl-dc"><div class="tl-dot">04</div></div><div class="tl-right"><div class="tl-card"><div class="tl-stage">Stage 04</div><h3>Final QC, Container Stuffing & Freight Dispatch</h3><p>Every shipment undergoes pre-loading inspection by a third-party surveyor. Container stuffing is supervised and photographed. All shipping documents reviewed before the vessel departs.</p><div class="tl-feats"><div class="tl-feat">Third-party PSI (SGS / Bureau Veritas)</div><div class="tl-feat">Supervised & photographic stuffing record</div><div class="tl-feat">Full document pack: CoA, B/L, Phyto, Origin</div><div class="tl-feat">Real-time shipment tracking for buyers</div></div></div></div></div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-band"><div class="c ctr"><h2>Ready to Start Your First Order?</h2><p style="margin:12px auto 28px;max-width:420px;">Our trade desk will guide you through the process and provide a sourcing proposal within 12 hours.</p><button class="btn btn-navy btn-lg" onclick="openModal()">Request a Quote →</button></div></div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CHANGE 5: INDUSTRIES — new industry names
+     ════════════════════════════════════════════════ -->
+<div id="pg-industries" class="pg">
+  <div class="pg-hero"><div class="c pg-hero-in ctr"><span class="label" style="display:block;text-align:center;">Sector Expertise</span><h1 style="color:var(--white);">Industries We <em style="color:var(--gold);">Serve.</em></h1><div class="divider divider-c"></div><p style="color:rgba(255,255,255,.5);max-width:520px;margin:0 auto;">Our specialty chemical products are precision-qualified to meet the specific regulatory, purity, and performance standards of each industry we supply.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <!-- image removed -->
+      <div class="ind-grid">
+
+        <!-- CHANGE 5: New industry 1 -->
+        <div class="ind-c fade-up delay-1">
+          <div class="ind-em">⚙️</div>
+          <h3>Lithium & Calcium Greases</h3>
+          <p>12-HSA is the backbone thickener for high-performance lithium complex and calcium-based greases. Our product delivers consistent dropping point, texture uniformity, and thermal stability at high shear rates.</p>
+          <div class="ind-tags"><span class="ind-tag">NLGI Grade 0–3</span><span class="ind-tag">High Dropping Point</span><span class="ind-tag">12-HSA Grade</span><span class="ind-tag">ASTM D2265</span></div>
+        </div>
+
+        <!-- CHANGE 5: New industry 2 -->
+        <div class="ind-c fade-up delay-2">
+          <div class="ind-em">💄</div>
+          <h3>Cosmetics & Personal Care</h3>
+          <p>Ricinoleic Acid and 12-HSA serve as emulsifiers, emollients, and opacifiers in lipsticks, creams, lotions, and hair care products. Fully REACH-compliant and certified under ISO 22716 GMP for cosmetics.</p>
+          <div class="ind-tags"><span class="ind-tag">REACH Compliant</span><span class="ind-tag">ISO 22716</span><span class="ind-tag">IFRA Approved</span><span class="ind-tag">SDS Available</span></div>
+        </div>
+
+        <!-- CHANGE 5: New industry 3 -->
+        <div class="ind-c fade-up delay-3">
+          <div class="ind-em">🏭</div>
+          <h3>Plastics & Rubber Manufacturing</h3>
+          <p>Used as internal and external lubricants, mould-release agents, and slip additives in PVC, polyolefins, and rubber compounds. Improves surface finish, reduces sticking, and enhances processability.</p>
+          <div class="ind-tags"><span class="ind-tag">PVC Lubricant</span><span class="ind-tag">Mould Release</span><span class="ind-tag">Slip Agent</span><span class="ind-tag">ASTM D3218</span></div>
+        </div>
+
+        <!-- CHANGE 5: New industry 4 -->
+        <div class="ind-c fade-up">
+          <div class="ind-em">🎨</div>
+          <h3>Paints, Inks & Coatings</h3>
+          <p>Our fatty acid derivatives function as dispersing agents, rheology modifiers, and surface-active agents in industrial and decorative paints, printing inks, and UV-curable coatings worldwide.</p>
+          <div class="ind-tags"><span class="ind-tag">Rheology Modifier</span><span class="ind-tag">Dispersant</span><span class="ind-tag">Wetting Agent</span><span class="ind-tag">ISO 3251</span></div>
+        </div>
+
+        <!-- CHANGE 5: New industry 5 -->
+        <div class="ind-c fade-up delay-1">
+          <div class="ind-em">🔬</div>
+          <h3>Standard Industrial Flakes</h3>
+          <p>12-HSA is exported in refined flake form for easy handling and accurate dosing in batch manufacturing. Supplied to compounders, specialty chemical blenders, and toll manufacturers across Europe and Asia.</p>
+          <div class="ind-tags"><span class="ind-tag">Flake Form</span><span class="ind-tag">Low Moisture</span><span class="ind-tag">Consistent HV</span><span class="ind-tag">Jumbo Bags</span></div>
+        </div>
+
+        <!-- CHANGE 5: New industry 6 -->
+        <div class="ind-c fade-up delay-2">
+          <div class="ind-em">💊</div>
+          <h3>Micronized Powder Form</h3>
+          <p>Micronized 12-HSA powder (D50 &lt; 20 µm) is supplied for pharmaceutical tablet lubrication, dry powder inhalation excipients, and high-performance cosmetic powder blending applications.</p>
+          <div class="ind-tags"><span class="ind-tag">D50 &lt; 20 µm</span><span class="ind-tag">Pharma Grade</span><span class="ind-tag">Micronized</span><span class="ind-tag">EP/USP Ref.</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CHANGE 4: PRODUCTS — chemicals category only
+     CHANGE 1: smaller hero title
+     ════════════════════════════════════════════════ -->
+<div id="pg-products" class="pg">
+  <div class="prod-top">
+    <div class="c">
+      <span class="label">Chemical Catalogue</span>
+      <h1 class="pg-hero-title-sm" style="color:var(--white);">Our <em style="color:var(--gold);">Specialty Chemical Products.</em></h1>
+      <div class="divider divider-c" style="margin-top:18px;"></div>
+      <p style="max-width:520px;margin:0 auto;color:rgba(255,255,255,.55);">Premium castor-derived chemicals and specialty fatty acid products, exported with full third-party certification to buyers across 42 countries.</p>
+    </div>
+  </div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <!-- CHANGE 4: Only chemicals filter, no other categories -->
+      <div class="filter-row">
+        <button class="f-btn act" onclick="filterP('all',this)">All Chemicals</button>
+        <button class="f-btn" onclick="filterP('hsa',this)">Hydroxystearic Acids</button>
+        <button class="f-btn" onclick="filterP('castor',this)">Castor Derivatives</button>
+        <button class="f-btn" onclick="filterP('fatty',this)">Fatty Acids</button>
+      </div>
+      <div class="prod-grid" id="prod-grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- QUALITY — unchanged -->
+<div id="pg-quality" class="pg">
+  <div class="pg-hero"><div class="c pg-hero-in ctr"><span class="label" style="display:block;text-align:center;">Quality & Compliance</span><h1 style="color:var(--white);">Uncompromising Standards. <em style="color:var(--gold);">Every Shipment.</em></h1><div class="divider divider-c"></div><p style="color:rgba(255,255,255,.5);max-width:560px;margin:0 auto;">Quality at SMTrade Global is a company-wide culture enforced at every stage through documented processes and independent third-party verification.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="q-split">
+        <div>
+          <div class="sh fade-up"><span class="label">Quality System</span><h2>Multi-Stage Quality Assurance</h2><div class="divider"></div><p>Independent verification at every critical control point — we do not rely on supplier declarations alone.</p></div>
+          <div class="fade-up">
+            <div class="qc-step"><div class="qc-n">01</div><div><h3>Supplier Pre-Qualification Audit</h3><p>Every supplier passes our 47-point facility and compliance audit before any material is sourced. Covers GMP adherence, calibration records, and environmental compliance. Conducted annually.</p></div></div>
+            <div class="qc-step"><div class="qc-n">02</div><div><h3>In-Process Monitoring & Lot Sampling</h3><p>On-site QA representatives collect samples at defined production intervals, testing for moisture, particle size, colour, and pH before each lot is approved for packing.</p></div></div>
+            <div class="qc-step"><div class="qc-n">03</div><div><h3>Third-Party Laboratory Testing</h3><p>Every outgoing shipment tested by an accredited third-party lab (SGS, Eurofins, or Bureau Veritas). Panels are customised by product and destination market requirements.</p></div></div>
+            <div class="qc-step"><div class="qc-n">04</div><div><h3>Pre-Shipment Inspection & Container Survey</h3><p>An independent PSI verifies the final product against purchase specification before loading, confirming quantity, quality, packaging integrity, and marks & numbers.</p></div></div>
+            <div class="qc-step" style="border-bottom:none;"><div class="qc-n">05</div><div><h3>Non-Conformance Protocol</h3><p>Written response within 24 hours, root cause investigation within 7 days, corrective action plan within 14 days. We stand behind every shipment.</p></div></div>
+          </div>
+        </div>
+        <div class="fade-up delay-2">
+          <div class="doc-sidebar">
+            <span class="label">Document Pack</span>
+            <h3 style="color:var(--white);margin-bottom:20px;font-size:1.05rem;">Every shipment includes:</h3>
+            <div class="doc-item">Certificate of Analysis (CoA)</div>
+            <div class="doc-item">Bill of Lading (B/L)</div>
+            <div class="doc-item">Phytosanitary Certificate</div>
+            <div class="doc-item">Certificate of Origin</div>
+            <div class="doc-item">PSI Report (SGS / Bureau Veritas)</div>
+            <div class="doc-item">Container Stuffing Photographs</div>
+            <div class="doc-item">MSDS / SDS (where applicable)</div>
+            <button class="btn btn-gold" style="width:100%;justify-content:center;margin-top:24px;" onclick="openModal()">Request Sample CoA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pad" style="background:var(--white);">
+    <div class="c">
+      <div class="sh ctr fade-up"><span class="label" style="display:block;text-align:center;">Certification Library</span><h2>The Standards We Uphold</h2><div class="divider divider-c"></div><p style="margin:0 auto;">Copies of all certificates available on request for any product in our catalogue.</p></div>
+      <div class="cert-grid">
+        <div class="cert-c fade-up delay-1"><div class="cert-seal">ISO</div><h3>ISO 9001:2015</h3><p>Quality management system certified to ISO 9001:2015, audited annually by an accredited certification body.</p></div>
+        <div class="cert-c fade-up delay-2"><div class="cert-seal">GMP</div><h3>Good Manufacturing Practice</h3><p>All processing and handling facilities operate under documented GMP protocols covering hygiene and personnel training.</p></div>
+        <div class="cert-c fade-up delay-3"><div class="cert-seal">REA</div><h3>REACH Compliance</h3><p>Full REACH registration and dossier management for all applicable chemical substances exported to the European Economic Area.</p></div>
+        <div class="cert-c fade-up"><div class="cert-seal">HAL</div><h3>Halal Certification</h3><p>Certified by internationally accredited Halal bodies. Full traceability to certified facilities where relevant.</p></div>
+        <div class="cert-c fade-up delay-1"><div class="cert-seal">KOS</div><h3>Kosher Certification</h3><p>Supervised by recognised Kashrut authorities. Certification letters and current validity status available on request.</p></div>
+        <div class="cert-c fade-up delay-2"><div class="cert-seal">ORG</div><h3>Organic Certification</h3><p>Certified under EU 848/2018 and USDA NOP. Transaction certificates available per shipment.</p></div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-band"><div class="c ctr"><h2>Secure Your Supply Chain — Get a Quote Today.</h2><p style="margin:12px auto 28px;max-width:450px;">Our compliance team will walk you through all relevant certification documentation for your target market.</p><button class="btn btn-navy btn-lg" onclick="openModal()">Get a Quote →</button></div></div>
+</div>
+
+<!-- BROCHURE — unchanged -->
+<div id="pg-brochure" class="pg">
+  <div class="pg-hero" style="background:var(--navy-mid);"><div class="c pg-hero-in ctr"><span class="label" style="display:block;text-align:center;">Digital Resources</span><h1 style="color:var(--white);">Our Interactive <em style="color:var(--gold);">E-Brochure</em></h1><div class="divider divider-c"></div><p style="color:rgba(255,255,255,.5);max-width:500px;margin:0 auto;">Browse our complete product range or download the high-resolution PDF catalogue for offline review by your procurement team.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+
+      <!-- PDF Preview Cards -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px;" class="fade-up">
+
+        <!-- 12-HSA Card -->
+        <div style="background:var(--white);border:1px solid var(--gray-200);border-radius:var(--rxl);overflow:hidden;box-shadow:var(--s-md);">
+          <div style="background:var(--navy);padding:32px;text-align:center;position:relative;overflow:hidden;">
+            <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(200,169,126,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(200,169,126,.05) 1px,transparent 1px);background-size:32px 32px;"></div>
+            <div style="position:relative;z-index:1;">
+              <div style="width:56px;height:56px;background:linear-gradient(135deg,var(--gold),var(--gold-li));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.6rem;">📄</div>
+              <h3 style="color:var(--white);font-size:1rem;margin-bottom:6px;">12-Hydroxystearic Acid</h3>
+              <div style="font-family:var(--f-mono);font-size:.7rem;color:var(--gold);letter-spacing:.08em;">CAS 106-14-9 · 12-HSA · C18H36O3</div>
+            </div>
+          </div>
+          <div style="padding:24px;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;">
+              <span style="font-family:var(--f-mono);font-size:.65rem;background:var(--gold-pale);border:1px solid rgba(200,169,126,.4);color:var(--navy);padding:3px 10px;border-radius:20px;">Industrial Grade</span>
+              <span style="font-family:var(--f-mono);font-size:.65rem;background:var(--gold-pale);border:1px solid rgba(200,169,126,.4);color:var(--navy);padding:3px 10px;border-radius:20px;">Cosmetic Grade</span>
+              <span style="font-family:var(--f-mono);font-size:.65rem;background:var(--gold-pale);border:1px solid rgba(200,169,126,.4);color:var(--navy);padding:3px 10px;border-radius:20px;">Pharma Grade</span>
+            </div>
+            <p style="font-size:.83rem;color:var(--gray-600);margin-bottom:18px;line-height:1.65;">Complete technical datasheet including specifications, test methods, GC profile, applications, and packaging options. 4-page professional brochure.</p>
+            <div style="background:var(--off-white);border-radius:var(--r);padding:12px 14px;margin-bottom:18px;font-size:.79rem;">
+              <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--gray-200);"><span style="color:var(--gray-400);">Format</span><strong>PDF · 4 Pages</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--gray-200);"><span style="color:var(--gray-400);">Content</span><strong>Specs + Applications</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:4px 0;"><span style="color:var(--gray-400);">Updated</span><strong>April 2025</strong></div>
+            </div>
+            <a href="smtrade_brochure.pdf" download="SMTrade_12HSA_Ricinoleic_Brochure.pdf" class="btn btn-gold" style="width:100%;justify-content:center;display:inline-flex;">⬇ Download Full Brochure (PDF)</a>
+          </div>
+        </div>
+
+        <!-- Ricinoleic Acid Card -->
+        <div style="background:var(--white);border:1px solid var(--gray-200);border-radius:var(--rxl);overflow:hidden;box-shadow:var(--s-md);">
+          <div style="background:var(--navy-mid);padding:32px;text-align:center;position:relative;overflow:hidden;">
+            <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(200,169,126,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(200,169,126,.05) 1px,transparent 1px);background-size:32px 32px;"></div>
+            <div style="position:relative;z-index:1;">
+              <div style="width:56px;height:56px;background:linear-gradient(135deg,var(--gold),var(--gold-li));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.6rem;">📄</div>
+              <h3 style="color:var(--white);font-size:1rem;margin-bottom:6px;">Ricinoleic Acid</h3>
+              <div style="font-family:var(--f-mono);font-size:.7rem;color:var(--gold);letter-spacing:.08em;">CAS 141-22-0 · RA · C18H34O3</div>
+            </div>
+          </div>
+          <div style="padding:24px;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;">
+              <span style="font-family:var(--f-mono);font-size:.65rem;background:var(--gold-pale);border:1px solid rgba(200,169,126,.4);color:var(--navy);padding:3px 10px;border-radius:20px;">Industrial Grade</span>
+              <span style="font-family:var(--f-mono);font-size:.65rem;background:var(--gold-pale);border:1px solid rgba(200,169,126,.4);color:var(--navy);padding:3px 10px;border-radius:20px;">Cosmetic Grade</span>
+              <span style="font-family:var(--f-mono);font-size:.65rem;background:var(--gold-pale);border:1px solid rgba(200,169,126,.4);color:var(--navy);padding:3px 10px;border-radius:20px;">Pharma Grade</span>
+            </div>
+            <p style="font-size:.83rem;color:var(--gray-600);margin-bottom:18px;line-height:1.65;">Detailed specification sheet covering fatty acid GC profile, physical properties, test methods, AOCS standards, and export packaging options. Same PDF download.</p>
+            <div style="background:var(--off-white);border-radius:var(--r);padding:12px 14px;margin-bottom:18px;font-size:.79rem;">
+              <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--gray-200);"><span style="color:var(--gray-400);">Format</span><strong>PDF · 4 Pages</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--gray-200);"><span style="color:var(--gray-400);">Content</span><strong>Specs + GC Profile</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:4px 0;"><span style="color:var(--gray-400);">Updated</span><strong>April 2025</strong></div>
+            </div>
+            <a href="smtrade_brochure.pdf" download="SMTrade_12HSA_Ricinoleic_Brochure.pdf" class="btn btn-outline-gold" style="width:100%;justify-content:center;display:inline-flex;">⬇ Download Full Brochure (PDF)</a>
+          </div>
+        </div>
+
+      </div><!-- /grid -->
+
+      <!-- Combined brochure download CTA -->
+      <div style="background:var(--navy);border-radius:var(--rxl);padding:42px;text-align:center;" class="fade-up">
+        <span class="label" style="display:block;text-align:center;">Complete Product Portfolio</span>
+        <h3 style="font-family:var(--f-display);font-size:1.6rem;font-weight:700;color:var(--white);margin-bottom:10px;">One PDF. Both Products. All Specifications.</h3>
+        <p style="color:rgba(255,255,255,.55);max-width:480px;margin:0 auto 28px;font-size:.88rem;">4-page professional brochure covering 12-Hydroxystearic Acid and Ricinoleic Acid — specifications, GC profiles, applications, and packaging. Ready to send to your procurement team.</p>
+        <div style="display:flex;gap:13px;justify-content:center;flex-wrap:wrap;">
+          <a href="smtrade_brochure.pdf" download="SMTrade_Product_Brochure.pdf" class="btn btn-gold btn-lg">⬇ Download PDF Brochure</a>
+          <button class="btn btn-outline-white btn-lg" onclick="go('contact')">Request Physical Copy</button>
+        </div>
+        <p style="margin-top:14px;font-size:.74rem;color:rgba(255,255,255,.28);">PDF · 4 Pages · Navy & Gold Professional Design · Updated April 2025</p>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CHANGE 6: SPECIFICATIONS PAGE — replaces Downloads
+     Real technical data tables for 12-HSA and Ricinoleic Acid
+     ════════════════════════════════════════════════ -->
+<div id="pg-specifications" class="pg">
+
+  <div class="spec-hero">
+    <div class="c spec-hero-in ctr">
+      <span class="label" style="display:block;text-align:center;">Technical Data</span>
+      <h1 class="pg-hero-title-sm" style="color:var(--white);">Product <em style="color:var(--gold);">Specifications</em></h1>
+      <div class="divider divider-c"></div>
+      <p style="color:rgba(255,255,255,.55);max-width:560px;margin:0 auto;">Detailed technical specifications, test methods, and quality parameters for our flagship chemical products. All data reflects current production batches tested by accredited third-party laboratories.</p>
+    </div>
+  </div>
+
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+
+      <!-- Product selector tabs -->
+      <div class="spec-nav fade-up">
+        <button class="spec-nav-btn act" onclick="switchSpec('hsa',this)">12-Hydroxystearic Acid (12-HSA)</button>
+        <button class="spec-nav-btn" onclick="switchSpec('ra',this)">Ricinoleic Acid</button>
+      </div>
+
+      <!-- ── SPEC BLOCK: 12-HSA ── -->
+      <div id="spec-hsa" class="spec-product fade-up">
+
+        <div class="spec-product-header">
+          <img src="data:image/jpeg;base64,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" alt="12-Hydroxystearic Acid" class="spec-product-img" loading="lazy"/>
+          <div class="spec-product-intro">
+            <h2>12-Hydroxystearic Acid</h2>
+            <div class="spec-cas-row">
+              <span class="spec-cas">CAS No. 106-14-9</span>
+              <span class="spec-grade-tag">Industrial Grade</span>
+              <span class="spec-grade-tag">Cosmetic Grade</span>
+            </div>
+            <p>A high-purity hydroxy fatty acid produced by catalytic hydrogenation of ricinoleic acid derived from cold-pressed castor oil. 12-HSA is the primary thickening agent in lithium and calcium complex greases and a multifunctional cosmetic ingredient used globally. Supplied in both refined flake and micronized powder form.</p>
+            <p style="margin-top:8px;"><strong style="color:var(--navy);">Molecular Formula:</strong> C₁₈H₃₆O₃ &nbsp;|&nbsp; <strong style="color:var(--navy);">Molecular Weight:</strong> 300.48 g/mol &nbsp;|&nbsp; <strong style="color:var(--navy);">EINECS:</strong> 203-366-1</p>
+          </div>
+        </div>
+
+        <!-- Physical & Chemical Properties -->
+        <div class="spec-section-head"><div class="spec-section-line"></div><h4>Physical & Chemical Properties</h4><div class="spec-section-line"></div></div>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead><tr><th>Parameter</th><th>Specification</th><th>Typical Value</th><th>Test Method</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="spec-param">Appearance</td><td class="spec-value">White to off-white flakes or powder</td><td class="spec-value">White flakes</td><td class="spec-method">Visual</td><td><span class="spec-result pass">Conforms</span></td></tr>
+              <tr><td class="spec-param">Hydroxyl Value</td><td class="spec-value">155 – 165 mg KOH/g</td><td class="spec-value">160 mg KOH/g</td><td class="spec-method">AOCS Cd 13-60</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Acid Value</td><td class="spec-value">175 – 185 mg KOH/g</td><td class="spec-value">180 mg KOH/g</td><td class="spec-method">AOCS Cd 3d-63</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Saponification Value</td><td class="spec-value">185 – 195 mg KOH/g</td><td class="spec-value">190 mg KOH/g</td><td class="spec-method">AOCS Cd 3-25</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Iodine Value</td><td class="spec-value">Max 3.0 g I₂/100g</td><td class="spec-value">1.8 g I₂/100g</td><td class="spec-method">AOCS Cd 1-25</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Melting Point</td><td class="spec-value">75 – 78 °C</td><td class="spec-value">76.5 °C</td><td class="spec-method">ASTM D87</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Colour (Gardner)</td><td class="spec-value">Max 2</td><td class="spec-value">1</td><td class="spec-method">AOCS Td 1a-64</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Moisture Content</td><td class="spec-value">Max 0.5%</td><td class="spec-value">0.2%</td><td class="spec-method">Karl Fischer</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Free Fatty Acid</td><td class="spec-value">Max 1.0% (as stearic acid)</td><td class="spec-value">0.4%</td><td class="spec-method">AOCS Ca 5a-40</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Ash Content</td><td class="spec-value">Max 0.1%</td><td class="spec-value">0.03%</td><td class="spec-method">AOCS Ca 11a-76</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Heavy Metals (as Pb)</td><td class="spec-value">Max 10 ppm</td><td class="spec-value">&lt; 2 ppm</td><td class="spec-method">ICP-MS</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">12-Hydroxy Content</td><td class="spec-value">Min 90%</td><td class="spec-value">92%</td><td class="spec-method">GC Analysis</td><td><span class="spec-result pass">Pass</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Micronized Grade -->
+        <div class="spec-section-head" style="margin-top:36px;"><div class="spec-section-line"></div><h4>Micronized Powder Grade — Additional Parameters</h4><div class="spec-section-line"></div></div>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead><tr><th>Parameter</th><th>Specification</th><th>Typical Value</th><th>Test Method</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="spec-param">Particle Size D10</td><td class="spec-value">Max 8 µm</td><td class="spec-value">5.2 µm</td><td class="spec-method">Laser Diffraction</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Particle Size D50</td><td class="spec-value">Max 20 µm</td><td class="spec-value">14.6 µm</td><td class="spec-method">Laser Diffraction</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Particle Size D90</td><td class="spec-value">Max 40 µm</td><td class="spec-value">32.1 µm</td><td class="spec-method">Laser Diffraction</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Bulk Density</td><td class="spec-value">0.30 – 0.45 g/cm³</td><td class="spec-value">0.38 g/cm³</td><td class="spec-method">DIN EN ISO 60</td><td><span class="spec-result pass">Pass</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="spec-footer-grid">
+          <div class="spec-box">
+            <h4>Key Applications</h4>
+            <ul>
+              <li>Lithium & Lithium Complex Grease Thickener (NLGI 0–3)</li>
+              <li>Calcium & Calcium Sulphonate Grease Manufacturing</li>
+              <li>Cosmetic Emulsifier, Opacifier & Consistency Factor</li>
+              <li>Lipstick, Lip Balm & Solid Cosmetics Structuring Agent</li>
+              <li>PVC & Polymer Processing Lubricant</li>
+              <li>Pharmaceutical Tablet Lubricant (Micronized Grade)</li>
+              <li>Dry Powder Inhalation (DPI) Excipient</li>
+              <li>Textile Finishing & Wax Blends</li>
+            </ul>
+          </div>
+          <div class="spec-box">
+            <h4>Packaging & MOQ</h4>
+            <div class="spec-pkg-tags">
+              <div class="spec-pkg-tag">25 kg Multi-Wall Paper Bags</div>
+              <div class="spec-pkg-tag">500 kg Jumbo Bags (FIBC)</div>
+              <div class="spec-pkg-tag">Metric Tonne Bulk</div>
+              <div class="spec-pkg-tag">Private Label Available</div>
+            </div>
+            <div style="margin-top:16px;padding:14px;background:var(--off-white);border-radius:var(--r);border:1px solid var(--gray-200);">
+              <div style="display:flex;justify-content:space-between;font-size:.83rem;padding:5px 0;border-bottom:1px solid var(--gray-200);"><span style="color:var(--gray-400);">Minimum Order Qty</span><strong>1 Metric Tonne</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:.83rem;padding:5px 0;border-bottom:1px solid var(--gray-200);"><span style="color:var(--gray-400);">Lead Time (stock)</span><strong>7 – 10 days</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:.83rem;padding:5px 0;border-bottom:1px solid var(--gray-200);"><span style="color:var(--gray-400);">Standard Incoterm</span><strong>FOB / CIF Mumbai</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:.83rem;padding:5px 0;"><span style="color:var(--gray-400);">Sample Available</span><strong>500g – Free (courier cost buyer)</strong></div>
+            </div>
+            <button class="btn btn-gold btn-sm" style="width:100%;justify-content:center;margin-top:16px;" onclick="openModal()">Request Pricing & Sample →</button>
+          </div>
+        </div>
+
+      </div><!-- /spec-hsa -->
+
+      <!-- ── SPEC BLOCK: Ricinoleic Acid ── -->
+      <div id="spec-ra" class="spec-product fade-up" style="display:none;">
+
+        <div class="spec-product-header">
+          <img src="data:image/jpeg;base64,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" alt="Ricinoleic Acid" class="spec-product-img" loading="lazy"/>
+          <div class="spec-product-intro">
+            <h2>Ricinoleic Acid</h2>
+            <div class="spec-cas-row">
+              <span class="spec-cas">CAS No. 141-22-0</span>
+              <span class="spec-grade-tag">Pharma Grade</span>
+              <span class="spec-grade-tag">Cosmetic Grade</span>
+              <span class="spec-grade-tag">Industrial Grade</span>
+            </div>
+            <p>Ricinoleic acid is a naturally occurring unsaturated omega-9 fatty acid that constitutes ~85–90% of the fatty acid composition of castor oil. Obtained by saponification and acidulation of castor oil, it is prized for its anti-inflammatory, antimicrobial, and lubricating properties. Available in both standard liquid and refined grades.</p>
+            <p style="margin-top:8px;"><strong style="color:var(--navy);">Molecular Formula:</strong> C₁₈H₃₄O₃ &nbsp;|&nbsp; <strong style="color:var(--navy);">Molecular Weight:</strong> 298.46 g/mol &nbsp;|&nbsp; <strong style="color:var(--navy);">EINECS:</strong> 205-470-2</p>
+          </div>
+        </div>
+
+        <!-- Physical & Chemical Properties -->
+        <div class="spec-section-head"><div class="spec-section-line"></div><h4>Physical & Chemical Properties</h4><div class="spec-section-line"></div></div>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead><tr><th>Parameter</th><th>Specification</th><th>Typical Value</th><th>Test Method</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="spec-param">Appearance</td><td class="spec-value">Clear to slightly yellow viscous liquid</td><td class="spec-value">Light yellow liquid</td><td class="spec-method">Visual</td><td><span class="spec-result pass">Conforms</span></td></tr>
+              <tr><td class="spec-param">Ricinoleic Acid Content</td><td class="spec-value">Min 85%</td><td class="spec-value">88.5%</td><td class="spec-method">GC-FID (AOCS Ce 1e-91)</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Acid Value</td><td class="spec-value">176 – 182 mg KOH/g</td><td class="spec-value">179 mg KOH/g</td><td class="spec-method">AOCS Cd 3d-63</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Iodine Value</td><td class="spec-value">85 – 95 g I₂/100g</td><td class="spec-value">90 g I₂/100g</td><td class="spec-method">AOCS Cd 1-25</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Hydroxyl Value</td><td class="spec-value">155 – 175 mg KOH/g</td><td class="spec-value">163 mg KOH/g</td><td class="spec-method">AOCS Cd 13-60</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Saponification Value</td><td class="spec-value">178 – 188 mg KOH/g</td><td class="spec-value">184 mg KOH/g</td><td class="spec-method">AOCS Cd 3-25</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Colour — Lovibond (5.25")</td><td class="spec-value">Y Max 20 / R Max 2.0</td><td class="spec-value">Y 12 / R 1.4</td><td class="spec-method">AOCS Cc 13b-45</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Moisture Content</td><td class="spec-value">Max 0.3%</td><td class="spec-value">0.12%</td><td class="spec-method">Karl Fischer (AOCS Ca 2e-84)</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Specific Gravity (25°C)</td><td class="spec-value">0.940 – 0.960 g/cm³</td><td class="spec-value">0.952 g/cm³</td><td class="spec-method">ASTM D1298</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Peroxide Value</td><td class="spec-value">Max 10 meq O₂/kg</td><td class="spec-value">3.2 meq O₂/kg</td><td class="spec-method">AOCS Cd 8b-90</td><td><span class="spec-result pass">Pass</span></td></tr>
+              <tr><td class="spec-param">Unsaponifiable Matter</td><td class="spec-value">Max 1.5%</td><td class="spec-value">0.6%</td><td class="spec-method">AOCS Ca 6a-40</td><td><span class="spec-result pass">Pass</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Fatty Acid Profile -->
+        <div class="spec-section-head" style="margin-top:36px;"><div class="spec-section-line"></div><h4>Fatty Acid Profile (GC Analysis)</h4><div class="spec-section-line"></div></div>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead><tr><th>Fatty Acid</th><th>Common Name</th><th>Typical %</th><th>Test Method</th></tr></thead>
+            <tbody>
+              <tr><td class="spec-param">C18:1 (12-OH)</td><td class="spec-value">Ricinoleic Acid</td><td class="spec-value"><strong>85.0 – 92.0%</strong></td><td class="spec-method">GC-FID</td></tr>
+              <tr><td class="spec-param">C18:2</td><td class="spec-value">Linoleic Acid</td><td class="spec-value">3.0 – 6.0%</td><td class="spec-method">GC-FID</td></tr>
+              <tr><td class="spec-param">C18:1</td><td class="spec-value">Oleic Acid</td><td class="spec-value">2.0 – 4.5%</td><td class="spec-method">GC-FID</td></tr>
+              <tr><td class="spec-param">C18:0</td><td class="spec-value">Stearic Acid</td><td class="spec-value">Max 2.0%</td><td class="spec-method">GC-FID</td></tr>
+              <tr><td class="spec-param">C16:0</td><td class="spec-value">Palmitic Acid</td><td class="spec-value">Max 1.5%</td><td class="spec-method">GC-FID</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="spec-footer-grid">
+          <div class="spec-box">
+            <h4>Key Applications</h4>
+            <ul>
+              <li>High-Performance Lubricant & Grease Formulations</li>
+              <li>Cosmetic Emollient, Conditioner & Skin Barrier Agent</li>
+              <li>Pharmaceutical Excipient & Drug Delivery Vehicle</li>
+              <li>Anti-Inflammatory Topical Preparations (Ext. Use)</li>
+              <li>Polyurethane, Polyamide & Polymer Synthesis</li>
+              <li>Surfactant & Soap Manufacturing Feedstock</li>
+              <li>Textile & Fibre Spin Finish Lubricants</li>
+              <li>Biodiesel & Biobased Chemical Intermediate</li>
+            </ul>
+          </div>
+          <div class="spec-box">
+            <h4>Packaging & MOQ</h4>
+            <div class="spec-pkg-tags">
+              <div class="spec-pkg-tag">220 kg MS Drums</div>
+              <div class="spec-pkg-tag">1,000 kg IBC Tanks</div>
+              <div class="spec-pkg-tag">16,000–18,000 kg Flexi-Tank</div>
+              <div class="spec-pkg-tag">ISO Tank (Full)</div>
+            </div>
+            <div style="margin-top:16px;padding:14px;background:var(--off-white);border-radius:var(--r);border:1px solid var(--gray-200);">
+              <div style="display:flex;justify-content:space-between;font-size:.83rem;padding:5px 0;border-bottom:1px solid var(--gray-200);"><span style="color:var(--gray-400);">Minimum Order Qty</span><strong>1 Metric Tonne</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:.83rem;padding:5px 0;border-bottom:1px solid var(--gray-200);"><span style="color:var(--gray-400);">Lead Time (stock)</span><strong>5 – 10 days</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:.83rem;padding:5px 0;border-bottom:1px solid var(--gray-200);"><span style="color:var(--gray-400);">Standard Incoterm</span><strong>FOB / CIF Mundra / Mumbai</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:.83rem;padding:5px 0;"><span style="color:var(--gray-400);">Sample Available</span><strong>500 mL – Free (courier cost buyer)</strong></div>
+            </div>
+            <button class="btn btn-gold btn-sm" style="width:100%;justify-content:center;margin-top:16px;" onclick="openModal()">Request Pricing & Sample →</button>
+          </div>
+        </div>
+
+      </div><!-- /spec-ra -->
+
+      <!-- Bottom CTA -->
+      <div style="background:var(--navy);border-radius:var(--rxl);padding:48px;text-align:center;margin-top:48px;" class="fade-up">
+        <span class="label" style="display:block;text-align:center;">Need a Custom CoA?</span>
+        <h2 style="color:var(--white);margin-bottom:14px;font-size:1.8rem;">Request Batch-Specific Test Reports</h2>
+        <p style="color:rgba(255,255,255,.55);max-width:500px;margin:0 auto 28px;">Every shipment is supported by a full third-party CoA from SGS, Eurofins, or Bureau Veritas. Request a sample CoA for any product before placing your first order.</p>
+        <div style="display:flex;gap:13px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-gold btn-lg" onclick="openModal()">Request Sample CoA →</button>
+          <button class="btn btn-outline-white btn-lg" onclick="go('contact')">Contact Trade Desk</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div><!-- /pg-specifications -->
+
+<!-- FAQ — unchanged -->
+<div id="pg-faq" class="pg">
+  <div class="pg-hero"><div class="c pg-hero-in ctr"><span class="label" style="display:block;text-align:center;">Buyer Resources</span><h1 style="color:var(--white);">Trade with <em style="color:var(--gold);">Confidence.</em></h1><div class="divider divider-c"></div><p style="color:rgba(255,255,255,.5);max-width:510px;margin:0 auto;">Essential trade tools, reference guides, and answers to the most common questions from our international buyers.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="sh fade-up"><span class="label">Trade Tools</span><h2>Incoterms 2020 Reference</h2><div class="divider"></div><p>The right Incoterm determines your cost, risk, and responsibility. The most commonly used terms in our trade:</p></div>
+      <div class="inco-grid fade-up">
+        <div class="inco-c"><div class="inco-code">FOB</div><div class="inco-name">Free On Board</div><div class="inco-desc">Seller delivers on board the vessel at named port. Risk transfers to buyer once on board. Buyer arranges freight & insurance.</div></div>
+        <div class="inco-c"><div class="inco-code">CIF</div><div class="inco-name">Cost, Insurance & Freight</div><div class="inco-desc">Seller pays cost and freight to destination port and procures marine insurance. Risk transfers when goods are on board.</div></div>
+        <div class="inco-c"><div class="inco-code">DAP</div><div class="inco-name">Delivered at Place</div><div class="inco-desc">Seller delivers at named destination, ready for unloading. Seller bears all costs to destination. Buyer handles import duties.</div></div>
+        <div class="inco-c"><div class="inco-code">EXW</div><div class="inco-name">Ex Works</div><div class="inco-desc">Minimum seller obligation. Goods available at seller's premises. Buyer bears all costs and risks from pickup onwards.</div></div>
+        <div class="inco-c"><div class="inco-code">CFR</div><div class="inco-name">Cost & Freight</div><div class="inco-desc">Seller pays cost and freight to destination port. Buyer arranges marine cargo insurance on their own account.</div></div>
+        <div class="inco-c"><div class="inco-code">DDP</div><div class="inco-name">Delivered Duty Paid</div><div class="inco-desc">Maximum seller obligation. All duties and taxes paid. Highest cost for seller but lowest risk for buyer at named destination.</div></div>
+      </div>
+      <div class="sh fade-up" style="margin-top:24px;"><span class="label">Shipping Reference</span><h2>Standard Container Dimensions</h2><div class="divider"></div></div>
+      <div class="dim-grid fade-up">
+        <div class="dim-c"><h3 style="margin-bottom:14px;">📦 20ft Standard Container (1 TEU)</h3><table class="dim-tbl"><tr><th>Dimension</th><th>Internal</th><th>Door Opening</th></tr><tr><td>Length</td><td>5.900 m</td><td>—</td></tr><tr><td>Width</td><td>2.352 m</td><td>2.340 m</td></tr><tr><td>Height</td><td>2.395 m</td><td>2.280 m</td></tr><tr><td>Volume</td><td>33.2 m³</td><td>—</td></tr><tr><td>Max Payload</td><td>28,200 kg</td><td>—</td></tr></table></div>
+        <div class="dim-c"><h3 style="margin-bottom:14px;">📦 40ft Standard Container (2 TEU)</h3><table class="dim-tbl"><tr><th>Dimension</th><th>Internal</th><th>Door Opening</th></tr><tr><td>Length</td><td>12.025 m</td><td>—</td></tr><tr><td>Width</td><td>2.352 m</td><td>2.340 m</td></tr><tr><td>Height</td><td>2.395 m</td><td>2.280 m</td></tr><tr><td>Volume</td><td>67.7 m³</td><td>—</td></tr><tr><td>Max Payload</td><td>26,700 kg</td><td>—</td></tr></table></div>
+      </div>
+      <div class="sh fade-up" style="margin-top:68px;"><span class="label">FAQ</span><h2>Frequently Asked Questions</h2><div class="divider"></div></div>
+      <div id="faq-acc" class="fade-up"></div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT — unchanged -->
+<div id="pg-contact" class="pg">
+  <div class="pg-hero"><div class="c pg-hero-in ctr"><span class="label" style="display:block;text-align:center;">Get In Touch</span><h1 style="color:var(--white);">Submit Your <em style="color:var(--gold);">Request for Quotation</em></h1><div class="divider divider-c"></div><p style="color:rgba(255,255,255,.5);max-width:510px;margin:0 auto;">Complete the Smart RFQ form and our trade desk will respond with a tailored sourcing proposal within 12 business hours.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="rfq-wrap">
+        <div class="fade-up">
+          <div class="rfq-form">
+            <span class="label">Smart RFQ Form</span>
+            <h3 style="font-family:var(--f-display);font-size:1.6rem;margin-bottom:26px;font-weight:600;">Tell Us What You Need</h3>
+            <div class="frow2"><div class="fg"><label>Company Name *</label><input type="text" placeholder="Your company name"></div><div class="fg"><label>Your Name *</label><input type="text" placeholder="Your full name"></div></div>
+            <div class="frow2"><div class="fg"><label>Business Email *</label><input type="email" placeholder="purchasing@company.com"></div><div class="fg"><label>Phone / WhatsApp</label><input type="tel" placeholder="+1 (555) 000-0000"></div></div>
+            <div class="frow2"><div class="fg"><label>Country</label><input type="text" placeholder="Country of your company"></div><div class="fg"><label>Industry / Sector</label><select><option value="">Select your industry</option><option>Lubricants & Greases</option><option>Cosmetics & Personal Care</option><option>Pharmaceuticals</option><option>Plastics & Rubber</option><option>Paints, Inks & Coatings</option><option>Other</option></select></div></div>
+            <div class="fg"><label>Product(s) Required *</label><input type="text" placeholder="e.g. 12-Hydroxystearic Acid, Ricinoleic Acid"></div>
+            <div class="frow2"><div class="fg"><label>Quantity Required</label><input type="text" placeholder="e.g. 5 MT, 1 × 20ft FCL"></div><div class="fg"><label>Preferred Incoterm</label><select><option value="">Select Incoterm</option><option>FOB</option><option>CIF</option><option>DAP</option><option>CFR</option><option>EXW</option><option>DDP</option><option>Not Sure — Please Advise</option></select></div></div>
+            <div class="fg"><label>Target Destination Port</label><input type="text" placeholder="e.g. Port of Hamburg, Port of Los Angeles"></div>
+            <div class="fg"><label>Special Requirements / Notes</label><textarea placeholder="Specific grade, purity, certifications needed, packaging preferences, delivery timeline..."></textarea></div>
+            <div class="fg"><label>Upload Specification Sheet (Optional)</label><div class="upload-box" onclick="alert('File upload functionality ready for backend integration.')"><div style="font-size:1.8rem;margin-bottom:8px;">📎</div><div style="font-size:.84rem;color:var(--gray-600);">Drop your spec sheet here or click to browse</div><div style="font-size:.74rem;color:var(--gray-400);margin-top:4px;">PDF, XLSX, DOCX · Max 10 MB</div></div></div>
+            <button class="btn btn-gold btn-lg" style="width:100%;justify-content:center;" onclick="submitForm()">Submit RFQ — Response Within 12 Hours →</button>
+            <p style="text-align:center;font-size:.74rem;color:var(--gray-400);margin-top:10px;">🔒 Your information is confidential and will never be shared with third parties.</p>
+          </div>
+        </div>
+        <div class="contact-side fade-up delay-2">
+          <div class="rg-card"><div class="rg-num">12 Hrs</div><h3>Response Guarantee</h3><p>Every RFQ receives a tailored sourcing proposal — not an auto-reply — within 12 business hours.</p></div>
+          <div class="ca-card"><h3>📍 Global Offices</h3><div class="c-row"><span>🇮🇳</span><div><div style="font-weight:600;font-size:.85rem;">Head Office — India</div><div style="font-size:.8rem;color:var(--gray-600);">SMTrade Tower, Trade District, Mumbai 400001</div></div></div><div class="c-row"><span>🇦🇪</span><div><div style="font-weight:600;font-size:.85rem;">Regional Office — UAE</div><div style="font-size:.8rem;color:var(--gray-600);">DMCC, Jumeirah Lakes Towers, Dubai</div></div></div><div class="c-row"><span>🇬🇧</span><div><div style="font-weight:600;font-size:.85rem;">Liaison Office — UK</div><div style="font-size:.8rem;color:var(--gray-600);">5 Canada Square, Canary Wharf, London E14</div></div></div></div>
+          <div class="ca-card"><h3>📬 Direct Contact</h3><div class="c-row"><span>📧</span><span style="font-size:.85rem;font-weight:500;">trade@smtradeglobal.com</span></div><div class="c-row"><span>📞</span><span style="font-size:.85rem;font-weight:500;">+91 22 4000 0000</span></div><div class="c-row"><span>💬</span><span style="font-size:.85rem;font-weight:500;">WhatsApp: +91 98765 43210</span></div></div>
+          <div class="ca-card"><h3>⏰ Working Hours</h3><div class="c-row"><span style="font-size:.84rem;color:var(--gray-600);">Mon – Fri: 09:00 – 19:00 IST</span></div><div class="c-row"><span style="font-size:.84rem;color:var(--gray-600);">Sat: 09:00 – 14:00 IST</span></div><div class="c-row"><span style="font-size:.82rem;color:var(--gray-400);">Emergency queries handled 24/7 via WhatsApp.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER — unchanged -->
+<footer class="footer">
+  <div class="c">
+    <div class="footer-top">
+      <div class="fb-brand">
+        <div class="logo" onclick="go('home')" style="margin-bottom:0;">
+          <div class="logo-mark"><svg viewBox="0 0 34 34" fill="none"><polygon points="17,1.5 32.5,9.5 32.5,24.5 17,32.5 1.5,24.5 1.5,9.5" fill="none" stroke="#C8A97E" stroke-width="1.4"/><circle cx="17" cy="17" r="3.2" fill="#C8A97E"/></svg></div>
+          <div><div class="logo-name">SM<em style="color:var(--gold);">Trade</em></div><div class="logo-sub">Global Exports</div></div>
+        </div>
+        <p>Your reliable global partner for premium, compliant specialty chemical sourcing. Trusted by buyers across 42 countries since 2008.</p>
+        <div class="soc-row"><div class="soc-b">in</div><div class="soc-b">tw</div><div class="soc-b">wa</div><div class="soc-b">yt</div></div>
+      </div>
+      <div class="fc"><h4>Company</h4><ul><li><a href="#" onclick="go('about');return false;">About Us</a></li><li><a href="#" onclick="go('csr');return false;">CSR & Sustainability</a></li><li><a href="#">News</a></li></ul></div>
+      <div class="fc"><h4>Products</h4><ul><li><a href="#" onclick="go('products');return false;">Chemical Catalogue</a></li><li><a href="#" onclick="go('industries');return false;">Industries Served</a></li><li><a href="#" onclick="go('process');return false;">Our Process</a></li><li><a href="#" onclick="go('quality');return false;">Quality & Compliance</a></li><li><a href="#" onclick="go('specifications');return false;">Specifications</a></li></ul></div>
+      <div class="fc"><h4>Buyers</h4><ul><li><a href="#" onclick="go('faq');return false;">Trade FAQ</a></li><li><a href="#" onclick="go('faq');return false;">Incoterms Guide</a></li><li><a href="#" onclick="go('specifications');return false;">Specifications</a></li><li><a href="#" onclick="go('contact');return false;">Submit RFQ</a></li><li><a href="#">Track Shipment</a></li></ul></div>
+    </div>
+    <div class="footer-bot">
+      <p>© 2025 SMTrade Global Exports. All rights reserved.</p>
+      <div class="chips"><span class="chip">ISO 9001</span><span class="chip">GMP</span><span class="chip">REACH</span><span class="chip">Halal</span></div>
+      <p style="font-size:.7rem;">Privacy Policy · Terms of Trade</p>
+    </div>
+  </div>
+</footer>
+
+<div class="wa-float" title="Chat on WhatsApp" onclick="alert('Opening WhatsApp...')">💬</div>
+<div class="mob-bar" id="mob-bar">
+  <button class="btn btn-gold" onclick="openModal()">Get Quote</button>
+  <div class="mob-wa" onclick="alert('Opening WhatsApp...')">💬</div>
+</div>
+
+<div class="modal-ov" id="modal" onclick="handleOv(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <span class="label">Quick Quote Request</span>
+    <h3 style="font-family:var(--f-display);font-size:1.75rem;margin-bottom:24px;font-weight:600;">Get a Tailored Quote</h3>
+    <div class="fg"><label>Company Name *</label><input type="text" placeholder="Your company"></div>
+    <div class="fg"><label>Business Email *</label><input type="email" placeholder="you@company.com"></div>
+    <div class="fg"><label>Product(s) Required *</label><input type="text" placeholder="e.g. 12-HSA, Ricinoleic Acid"></div>
+    <div class="frow2"><div class="fg"><label>Quantity</label><input type="text" placeholder="e.g. 5 MT"></div><div class="fg"><label>Destination Country</label><input type="text" placeholder="e.g. Germany"></div></div>
+    <div class="fg"><label>Notes</label><textarea placeholder="Grade, purity, certifications needed, timeline..." style="min-height:74px;"></textarea></div>
+    <button class="btn btn-gold btn-lg" style="width:100%;justify-content:center;" onclick="submitModal()">Send Quote Request →</button>
+    <p style="text-align:center;font-size:.73rem;color:var(--gray-400);margin-top:10px;">Response within 12 business hours. 🔒 Confidential.</p>
+  </div>
+</div>
+
+<div id="google_translate_element" style="display:none;"></div>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script>
+function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'google_translate_element');}
+</script>
+
+<script>
+/* ── PAGE NAV ─────────────────────────────────── */
+const pages=['home','about','csr','process','industries','products','quality','brochure','specifications','faq','contact'];
+
+function go(id){
+  pages.forEach(p=>{
+    const el=document.getElementById('pg-'+p);
+    if(el)el.classList.remove('on');
+  });
+  const el=document.getElementById('pg-'+id);
+  if(el){el.classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
+
+  pages.forEach(p=>{
+    const navEl=document.getElementById('nav-'+p);
+    if(navEl)navEl.classList.toggle('active',p===id);
+  });
+
+  const resArr=['csr','brochure','specifications','faq'];
+  const resBtn=document.getElementById('nav-resources');
+  if(resBtn){resBtn.classList.toggle('active',resArr.includes(id));}
+
+  if(id==='products')buildProds();
+  if(id==='brochure')buildFB();
+  if(id==='faq')buildFAQ();
+
+  const mn=document.getElementById('mob-nav');
+  if(mn&&mn.style.display==='flex')mn.style.display='none';
+  setTimeout(initFU,120);
+}
+
+/* ── MOBILE ────────────────────────────────────── */
+function toggleMob(){
+  const m=document.getElementById('mob-nav');
+  m.style.display=m.style.display==='flex'?'none':'flex';
+}
+
+/* ── LANGUAGE ──────────────────────────────────── */
+const langs=['en','es','fr','ar','zh-CN'];
+const langNames=['🌐 EN','🌐 ES','🌐 FR','🌐 AR','🌐 ZH'];
+let li=0;
+function cycleLang(){
+  li=(li+1)%langs.length;
+  document.querySelectorAll('.lang-btn').forEach(e=>e.textContent=langNames[li]);
+  const sf=document.querySelector('#google_translate_element select');
+  if(sf){sf.value=langs[li];sf.dispatchEvent(new Event('change'));}
+}
+
+/* ── MODAL ─────────────────────────────────────── */
+function openModal(){document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';}
+function handleOv(e){if(e.target===document.getElementById('modal'))closeModal();}
+function submitModal(){alert('✅ Quote request submitted!\nOur trade desk will respond within 12 business hours.');closeModal();}
+function submitForm(){alert('✅ RFQ submitted!\nOur trade desk will respond within 12 business hours.');}
+
+/* ── SCROLL ANIMATIONS ─────────────────────────── */
+let fuObs;
+function initFU(){
+  if(fuObs)fuObs.disconnect();
+  fuObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');fuObs.unobserve(e.target);}});
+  },{threshold:0.07});
+  document.querySelectorAll('.pg.on .fade-up').forEach(el=>fuObs.observe(el));
+}
+
+/* ── CHANGE 4: PRODUCTS — chemicals only ──────── */
+const prods=[
+  {name:'12-Hydroxystearic Acid (Flakes)',cat:'hsa',emoji:'🔬',badge:'Industrial Grade',purity:'12-OH ≥90%',moq:'1 MT',pkg:'25kg bags / 500kg Jumbo Bags',desc:'Primary thickener for lithium & calcium complex greases. White flakes, consistent hydroxyl value.'},
+  {name:'12-Hydroxystearic Acid (Micronized)',cat:'hsa',emoji:'⚗️',badge:'Pharma Grade',purity:'D50 < 20 µm',moq:'500 kg',pkg:'25kg multi-wall bags',desc:'Micronized powder for pharmaceutical tablet lubrication and DPI excipient applications.'},
+  {name:'Ricinoleic Acid (Standard)',cat:'castor',emoji:'🧪',badge:'Industrial Grade',purity:'RA ≥85%',moq:'1 MT',pkg:'220kg MS Drums / Flexi-Tank',desc:'High-purity unsaturated fatty acid from castor oil. For lubricants, polymers, and surfactants.'},
+  {name:'Ricinoleic Acid (Cosmetic Grade)',cat:'castor',emoji:'💧',badge:'Cosmetic Grade',purity:'RA ≥87%, Low Colour',moq:'500 kg',pkg:'220kg MS Drums / IBC Tanks',desc:'Light colour, refined grade for cosmetics, personal care, and pharmaceutical topical use.'},
+  {name:'Hydrogenated Castor Oil (HCO)',cat:'castor',emoji:'🫙',badge:'Multi-Grade',purity:'IV Max 5',moq:'500 kg',pkg:'25kg bags / 200kg drums',desc:'Fully hydrogenated castor oil wax. Thickener in cosmetics, coatings, and PVC processing.'},
+  {name:'Castor Oil (First Pressing)',cat:'castor',emoji:'🌿',badge:'BP/USP Grade',purity:'Viscosity 8–12 St',moq:'1 MT',pkg:'200kg MS Drums / ISO Tank',desc:'Premium cold-pressed castor oil. Food-grade and pharmaceutical-grade available with full CoA.'},
+  {name:'Stearic Acid (Triple Pressed)',cat:'fatty',emoji:'🧴',badge:'Cosmetic Grade',purity:'≥99.0% C18:0',moq:'1 MT',pkg:'25kg bags / 500kg Jumbo Bags',desc:'High-purity triple-pressed stearic acid for emulsifiers, cosmetics, and rubber processing.'},
+  {name:'Oleic Acid',cat:'fatty',emoji:'🫒',badge:'Food / Industrial',purity:'≥75% C18:1',moq:'1 MT',pkg:'200kg drums / Flexi-Tank',desc:'Refined oleic acid from sunflower or tall oil origin. For lubricants, textiles, and cosmetics.'},
+  {name:'Palmitic Acid',cat:'fatty',emoji:'🌴',badge:'Food Grade',purity:'≥95% C16:0',moq:'1 MT',pkg:'25kg bags / 500kg Jumbo Bags',desc:'High-purity C16 saturated fatty acid for cosmetics, food emulsifiers, and rubber applications.'},
+];
+let curCat='all';
+function buildProds(){
+  const g=document.getElementById('prod-grid');
+  if(!g)return;
+  const list=curCat==='all'?prods:prods.filter(p=>p.cat===curCat);
+  g.innerHTML=list.map(p=>`
+    <div class="prod-c">
+      <div class="prod-img">${p.emoji}<span class="prod-badge">${p.badge}</span></div>
+      <div class="prod-body">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="prod-specs">
+          <div class="sp-r"><span class="sp-k">Purity / Grade</span><span class="sp-v">${p.purity}</span></div>
+          <div class="sp-r"><span class="sp-k">Min. Order Qty</span><span class="sp-v">${p.moq}</span></div>
+          <div class="sp-r"><span class="sp-k">Packaging</span><span class="sp-v">${p.pkg}</span></div>
+        </div>
+        <button class="btn btn-gold btn-sm" style="width:100%;justify-content:center;" onclick="openModal()">Request Pricing →</button>
+      </div>
+    </div>
+  `).join('');
+}
+/* CHANGE 4: filter buttons for chemicals only */
+function filterP(cat,btn){
+  curCat=cat;
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('act'));
+  btn.classList.add('act');
+  buildProds();
+}
+
+/* ── CHANGE 6: Spec page tab switcher ─────────── */
+function switchSpec(id,btn){
+  document.querySelectorAll('.spec-product').forEach(el=>el.style.display='none');
+  document.querySelectorAll('.spec-nav-btn').forEach(b=>b.classList.remove('act'));
+  document.getElementById('spec-'+id).style.display='block';
+  btn.classList.add('act');
+}
+
+/* ── FLIPBOOK ──────────────────────────────────── */
+const fbPages=[
+  {cover:true,title:'SMTrade Global',sub:'Chemical Catalogue 2024–25',emoji:'⚗️'},
+  {title:'Company Overview',body:'Established 2008. 42 countries served. Specialty chemical exporter. 320+ approved suppliers. Your trusted global sourcing partner.'},
+  {title:'12-Hydroxystearic Acid',body:'CAS 106-14-9 · Industrial & Pharma Grade · White Flakes & Micronized Powder · Key thickener for lithium & calcium greases.'},
+  {title:'Ricinoleic Acid',body:'CAS 141-22-0 · Industrial, Cosmetic & Pharma Grade · Liquid · Premier unsaturated fatty acid from castor oil origin.'},
+  {title:'Castor Oil Derivatives',body:'Hydrogenated Castor Oil (HCO), Castor Oil (BP/USP Grade), Dehydrated Castor Oil. All with full CoA and REACH documentation.'},
+  {title:'Specialty Fatty Acids',body:'Stearic Acid (Triple Pressed), Oleic Acid, Palmitic Acid — food, cosmetic, and industrial grades from certified origins.'},
+  {title:'Quality Certifications',body:'ISO 9001:2015 · GMP · REACH · Halal · Kosher · Organic. Full documentation and third-party CoA provided per shipment.'},
+  {title:'Packaging Options',body:'25 kg multi-wall bags · 200/220 kg MS drums · 500 kg Jumbo bags · IBC tanks · Flexi-tanks · ISO tank (bulk).'},
+  {title:'Logistics Capabilities',body:'FCL, LCL, and bulk liquid shipments. FOB/CIF Mundra & Mumbai. 15,000+ MT monthly export capacity. Real-time tracking.'},
+  {title:'Industries We Serve',body:'Lithium & Calcium Greases · Cosmetics · Plastics & Rubber · Paints & Inks · Pharma · Micronized Powder Grade.'},
+  {title:'CSR & Sustainability',body:'Ethical sourcing, zero child labour, eco-friendly packaging, and carbon-conscious logistics across all supply chains.'},
+  {title:'Contact & RFQ',body:'trade@smtradeglobal.com | +91 22 4000 0000\nMumbai · Dubai · London\n12-hour response guarantee.'},
+];
+let fbCur=0;
+function buildFB(){
+  const body=document.getElementById('fb-body');
+  if(!body)return;
+  const L=fbPages[fbCur],R=fbPages[fbCur+1];
+  body.innerHTML='';
+  if(L){
+    const d=document.createElement('div');
+    d.className='fb-pg'+(L.cover?' cover':'');
+    if(L.cover){
+      d.innerHTML=`<div style="font-size:3rem;margin-bottom:16px;">${L.emoji}</div>
+        <div style="font-family:var(--f-display);font-size:1.9rem;font-weight:700;color:var(--white);margin-bottom:6px;">${L.title}</div>
+        <div style="font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;color:var(--gold);">${L.sub}</div>`;
+    }else{
+      d.innerHTML=`<span style="font-family:var(--f-mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;margin-bottom:13px;"><span style="width:22px;height:1.5px;background:var(--gold);display:block;"></span>${L.title}</span>
+        <p style="font-size:.87rem;color:var(--gray-600);line-height:1.8;">${L.body}</p>`;
+    }
+    body.appendChild(d);
+  }
+  if(R){
+    const d=document.createElement('div');
+    d.className='fb-pg';
+    d.innerHTML=`<span style="font-family:var(--f-mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;margin-bottom:13px;"><span style="width:22px;height:1.5px;background:var(--gold);display:block;"></span>${R.title}</span>
+      <p style="font-size:.87rem;color:var(--gray-600);line-height:1.8;">${R.body}</p>`;
+    body.appendChild(d);
+  }
+  document.getElementById('fb-pn').textContent=fbCur+1;
+  document.getElementById('fb-c').textContent=fbCur+1;
+  document.getElementById('fb-t').textContent=fbPages.length;
+}
+function fbFlip(d){
+  const np=fbCur+(d*2);
+  if(np>=0&&np<fbPages.length){fbCur=np;buildFB();}
+}
+
+/* ── FAQ ───────────────────────────────────────── */
+const faqs=[
+  {q:'How do you handle currency fluctuations and exchange rate risks?',a:'We provide pricing locked in USD or EUR at the time of Proforma Invoice generation. For long-term contracts (6–12 months), we offer forward-contract pricing models to ensure your landed cost remains stable regardless of market volatility.'},
+  {q:'Do you assist with destination customs clearance and import duties?',a:'While we standardly quote FOB and CIF, we have a network of trusted customs brokers in 42 countries. If requested, we can quote on DDP (Delivered Duty Paid) terms and handle end-to-end clearance, ensuring no unexpected delays at your port.'},
+  {q:'What happens if a shipment is delayed at the port of origin?',a:'Our logistics team actively monitors vessel schedules daily. If a delay occurs due to carrier roll-overs, you are notified immediately with a revised ETA. We handle all demurrage and detention issues at origin, ensuring no extra costs fall to you.'},
+  {q:'How do you ensure consistency across multiple batches over a year?',a:'Consistency is achieved by sourcing from the same pre-approved manufacturing lines. We retain samples from every batch for 12 months. Any seasonal variations are communicated and approved by your QA team prior to dispatch.'},
+  {q:'What is your sample policy?',a:'We provide samples (up to 500g for most products) at no charge. The buyer is responsible for courier costs. For large or heavy samples, we may charge a nominal fee refundable against the first order. Dispatch is typically within 3–5 business days.'},
+  {q:'Do you provide Certificates of Analysis (CoA)?',a:'Yes. A full CoA from an accredited third-party laboratory (SGS or Bureau Veritas) is provided for every batch. The CoA is issued against the specific lot being shipped and sent for your approval before container stuffing.'},
+  {q:'Can you accommodate private label / OEM packaging?',a:'Absolutely. We offer complete OEM and private label services including custom printed sacks, boxes, and drums compliant with your destination country\'s labelling laws. OEM MOQs start at just 500kg.'},
+  {q:'Can I visit your processing facilities?',a:'We welcome buyer due diligence. Please contact our trade desk at least 2 weeks in advance. We can organise comprehensive guided tours of our logistics hubs and supplier facilities in our origin countries.'},
+];
+function buildFAQ(){
+  const acc=document.getElementById('faq-acc');
+  if(!acc||acc.children.length>0)return;
+  acc.innerHTML=faqs.map((f,i)=>`
+    <div class="faq-item" id="fi${i}">
+      <div class="faq-q" onclick="toggleFAQ(${i})">${f.q}<button class="faq-tog">+</button></div>
+      <div class="faq-a">${f.a}</div>
+    </div>
+  `).join('');
+}
+function toggleFAQ(i){
+  const it=document.getElementById('fi'+i);
+  const was=it.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(x=>x.classList.remove('open'));
+  if(!was)it.classList.add('open');
+}
+
+/* ── INIT ──────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded',()=>{
+  buildProds();
+  initFU();
+});
+</script>
+</body>
+</html>

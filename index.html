@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaTrade Global — Premium Merchant Export</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════════
+   DESIGN TOKENS — Website 1 Palette (unchanged)
+   Fonts: Cormorant Garamond / DM Sans / DM Mono
+   Animations: Website 2 (rings, depth, overlays)
+   ════════════════════════════════════════════════════ */
+:root{
+  --navy:      #0a1628;
+  --navy-mid:  #112240;
+  --navy-li:   #1a3259;
+  --gold:      #c9a84c;
+  --gold-li:   #e2c47b;
+  --gold-pale: #f5ecd4;
+  --white:     #ffffff;
+  --off-white: #f8f7f4;
+  --gray-100:  #f0eff0;
+  --gray-200:  #d8d6d8;
+  --gray-400:  #9a9a9a;
+  --gray-600:  #5c5c5c;
+  --text-dark: #0f1923;
+  --whatsapp:  #25d366;
+
+  --f-display: 'Cormorant Garamond', serif;
+  --f-body:    'DM Sans', sans-serif;
+  --f-mono:    'DM Mono', monospace;
+
+  --r:   4px;
+  --rl:  12px;
+  --rxl: 20px;
+
+  --s-sm:  0 2px 8px rgba(10,22,40,.08);
+  --s-md:  0 8px 32px rgba(10,22,40,.14);
+  --s-lg:  0 24px 64px rgba(10,22,40,.22);
+  --s-gld: 0 8px 32px rgba(201,168,76,.3);
+
+  --ease: .28s cubic-bezier(.4,0,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:var(--f-body);background:var(--off-white);color:var(--text-dark);overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}ul{list-style:none;}
+button{cursor:pointer;border:none;background:none;font-family:inherit;}
+input,textarea,select{font-family:inherit;}img{display:block;max-width:100%;}
+
+/* ── TYPE ──────────────────────────────────────── */
+h1{font-family:var(--f-display);font-size:clamp(2.6rem,6vw,4.8rem);font-weight:600;line-height:1.12;letter-spacing:-.01em;}
+h2{font-family:var(--f-display);font-size:clamp(2rem,4vw,3.2rem);font-weight:600;line-height:1.15;}
+h3{font-family:var(--f-body);font-size:1.08rem;font-weight:600;line-height:1.35;}
+p {font-size:.97rem;line-height:1.76;color:var(--gray-600);}
+
+/* ── UTILS ─────────────────────────────────────── */
+.c{max-width:1220px;margin:0 auto;padding:0 32px;}
+/* NEW: Expanding the header specifically so nav links have more room */
+#hdr .c {max-width: 1450px; padding: 0 24px;} 
+.pad{padding:100px 0;}.pad-sm{padding:64px 0;}.ctr{text-align:center;}
+.serif{font-family:var(--f-display);}
+.mono{font-family:var(--f-mono);}
+
+.label{
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:block;
+}
+.divider{width:48px;height:2px;background:var(--gold);margin:18px 0 28px;}
+.divider-c{margin:18px auto 28px;}
+
+/* Scroll reveal */
+.fade-up{opacity:0;transform:translateY(36px);transition:opacity .65s ease,transform .65s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+.delay-1{transition-delay:.1s;}.delay-2{transition-delay:.2s;}
+.delay-3{transition-delay:.3s;}.delay-4{transition-delay:.4s;}
+
+/* ── BUTTONS ───────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 32px;border-radius:var(--r);
+  font-family:var(--f-body);font-size:.9rem;font-weight:600;
+  letter-spacing:.04em;transition:var(--ease);cursor:pointer;
+  position:relative;overflow:hidden;
+}
+.btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.1);opacity:0;transition:var(--ease);}
+.btn:hover::after{opacity:1;}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold-li) 100%);
+  color:var(--navy);
+  box-shadow:var(--s-gld);border:1px solid var(--gold-li);
+}
+.btn-gold:hover{background:linear-gradient(135deg,var(--gold-li) 0%,#edd898 100%);transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,168,76,.4);}
+.btn-outline-white{border:1.5px solid rgba(255,255,255,.4);color:var(--white);}
+.btn-outline-white:hover{border-color:var(--gold);color:var(--gold);}
+.btn-navy{background:var(--navy);color:var(--white);}
+.btn-navy:hover{background:var(--navy-li);transform:translateY(-2px);box-shadow:var(--s-md);}
+.btn-outline-gold{border:1.5px solid var(--gold);color:var(--gold);background:transparent;}
+.btn-outline-gold:hover{background:var(--gold);color:var(--navy);}
+.btn-sm{padding:10px 22px;font-size:.82rem;}
+.btn-lg{padding:18px 44px;font-size:1rem;}
+
+/* ══════════════════════════════════════════════════
+   HEADER — FLAT SINGLE LINE NAV (no dropdowns)
+   All pages visible on first impression
+   ══════════════════════════════════════════════════ */
+#hdr{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(10,22,40,.97);
+  backdrop-filter:blur(16px) saturate(1.5);
+  border-bottom:1px solid rgba(201,168,76,.15);
+  box-shadow:0 4px 32px rgba(0,0,0,.18);
+}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px;}
+
+/* Logo */
+.logo{display:flex;align-items:center;gap:12px;cursor:pointer;flex-shrink:0;}
+.logo-mark{
+  width:34px;height:34px;flex-shrink:0;
+}
+.logo-mark svg{width:34px;height:34px;}
+.logo-name{font-family:var(--f-display);font-size:1.3rem;font-weight:700;color:var(--white);letter-spacing:-.01em;line-height:1;}
+.logo-name em{color:var(--gold);font-style:normal;}
+.logo-sub{font-family:var(--f-mono);font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:2px;}
+
+/* FLAT NAV — all items visible, no dropdowns */
+.flat-nav{
+  display:flex;align-items:center;gap:6px; /* UPDATED: Increased gap to reduce clutter */
+  flex:1;justify-content:center;
+  flex-wrap:nowrap;overflow:hidden;
+}
+.flat-nav a{
+  padding:7px 14px; /* UPDATED: Increased side padding for breathing room */
+  font-family:var(--f-body);font-size:.78rem; /* UPDATED: Slightly larger for readability */
+  font-weight:500;
+  color:rgba(255,255,255,.68);border-radius:var(--r);
+  transition:var(--ease);white-space:nowrap;
+  border-bottom:2px solid transparent;
+}
+.flat-nav a:hover{color:var(--gold);}
+.flat-nav a.active{color:var(--gold);border-bottom-color:var(--gold);}
+
+/* Separator dots between nav groups */
+.nav-sep{
+  width:4px;height:4px;border-radius:50%;
+  background:rgba(201,168,76,.25);flex-shrink:0;margin:0 6px; /* UPDATED: increased margins */
+}
+
+.hdr-r{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.lang-btn{
+  font-family:var(--f-mono);font-size:.72rem;color:rgba(255,255,255,.45);
+  border:1px solid rgba(255,255,255,.14);border-radius:20px;
+  padding:5px 12px;cursor:pointer;transition:var(--ease);
+}
+.lang-btn:hover{color:var(--white);border-color:rgba(255,255,255,.38);}
+
+.mob-tog{display:none;flex-direction:column;gap:5px;padding:6px;cursor:pointer;}
+.mob-tog span{display:block;width:22px;height:1.5px;background:var(--white);border-radius:2px;transition:var(--ease);}
+
+/* ══════════════════════════════════════════════════
+   PAGE SYSTEM
+   ══════════════════════════════════════════════════ */
+.pg{display:none;}.pg.on{display:block;}
+
+/* ══════════════════════════════════════════════════
+   HOME HERO — W1 layout + W2 animated orb
+   ══════════════════════════════════════════════════ */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;
+  background:var(--navy);overflow:hidden;
+  padding-top:68px;
+}
+
+/* Grid lines */
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(201,168,76,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,.045) 1px,transparent 1px);
+  background-size:68px 68px;
+  mask-image:radial-gradient(ellipse 80% 80% at 70% 50%,black 0%,transparent 68%);
+}
+
+/* Radial glow behind orb */
+.hero-glow{
+  position:absolute;right:5%;top:50%;transform:translateY(-50%);
+  width:580px;height:580px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(201,168,76,.07) 0%,transparent 68%);
+}
+
+/* Animated orb — W2 rotating rings on W1 base */
+.hero-orb{
+  position:absolute;right:6%;top:50%;transform:translateY(-52%);
+  width:520px;height:520px;pointer-events:none;
+}
+.hero-orb svg{width:100%;height:100%;}
+
+@keyframes rotSlow{from{transform:rotate(0deg)  translateX(0);}to{transform:rotate(360deg) translateX(0);}}
+@keyframes rotFast{from{transform:rotate(0deg)  translateX(0);}to{transform:rotate(-360deg) translateX(0);}}
+.ring-a{transform-origin:260px 260px;animation:rotSlow 34s linear infinite;}
+.ring-b{transform-origin:260px 260px;animation:rotFast 22s linear infinite;}
+
+/* Hero content */
+.hero-content{
+  position:relative;z-index:2;max-width:680px;
+  animation:heroIn .9s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(201,168,76,.1);
+  border:1px solid rgba(201,168,76,.28);
+  border-radius:40px;padding:7px 18px;
+  font-family:var(--f-mono);font-size:.7rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold-li);margin-bottom:28px;
+}
+.hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:blink 2.2s ease infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+
+.hero h1{color:var(--white);}
+.hero h1 em{font-style:italic;color:var(--gold);display:block;}
+.hero-sub{
+  font-family:var(--f-body);font-size:1.1rem;
+  color:rgba(255,255,255,.6);margin:22px 0 42px;
+  line-height:1.75;max-width:520px;font-weight:300;
+}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+
+/* Stats bar */
+.hero-stats{
+  position:absolute;bottom:0;left:0;right:0;z-index:2;
+  background:rgba(255,255,255,.04);
+  border-top:1px solid rgba(255,255,255,.08);
+  backdrop-filter:blur(8px);
+}
+.stats-row{display:flex;align-items:stretch;}
+.hstat{
+  flex:1;padding:26px 28px;
+  border-right:1px solid rgba(255,255,255,.07);
+  position:relative;overflow:hidden;
+}
+.hstat:last-child{border-right:none;}
+.hstat::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  opacity:0;transition:var(--ease);
+}
+.hstat:hover::after{opacity:1;}
+.hstat .n{
+  font-family:var(--f-display);font-size:2.1rem;font-weight:700;
+  color:var(--white);line-height:1;
+}
+.hstat .n sup{font-size:.95rem;color:var(--gold);}
+.hstat .l{
+  font-family:var(--f-mono);font-size:.68rem;letter-spacing:.13em;
+  text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:5px;
+}
+
+/* ══════════════════════════════════════════════════
+   TRUST BAR — W1 exact
+   ══════════════════════════════════════════════════ */
+.trust-bar{background:var(--navy-mid);border-bottom:1px solid rgba(201,168,76,.15);}
+.trust-in{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;padding:20px 0;}
+.cert-badge{
+  display:flex;align-items:center;gap:10px;
+  color:rgba(255,255,255,.5);font-family:var(--f-mono);
+  font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  transition:var(--ease);
+}
+.cert-badge:hover{color:var(--gold);}
+.cert-badge .ico{
+  width:36px;height:36px;border-radius:50%;
+  border:1.5px solid rgba(201,168,76,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.62rem;font-weight:700;color:var(--gold);
+  transition:var(--ease);
+}
+.cert-badge:hover .ico{background:rgba(201,168,76,.12);border-color:var(--gold);}
+
+/* ══════════════════════════════════════════════════
+   SECTION HEADERS — W1
+   ══════════════════════════════════════════════════ */
+.sh{margin-bottom:56px;}
+.sh h2{margin-bottom:14px;}
+.sh p{max-width:560px;color:var(--gray-600);}
+.sh.ctr p{margin:0 auto;}
+
+/* ══════════════════════════════════════════════════
+   CATEGORY GRID — W1 cards + W2 hover depth
+   ══════════════════════════════════════════════════ */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--gray-200);border-radius:var(--rxl);overflow:hidden;border:1px solid var(--gray-200);}
+.cat-card{
+  background:var(--white);padding:40px 28px;
+  cursor:pointer;transition:var(--ease);
+  position:relative;overflow:hidden;
+  border-right:1px solid var(--gray-200);
+}
+.cat-card:last-child{border-right:none;}
+/* W2-style shimmer overlay */
+.cat-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,168,76,.07),transparent 55%);
+  opacity:0;transition:var(--ease);
+}
+/* W2-style top gold border on hover */
+.cat-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-li));
+  transform:scaleX(0);transform-origin:left;transition:var(--ease);
+}
+.cat-card:hover{background:var(--navy);transform:translateY(-3px);box-shadow:0 16px 48px rgba(10,22,40,.25);}
+.cat-card:hover::before{opacity:1;}
+.cat-card:hover::after{transform:scaleX(1);}
+.cat-em{font-size:2.4rem;margin-bottom:22px;display:block;transition:var(--ease);}
+.cat-card:hover .cat-em{transform:scale(1.1);}
+.cat-card h3{font-size:.98rem;margin-bottom:7px;transition:var(--ease);}
+.cat-card:hover h3{color:var(--white);}
+.cat-card p{font-size:.82rem;color:var(--gray-600);transition:var(--ease);}
+.cat-card:hover p{color:rgba(255,255,255,.5);}
+.cat-arrow{
+  position:absolute;top:18px;right:18px;
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.28);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-size:.85rem;transition:var(--ease);
+}
+.cat-card:hover .cat-arrow{background:var(--gold);color:var(--navy);}
+
+/* ══════════════════════════════════════════════════
+   VALUE PROPS — W1 cards + W2 large number overlay
+   ══════════════════════════════════════════════════ */
+.vp-section{background:var(--navy-mid);}
+.vp-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.vp-card{
+  padding:52px 48px;
+  border-right:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  position:relative;overflow:hidden;transition:var(--ease);
+}
+.vp-card:nth-child(even){border-right:none;}
+.vp-card:nth-child(3),.vp-card:nth-child(4){border-bottom:none;}
+/* W2: left gold accent line */
+.vp-card::before{
+  content:'';position:absolute;top:0;left:0;bottom:0;width:2px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  opacity:0;transition:var(--ease);
+}
+.vp-card:hover{background:rgba(201,168,76,.04);}
+.vp-card:hover::before{opacity:1;}
+/* W2: large bg number */
+.vp-bg-num{
+  position:absolute;top:-10px;right:20px;
+  font-family:var(--f-display);font-size:7rem;font-weight:700;
+  color:rgba(201,168,76,.06);line-height:1;pointer-events:none;
+  letter-spacing:-.04em;
+}
+.vp-icon{
+  width:50px;height:50px;border-radius:10px;
+  background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.35rem;margin-bottom:26px;
+  transition:var(--ease);
+}
+.vp-card:hover .vp-icon{background:rgba(201,168,76,.18);transform:scale(1.05);}
+.vp-card h3{color:var(--white);font-size:1.1rem;margin-bottom:12px;}
+.vp-card p{color:rgba(255,255,255,.48);font-size:.87rem;line-height:1.76;}
+
+/* ══════════════════════════════════════════════════
+   PARTNERS STRIP — W1
+   ══════════════════════════════════════════════════ */
+.partners{background:var(--off-white);border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);padding:52px 0;}
+.p-logos{display:flex;align-items:center;justify-content:center;gap:52px;flex-wrap:wrap;}
+.p-logo{display:flex;align-items:center;gap:9px;opacity:.38;transition:var(--ease);cursor:default;}
+.p-logo:hover{opacity:.72;}
+.p-logo .fl{font-size:1.45rem;}
+.p-logo .cn{font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dark);}
+
+/* ══════════════════════════════════════════════════
+   CTA BAND — W2 gradient style on W1 palette
+   ══════════════════════════════════════════════════ */
+.cta-band{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold-li) 45%,#d4a83a 100%);
+  padding:78px 0;position:relative;overflow:hidden;
+}
+.cta-band::before{
+  content:'';position:absolute;right:-90px;top:-90px;
+  width:400px;height:400px;border-radius:50%;
+  background:rgba(255,255,255,.08);pointer-events:none;
+}
+.cta-band::after{
+  content:'';position:absolute;left:-60px;bottom:-60px;
+  width:260px;height:260px;border-radius:50%;
+  background:rgba(10,22,40,.07);pointer-events:none;
+}
+.cta-band h2{color:var(--navy);}
+.cta-band p{color:rgba(10,22,40,.62);}
+
+/* ══════════════════════════════════════════════════
+   PAGE HERO (inner pages)
+   ══════════════════════════════════════════════════ */
+.pg-hero{
+  background:var(--navy);padding:152px 0 88px;
+  position:relative;overflow:hidden;
+}
+.pg-hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);
+  background-size:72px 72px;
+}
+.pg-hero::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 60% at 80% 50%,rgba(201,168,76,.07) 0%,transparent 65%);
+}
+.pg-hero-in{position:relative;z-index:2;}
+
+/* ══════════════════════════════════════════════════
+   ABOUT
+   ══════════════════════════════════════════════════ */
+.mission-split{display:grid;grid-template-columns:5fr 6fr;gap:88px;align-items:center;}
+.mv-wrap{position:relative;}
+.mv-img{
+  background:var(--navy-mid);border-radius:var(--rxl);
+  aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;
+  font-size:6.5rem;border:1px solid rgba(201,168,76,.12);
+  position:relative;overflow:hidden;
+}
+.mv-img::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 35% 65%,rgba(201,168,76,.1),transparent 60%);
+}
+.mv-badge{
+  position:absolute;bottom:-22px;right:-22px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-li));
+  border-radius:var(--rxl);padding:22px 26px;
+  text-align:center;color:var(--navy);box-shadow:var(--s-gld);
+}
+.mv-badge .bn{font-family:var(--f-display);font-size:2.4rem;font-weight:700;line-height:1;}
+.mv-badge .bl{font-family:var(--f-mono);font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-top:4px;}
+
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);border-radius:var(--rl);overflow:hidden;border:1px solid var(--gray-200);margin-top:40px;gap:0;}
+.s3{background:var(--gray-100);padding:28px;text-align:center;border-right:1px solid var(--gray-200);}
+.s3:last-child{border-right:none;}
+.s3 .n{font-family:var(--f-display);font-size:2.3rem;font-weight:700;color:var(--gold);}
+.s3 .l{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-400);margin-top:4px;}
+
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.team-c{
+  border:1px solid var(--gray-200);border-radius:var(--rxl);
+  overflow:hidden;transition:var(--ease);background:var(--white);
+}
+.team-c:hover{box-shadow:var(--s-md);transform:translateY(-4px);border-color:rgba(201,168,76,.3);}
+.team-ava{
+  background:var(--navy-mid);aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;font-size:3.2rem;
+  position:relative;
+}
+.team-ava::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:35%;
+  background:linear-gradient(to top,rgba(201,168,76,.1),transparent);
+}
+.team-body{padding:24px;}
+.team-body h3{margin-bottom:3px;font-size:.98rem;}
+.team-role{font-family:var(--f-mono);font-size:.7rem;color:var(--gold);font-weight:500;letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px;}
+.team-body p{font-size:.82rem;color:var(--gray-600);}
+
+/* ══════════════════════════════════════════════════
+   CSR — W1 style
+   ══════════════════════════════════════════════════ */
+.csr-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.csr-c{border-radius:var(--rxl);padding:44px;border:1px solid var(--gray-200);background:var(--white);}
+.csr-c.dk{background:var(--navy-mid);border-color:rgba(201,168,76,.12);}
+.csr-c.dk h3{color:var(--white);}
+.csr-c.dk p{color:rgba(255,255,255,.48);}
+.csr-c.grn{background:#091f14;border-color:rgba(52,211,153,.15);}
+.csr-c.grn h3,.csr-c.grn h2{color:var(--white);}
+.csr-c.grn p{color:rgba(255,255,255,.48);}
+.csr-i{font-size:2.4rem;margin-bottom:20px;}
+.m-row{display:flex;gap:36px;margin-top:26px;flex-wrap:wrap;}
+.m-n{font-family:var(--f-display);font-size:1.95rem;font-weight:700;color:var(--gold);}
+.m-l{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-400);margin-top:3px;}
+
+/* ══════════════════════════════════════════════════
+   TIMELINE / PROCESS — W1 + W2 card depth
+   ══════════════════════════════════════════════════ */
+.timeline{position:relative;padding:20px 0 56px;}
+.tl-spine{
+  position:absolute;left:50%;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,var(--gold) 0%,rgba(201,168,76,.12) 80%,transparent);
+  transform:translateX(-50%);
+}
+.tl-row{display:grid;grid-template-columns:1fr 76px 1fr;gap:0;margin-bottom:68px;align-items:start;}
+.tl-left{padding-right:48px;text-align:right;}
+.tl-right{padding-left:48px;}
+.tl-dc{display:flex;align-items:flex-start;justify-content:center;padding-top:4px;}
+.tl-dot{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--navy);border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-display);font-size:.88rem;font-weight:700;
+  color:var(--gold);flex-shrink:0;
+  box-shadow:0 0 0 5px var(--off-white),var(--s-gld);
+}
+.tl-card{
+  background:var(--white);border:1px solid var(--gray-200);
+  border-radius:var(--rxl);padding:32px;
+  box-shadow:var(--s-sm);transition:var(--ease);
+}
+.tl-card:hover{box-shadow:var(--s-md);border-color:rgba(201,168,76,.28);transform:translateY(-2px);}
+.tl-stage{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;}
+.tl-card h3{margin-bottom:10px;font-size:1.03rem;}
+.tl-card p{font-size:.84rem;color:var(--gray-600);}
+.tl-feats{margin-top:16px;display:flex;flex-direction:column;gap:7px;}
+.tl-feat{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--gray-600);}
+.tl-feat::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0;}
+
+/* ══════════════════════════════════════════════════
+   INDUSTRIES — W1 + W2 hover bar
+   ══════════════════════════════════════════════════ */
+.ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.ind-c{
+  background:var(--white);border:1px solid var(--gray-200);
+  border-radius:var(--rxl);padding:38px;
+  position:relative;overflow:hidden;transition:var(--ease);
+}
+.ind-c::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-li));
+  transform:scaleX(0);transform-origin:left;transition:var(--ease);
+}
+.ind-c:hover{box-shadow:var(--s-md);transform:translateY(-4px);border-color:rgba(201,168,76,.28);}
+.ind-c:hover::after{transform:scaleX(1);}
+.ind-em{font-size:2.1rem;margin-bottom:18px;}
+.ind-c h3{margin-bottom:9px;}
+.ind-c p{font-size:.84rem;color:var(--gray-600);}
+.ind-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
+.ind-tag{
+  font-family:var(--f-mono);font-size:.68rem;font-weight:500;
+  border:1px solid rgba(201,168,76,.3);color:var(--gold);
+  border-radius:20px;padding:3px 11px;background:var(--gold-pale);
+}
+
+/* ══════════════════════════════════════════════════
+   PRODUCTS — W1
+   ══════════════════════════════════════════════════ */
+.prod-top{background:var(--off-white);padding:130px 0 58px;}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;}
+.f-btn{
+  padding:9px 22px;border-radius:40px;
+  font-family:var(--f-mono);font-size:.72rem;font-weight:500;
+  letter-spacing:.06em;border:1.5px solid var(--gray-200);
+  color:var(--gray-600);background:var(--white);cursor:pointer;transition:var(--ease);
+}
+.f-btn.act,.f-btn:hover{background:var(--navy);color:var(--white);border-color:var(--navy);}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.prod-c{
+  background:var(--white);border:1px solid var(--gray-200);
+  border-radius:var(--rxl);overflow:hidden;transition:var(--ease);
+}
+.prod-c:hover{box-shadow:var(--s-md);transform:translateY(-4px);}
+.prod-img{
+  background:var(--navy-mid);aspect-ratio:16/10;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.4rem;position:relative;
+}
+.prod-badge{
+  position:absolute;top:12px;left:12px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-li));
+  color:var(--navy);font-family:var(--f-mono);
+  font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 11px;border-radius:20px;
+}
+.prod-body{padding:24px;}
+.prod-body h3{font-size:.93rem;margin-bottom:5px;}
+.prod-body>p{font-size:.81rem;color:var(--gray-600);margin-bottom:15px;}
+.prod-specs{
+  background:var(--off-white);border-radius:var(--r);
+  padding:12px 14px;margin-bottom:18px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.sp-r{display:flex;justify-content:space-between;font-size:.77rem;}
+.sp-k{color:var(--gray-400);}
+.sp-v{font-weight:600;color:var(--text-dark);}
+
+/* ══════════════════════════════════════════════════
+   QUALITY — W1 + W2 sticky sidebar
+   ══════════════════════════════════════════════════ */
+.q-split{display:grid;grid-template-columns:5fr 4fr;gap:72px;align-items:start;}
+.qc-step{
+  display:grid;grid-template-columns:64px 1fr;
+  gap:26px;padding:38px 0;
+  border-bottom:1px solid var(--gray-200);align-items:start;
+}
+.qc-n{font-family:var(--f-display);font-size:3.2rem;font-weight:700;color:var(--gold-pale);line-height:1;padding-top:3px;}
+.qc-step h3{margin-bottom:8px;font-size:1.02rem;}
+.qc-step p{font-size:.85rem;color:var(--gray-600);}
+
+/* W2: sticky doc sidebar */
+.doc-sidebar{
+  background:var(--navy-mid);border-radius:var(--rxl);
+  padding:36px;border:1px solid rgba(201,168,76,.14);
+  position:sticky;top:86px;
+}
+.doc-item{
+  display:flex;align-items:center;gap:10px;
+  color:rgba(255,255,255,.7);font-family:var(--f-body);font-size:.86rem;
+  padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);
+}
+.doc-item:last-of-type{border-bottom:none;}
+.doc-item::before{content:'✓';color:var(--gold);font-size:.8rem;flex-shrink:0;}
+
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.cert-c{
+  background:var(--white);border:1px solid var(--gray-200);
+  border-radius:var(--rxl);padding:32px;text-align:center;transition:var(--ease);
+}
+.cert-c:hover{border-color:var(--gold);box-shadow:var(--s-md);transform:translateY(-4px);}
+.cert-seal{
+  width:66px;height:66px;border-radius:50%;
+  background:var(--gold-pale);border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-mono);font-size:.75rem;font-weight:700;
+  color:var(--navy);margin:0 auto 18px;letter-spacing:.05em;
+}
+.cert-c h3{margin-bottom:8px;font-size:.98rem;}
+.cert-c p{font-size:.82rem;color:var(--gray-600);}
+
+/* ══════════════════════════════════════════════════
+   BROCHURE — W1
+   ══════════════════════════════════════════════════ */
+.flipbook{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--rxl);overflow:hidden;box-shadow:var(--s-lg);}
+.fb-bar{background:var(--navy-mid);padding:13px 22px;display:flex;align-items:center;justify-content:space-between;}
+.fb-dots{display:flex;gap:6px;}
+.fb-dot{width:10px;height:10px;border-radius:50%;}
+.fb-body{display:grid;grid-template-columns:1fr 1fr;min-height:440px;}
+.fb-pg{padding:48px;border-right:1px solid var(--gray-200);display:flex;flex-direction:column;justify-content:center;}
+.fb-pg:last-child{border-right:none;}
+.fb-pg.cover{background:linear-gradient(150deg,var(--navy),var(--navy-li));align-items:center;text-align:center;}
+.fb-ctrl{background:var(--off-white);border-top:1px solid var(--gray-200);padding:13px 22px;display:flex;align-items:center;justify-content:center;gap:18px;}
+.fbbtn{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--ease);border:none;}
+.fbbtn:hover{background:var(--gold);color:var(--navy);}
+
+/* ══════════════════════════════════════════════════
+   DOWNLOADS — W1
+   ══════════════════════════════════════════════════ */
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.dl-c{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--rxl);padding:32px;display:flex;flex-direction:column;transition:var(--ease);}
+.dl-c:hover{border-color:var(--gold);box-shadow:var(--s-md);}
+.dl-ic{font-size:2.5rem;margin-bottom:15px;}
+.dl-c h3{margin-bottom:6px;}
+.dl-c p{font-size:.83rem;color:var(--gray-600);}
+.dl-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;margin-bottom:20px;}
+.dl-tag{font-family:var(--f-mono);font-size:.65rem;background:var(--gray-100);color:var(--gray-400);border-radius:4px;padding:3px 9px;border:1px solid var(--gray-200);}
+.dl-c .btn{margin-top:auto;width:100%;justify-content:center;}
+
+/* ══════════════════════════════════════════════════
+   FAQ / BUYER RESOURCES — W1
+   ══════════════════════════════════════════════════ */
+.inco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:64px;}
+.inco-c{background:var(--navy-mid);border-radius:var(--rxl);padding:26px;border:1px solid rgba(201,168,76,.12);text-align:center;transition:var(--ease);}
+.inco-c:hover{border-color:rgba(201,168,76,.4);background:var(--navy-li);}
+.inco-code{font-family:var(--f-display);font-size:1.55rem;font-weight:700;color:var(--gold);margin-bottom:5px;}
+.inco-name{font-family:var(--f-mono);font-size:.72rem;color:rgba(255,255,255,.45);margin-bottom:9px;}
+.inco-desc{font-size:.77rem;color:rgba(255,255,255,.32);line-height:1.6;}
+
+.faq-item{border-bottom:1px solid var(--gray-200);}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:24px 0;cursor:pointer;font-weight:600;font-size:.93rem;transition:var(--ease);}
+.faq-q:hover{color:var(--gold);}
+.faq-tog{width:28px;height:28px;border-radius:50%;background:var(--gray-100);border:1px solid var(--gray-200);display:flex;align-items:center;justify-content:center;font-size:1rem;transition:var(--ease);flex-shrink:0;}
+.faq-item.open .faq-tog{background:var(--gold);color:var(--navy);border-color:var(--gold);transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .34s ease,padding .34s ease;font-size:.88rem;color:var(--gray-600);}
+.faq-item.open .faq-a{max-height:260px;padding-bottom:24px;}
+
+.dim-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.dim-c{background:var(--gray-100);border:1px solid var(--gray-200);border-radius:var(--rxl);padding:28px;}
+.dim-c h3{margin-bottom:14px;}
+.dim-tbl{width:100%;border-collapse:collapse;font-size:.84rem;}
+.dim-tbl th{text-align:left;padding:7px 0;color:var(--gray-400);font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;}
+.dim-tbl td{padding:10px 0;border-top:1px solid var(--gray-200);font-weight:500;color:var(--text-dark);}
+
+/* ══════════════════════════════════════════════════
+   CONTACT / RFQ — W1 + W2 sticky aside
+   ══════════════════════════════════════════════════ */
+.rfq-wrap{display:grid;grid-template-columns:11fr 9fr;gap:56px;align-items:start;}
+.rfq-form{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--rxl);padding:48px;box-shadow:var(--s-md);}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dark);margin-bottom:7px;}
+.fg input,.fg textarea,.fg select{width:100%;padding:12px 15px;border:1.5px solid var(--gray-200);border-radius:var(--r);font-size:.87rem;color:var(--text-dark);background:var(--off-white);outline:none;transition:var(--ease);}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--gold);background:var(--white);box-shadow:0 0 0 3px rgba(201,168,76,.1);}
+.fg textarea{resize:vertical;min-height:94px;}
+.upload-box{border:1.5px dashed var(--gray-200);border-radius:var(--r);padding:24px;text-align:center;cursor:pointer;transition:var(--ease);background:var(--off-white);}
+.upload-box:hover{border-color:var(--gold);background:var(--gold-pale);}
+
+.contact-side{display:flex;flex-direction:column;gap:16px;}
+.ca-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--rxl);padding:24px;}
+.ca-card h3{font-family:var(--f-mono);font-size:.8rem;margin-bottom:15px;letter-spacing:.08em;text-transform:uppercase;}
+.c-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px;font-size:.84rem;color:var(--gray-600);}
+.rg-card{background:linear-gradient(135deg,var(--gold),var(--gold-li));border-radius:var(--rxl);padding:28px;text-align:center;color:var(--navy);}
+.rg-num{font-family:var(--f-display);font-size:2.8rem;font-weight:700;line-height:1;}
+.rg-card h3{font-size:.98rem;margin:6px 0 4px;}
+.rg-card p{font-size:.82rem;color:rgba(10,22,40,.62);}
+
+/* ══════════════════════════════════════════════════
+   MODAL — W1
+   ══════════════════════════════════════════════════ */
+.modal-ov{position:fixed;inset:0;z-index:2000;background:rgba(10,22,40,.78);backdrop-filter:blur(9px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:var(--ease);}
+.modal-ov.open{opacity:1;visibility:visible;pointer-events:all;}
+.modal-box{background:var(--white);border-radius:var(--rxl);padding:48px;width:100%;max-width:560px;position:relative;transform:translateY(18px);transition:var(--ease);box-shadow:var(--s-lg);max-height:90vh;overflow-y:auto;border:1px solid var(--gray-200);}
+.modal-ov.open .modal-box{transform:none;}
+.modal-close{position:absolute;top:20px;right:20px;width:30px;height:30px;border-radius:50%;background:var(--gray-100);border:1px solid var(--gray-200);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--ease);font-size:.85rem;}
+.modal-close:hover{background:var(--gray-200);}
+
+/* ══════════════════════════════════════════════════
+   FLOATING — W1
+   ══════════════════════════════════════════════════ */
+.wa-float{position:fixed;bottom:30px;right:30px;z-index:900;width:54px;height:54px;border-radius:50%;background:var(--whatsapp);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.35rem;cursor:pointer;box-shadow:0 6px 28px rgba(37,211,102,.42);transition:var(--ease);animation:waf 3s ease infinite 2s;}
+.wa-float:hover{transform:scale(1.1);}
+@keyframes waf{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.mob-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:900;background:rgba(10,22,40,.97);border-top:1px solid rgba(201,168,76,.18);padding:11px 15px;gap:9px;align-items:center;backdrop-filter:blur(14px);}
+.mob-bar .btn{flex:1;justify-content:center;padding:12px;}
+.mob-wa{width:46px;height:46px;border-radius:var(--r);flex-shrink:0;background:var(--whatsapp);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.15rem;cursor:pointer;}
+
+/* ══════════════════════════════════════════════════
+   FOOTER — W1
+   ══════════════════════════════════════════════════ */
+.footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.14);padding:72px 0 0;}
+.footer-top{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.fb-brand p{color:rgba(255,255,255,.42);font-size:.85rem;margin:16px 0 24px;line-height:1.72;}
+.soc-row{display:flex;gap:9px;}
+.soc-b{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:rgba(255,255,255,.45);cursor:pointer;transition:var(--ease);}
+.soc-b:hover{background:var(--gold);color:var(--navy);border-color:var(--gold);}
+.fc h4{font-family:var(--f-mono);color:rgba(255,255,255,.88);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;}
+.fc ul{display:flex;flex-direction:column;gap:9px;}
+.fc ul li a{font-size:.83rem;color:rgba(255,255,255,.42);transition:var(--ease);}
+.fc ul li a:hover{color:var(--gold);}
+.footer-bot{border-top:1px solid rgba(255,255,255,.07);padding:22px 0;display:flex;align-items:center;justify-content:space-between;}
+.footer-bot p{font-size:.74rem;color:rgba(255,255,255,.28);}
+.chips{display:flex;gap:7px;}
+.chip{font-family:var(--f-mono);font-size:.63rem;letter-spacing:.1em;border:1px solid rgba(201,168,76,.22);color:var(--gold);padding:3px 9px;border-radius:var(--r);}
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════ */
+@media(max-width:1100px){
+  .flat-nav a{padding:6px 8px;font-size:.72rem;}
+  .cat-grid{grid-template-columns:repeat(2,1fr);}
+  .vp-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:30px;}
+  .ind-grid{grid-template-columns:repeat(2,1fr);}
+  .tl-spine{left:26px;}
+  .tl-row{grid-template-columns:56px 1fr;}
+  .tl-left{display:none;}
+  .tl-right{padding-left:26px;}
+  .tl-dc{justify-content:flex-start;}
+  .q-split{grid-template-columns:1fr;}
+  .doc-sidebar{position:static;}
+}
+@media(max-width:900px){
+  .flat-nav{display:none;}
+  .mob-tog{display:flex;}
+}
+@media(max-width:860px){
+  .c{padding:0 20px;}
+  .pad{padding:68px 0;}
+  .mission-split{grid-template-columns:1fr;gap:44px;}
+  .mv-badge{right:0;}
+  .rfq-wrap{grid-template-columns:1fr;}
+  .contact-side{display:none;}
+  .cert-grid{grid-template-columns:1fr 1fr;}
+  .team-grid{grid-template-columns:1fr 1fr;}
+  .dl-grid{grid-template-columns:1fr 1fr;}
+  .dim-grid{grid-template-columns:1fr;}
+  .inco-grid{grid-template-columns:1fr 1fr;}
+  .stats3{grid-template-columns:repeat(3,1fr);}
+  .csr-grid{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  h1{font-size:2.3rem;}h2{font-size:1.85rem;}
+  .hero-stats{display:none;}
+  .trust-in{flex-wrap:wrap;}
+  .cat-grid{grid-template-columns:1fr;}
+  .vp-card{padding:34px 24px;}
+  .p-logos{gap:26px;}
+  .prod-grid{grid-template-columns:1fr 1fr;}
+  .dl-grid{grid-template-columns:1fr;}
+  .team-grid{grid-template-columns:1fr;}
+  .ind-grid{grid-template-columns:1fr;}
+  .cert-grid{grid-template-columns:1fr;}
+  .inco-grid{grid-template-columns:1fr;}
+  .stats3{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  .rfq-form{padding:24px 16px;}
+  .frow2{grid-template-columns:1fr;}
+  .mob-bar{display:flex;}
+  body{padding-bottom:68px;}
+  .wa-float{bottom:80px;}
+  .fb-body{grid-template-columns:1fr;}
+  .fb-pg:first-child{display:none;}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="c">
+    <div class="hdr-in">
+
+      <div class="logo" onclick="go('home')">
+        <div class="logo-mark">
+          <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="17,1.5 32.5,9.5 32.5,24.5 17,32.5 1.5,24.5 1.5,9.5" fill="none" stroke="#c9a84c" stroke-width="1.4"/>
+            <polygon points="17,7 27.5,12.5 27.5,21.5 17,27 6.5,21.5 6.5,12.5" fill="none" stroke="#c9a84c" stroke-width=".65" opacity=".38"/>
+            <circle cx="17" cy="17" r="3.2" fill="#c9a84c"/>
+            <line x1="17" y1="7" x2="17" y2="27" stroke="#c9a84c" stroke-width=".5" opacity=".28"/>
+            <line x1="6.5" y1="12.5" x2="27.5" y2="21.5" stroke="#c9a84c" stroke-width=".5" opacity=".28"/>
+            <line x1="27.5" y1="12.5" x2="6.5" y2="21.5" stroke="#c9a84c" stroke-width=".5" opacity=".28"/>
+          </svg>
+        </div>
+        <div>
+          <div class="logo-name">Nova<em>Trade</em></div>
+          <div class="logo-sub">Global Exports</div>
+        </div>
+      </div>
+
+      <nav class="flat-nav" id="flat-nav">
+        <a href="#" onclick="go('home');return false;" id="nav-home" class="active">Home</a>
+        <div class="nav-sep"></div>
+        <a href="#" onclick="go('about');return false;" id="nav-about">About</a>
+        <a href="#" onclick="go('csr');return false;" id="nav-csr">CSR</a>
+        <a href="#" onclick="go('downloads');return false;" id="nav-downloads">Downloads</a>
+        <div class="nav-sep"></div>
+        <a href="#" onclick="go('products');return false;" id="nav-products">Products</a>
+        <a href="#" onclick="go('industries');return false;" id="nav-industries">Industries</a>
+        <a href="#" onclick="go('brochure');return false;" id="nav-brochure">E-Brochure</a>
+        <div class="nav-sep"></div>
+        <a href="#" onclick="go('process');return false;" id="nav-process">Our Process</a>
+        <a href="#" onclick="go('quality');return false;" id="nav-quality">Quality</a>
+        <div class="nav-sep"></div>
+        <a href="#" onclick="go('faq');return false;" id="nav-faq">Resources</a>
+        <a href="#" onclick="go('contact');return false;" id="nav-contact">Contact</a>
+      </nav>
+
+      <div class="hdr-r">
+        <div class="lang-btn" onclick="cycleLang()">🌐 EN</div>
+        <button class="btn btn-gold btn-sm" onclick="openModal()">Get Quote</button>
+      </div>
+      <div class="mob-tog" onclick="toggleMob()"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <div id="mob-nav" style="display:none;background:rgba(10,22,40,.98);border-top:1px solid rgba(201,168,76,.13);padding:14px 20px 20px;flex-direction:column;gap:0;">
+    <a href="#" onclick="go('home');toggleMob();return false;" style="padding:12px 10px;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">Home</a>
+    <a href="#" onclick="go('about');toggleMob();return false;" style="padding:12px 10px;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">About Us</a>
+    <a href="#" onclick="go('csr');toggleMob();return false;" style="padding:12px 10px;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">CSR & Sustainability</a>
+    <a href="#" onclick="go('products');toggleMob();return false;" style="padding:12px 10px;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">Products</a>
+    <a href="#" onclick="go('process');toggleMob();return false;" style="padding:12px 10px;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">Our Process</a>
+    <a href="#" onclick="go('quality');toggleMob();return false;" style="padding:12px 10px;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">Quality & Compliance</a>
+    <a href="#" onclick="go('industries');toggleMob();return false;" style="padding:12px 10px;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">Industries Served</a>
+    <a href="#" onclick="go('brochure');toggleMob();return false;" style="padding:12px 10px;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">E-Brochure</a>
+    <a href="#" onclick="go('downloads');toggleMob();return false;" style="padding:12px 10px;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">Downloads</a>
+    <a href="#" onclick="go('faq');toggleMob();return false;" style="padding:12px 10px;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">Buyer Resources & FAQ</a>
+    <a href="#" onclick="go('contact');toggleMob();return false;" style="padding:12px 10px;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,.72);font-size:.88rem;display:block;border-bottom:1px solid rgba(255,255,255,.05);">Contact</a>
+    <button class="btn btn-gold" onclick="openModal();toggleMob();" style="margin-top:14px;width:100%;justify-content:center;">Get Quote →</button>
+  </div>
+</header>
+
+<div id="pg-home" class="pg on">
+
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+
+    <div class="hero-orb">
+      <svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="260" cy="260" r="252" fill="none" stroke="rgba(201,168,76,.07)" stroke-width="1"/>
+        <circle cx="260" cy="260" r="68" fill="none" stroke="rgba(201,168,76,.07)" stroke-width="1"/>
+        <line x1="8" y1="260" x2="512" y2="260" stroke="rgba(201,168,76,.04)" stroke-width="1"/>
+        <line x1="260" y1="8" x2="260" y2="512" stroke="rgba(201,168,76,.04)" stroke-width="1"/>
+        <line x1="80" y1="80" x2="440" y2="440" stroke="rgba(201,168,76,.03)" stroke-width="1"/>
+        <line x1="440" y1="80" x2="80" y2="440" stroke="rgba(201,168,76,.03)" stroke-width="1"/>
+        <g class="ring-a">
+          <circle cx="260" cy="260" r="192" fill="none" stroke="rgba(201,168,76,.08)" stroke-width="1"/>
+          <circle cx="260" cy="68" r="4" fill="rgba(201,168,76,.55)"/>
+          <circle cx="260" cy="452" r="4" fill="rgba(201,168,76,.55)"/>
+          <circle cx="68" cy="260" r="4" fill="rgba(201,168,76,.55)"/>
+          <circle cx="452" cy="260" r="4" fill="rgba(201,168,76,.55)"/>
+        </g>
+        <g class="ring-b">
+          <circle cx="260" cy="260" r="130" fill="none" stroke="rgba(201,168,76,.06)" stroke-width="1"/>
+          <circle cx="260" cy="130" r="3" fill="rgba(201,168,76,.45)"/>
+          <circle cx="390" cy="260" r="3" fill="rgba(201,168,76,.45)"/>
+        </g>
+        <radialGradient id="hgrd" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(201,168,76,.11)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <circle cx="260" cy="260" r="252" fill="url(#hgrd)"/>
+      </svg>
+    </div>
+
+    <div class="c">
+      <div class="hero-content">
+        <div class="hero-eyebrow"><div class="dot"></div>Trusted Global Merchant Exporter · Est. 2008</div>
+        <h1>Your Reliable Global Partner<em>for Premium Sourcing.</em></h1>
+        <p class="hero-sub">Delivering uncompromising quality and seamless logistics worldwide — from origin to your port, with full compliance and zero compromise.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-gold btn-lg" onclick="openModal()">Get Quote →</button>
+          <button class="btn btn-outline-white btn-lg" onclick="go('products')">Explore Products</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stats-row c">
+        <div class="hstat"><div class="n">42<sup>+</sup></div><div class="l">Countries Served</div></div>
+        <div class="hstat"><div class="n">800<sup>+</sup></div><div class="l">Products</div></div>
+        <div class="hstat"><div class="n">15k<sup>+</sup></div><div class="l">MT Monthly Capacity</div></div>
+        <div class="hstat"><div class="n">99.6<sup>%</sup></div><div class="l">On-Time Shipments</div></div>
+        <div class="hstat"><div class="n">320<sup>+</sup></div><div class="l">Approved Suppliers</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-bar">
+    <div class="c">
+      <div class="trust-in">
+        <div class="cert-badge"><div class="ico">ISO</div><span>ISO 9001:2015</span></div>
+        <div class="cert-badge"><div class="ico">GMP</div><span>GMP Certified</span></div>
+        <div class="cert-badge"><div class="ico">REA</div><span>REACH Compliant</span></div>
+        <div class="cert-badge"><div class="ico">HAL</div><span>Halal Certified</span></div>
+        <div class="cert-badge"><div class="ico">KOS</div><span>Kosher Certified</span></div>
+        <div class="cert-badge"><div class="ico">ORG</div><span>Organic Certified</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="pad">
+    <div class="c">
+      <div class="sh fade-up">
+        <span class="label">What We Export</span>
+        <h2>Our Core Product Categories</h2>
+        <div class="divider"></div>
+        <p>From raw agricultural commodities to refined industrial ingredients — sourced, qualified, and delivered with precision across 42 countries.</p>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card fade-up delay-1" onclick="go('products')"><div class="cat-arrow">→</div><span class="cat-em">🌾</span><h3>Agri Commodities</h3><p>Grains, pulses, spices, oilseeds & dried produce from certified origins.</p></div>
+        <div class="cat-card fade-up delay-2" onclick="go('products')"><div class="cat-arrow">→</div><span class="cat-em">⚗️</span><h3>Industrial Chemicals</h3><p>REACH-compliant specialty & bulk chemicals for industrial applications.</p></div>
+        <div class="cat-card fade-up delay-3" onclick="go('products')"><div class="cat-arrow">→</div><span class="cat-em">🌿</span><h3>Natural Extracts</h3><p>Botanical, herbal & nutraceutical ingredients — HPLC verified.</p></div>
+        <div class="cat-card fade-up delay-4" onclick="go('products')"><div class="cat-arrow">→</div><span class="cat-em">🏭</span><h3>Food Ingredients</h3><p>Functional additives, starches, hydrocolloids & emulsifiers.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad vp-section">
+    <div class="c">
+      <div class="sh ctr fade-up" style="margin-bottom:50px;">
+        <span class="label" style="display:block;text-align:center;">Why Partner With Us</span>
+        <h2 style="color:var(--white);">The NovaTrade Advantage</h2>
+        <div class="divider divider-c"></div>
+        <p style="color:rgba(255,255,255,.42);margin:0 auto;">Built on process. Enforced through verification. Delivered with full accountability.</p>
+      </div>
+      <div class="vp-grid">
+        <div class="vp-card fade-up delay-1"><div class="vp-bg-num">01</div><div class="vp-icon">🔍</div><h3>Rigorous Vendor Vetting</h3><p>Every supplier passes a 47-point audit before approval. We inspect facilities, verify certifications, and conduct third-party lab testing on every consignment — not just spot checks.</p></div>
+        <div class="vp-card fade-up delay-2"><div class="vp-bg-num">02</div><div class="vp-icon">🚢</div><h3>Seamless Global Logistics</h3><p>Our in-house freight desk manages FCL, LCL, and bulk shipments across all major Incoterms. 42 countries served, with a 99.6% on-time delivery track record.</p></div>
+        <div class="vp-card fade-up delay-3"><div class="vp-bg-num">03</div><div class="vp-icon">📦</div><h3>Custom OEM Packaging</h3><p>Private label and OEM packaging for all products. Fully compliant with destination-country labeling regulations, at MOQs suited for growing businesses.</p></div>
+        <div class="vp-card fade-up delay-4"><div class="vp-bg-num">04</div><div class="vp-icon">✅</div><h3>100% Compliance Guarantee</h3><p>Full phytosanitary, customs, and destination-country regulatory compliance on every shipment — guaranteed and backed by our in-house trade compliance team.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners">
+    <div class="c">
+      <div style="text-align:center;margin-bottom:30px;"><span class="label" style="display:block;text-align:center;">Buyer Markets</span><p style="font-size:.86rem;">Active partnerships across 6 continents</p></div>
+      <div class="p-logos">
+        <div class="p-logo"><span class="fl">🇩🇪</span><span class="cn">European Union</span></div>
+        <div class="p-logo"><span class="fl">🇺🇸</span><span class="cn">North America</span></div>
+        <div class="p-logo"><span class="fl">🇸🇦</span><span class="cn">GCC & MENA</span></div>
+        <div class="p-logo"><span class="fl">🇯🇵</span><span class="cn">Asia Pacific</span></div>
+        <div class="p-logo"><span class="fl">🇬🇧</span><span class="cn">United Kingdom</span></div>
+        <div class="p-logo"><span class="fl">🌍</span><span class="cn">Sub-Saharan Africa</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="c ctr">
+      <span class="label" style="display:block;text-align:center;color:rgba(10,22,40,.5);">Ready to Source Smarter?</span>
+      <h2 style="margin-bottom:12px;">Secure Your Supply Chain — Today.</h2>
+      <p style="margin:0 auto 32px;max-width:460px;">Submit an RFQ and receive a tailored sourcing proposal within 12 business hours.</p>
+      <div style="display:flex;gap:13px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-navy btn-lg" onclick="openModal()">Request a Quote →</button>
+        <button class="btn btn-outline-gold btn-lg" onclick="go('contact')" style="border-color:rgba(10,22,40,.3);color:var(--navy);">Submit Full RFQ</button>
+      </div>
+    </div>
+  </div>
+
+</div><div id="pg-about" class="pg">
+  <div class="pg-hero"><div class="c pg-hero-in ctr"><span class="label" style="display:block;text-align:center;">Who We Are</span><h1 style="color:var(--white);max-width:760px;margin:0 auto 16px;">Connecting Global Markets with <em style="font-style:italic;color:var(--gold);">Compliant, Premium Sourcing</em></h1><div class="divider divider-c"></div><p style="color:rgba(255,255,255,.5);max-width:560px;margin:0 auto;">Since 2008, NovaTrade Global has been the trusted bridge between world-class manufacturers and international buyers who demand quality, consistency, and compliance.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="mission-split">
+        <div class="mv-wrap fade-up"><div class="mv-img">🌐</div><div class="mv-badge"><div class="bn">15+</div><div class="bl">Years in Global Trade</div></div></div>
+        <div class="fade-up delay-2">
+          <span class="label">Our Mission</span>
+          <h2>We Are the Quality Gatekeepers of Global Trade</h2>
+          <div class="divider"></div>
+          <p style="margin-bottom:16px;">NovaTrade Global was built on one principle: international buyers deserve a partner who does the hard work — so they don't have to. We audit suppliers, enforce quality standards, navigate regulatory complexity, and ensure every container that bears our name meets the standard you expect.</p>
+          <p>Our mission is to make compliant, premium global sourcing accessible, predictable, and reliable — for businesses at every stage of growth.</p>
+          <div style="margin-top:30px;display:flex;gap:11px;flex-wrap:wrap;"><button class="btn btn-gold" onclick="go('process')">Our Process →</button><button class="btn btn-outline-gold" onclick="go('quality')">Quality Standards</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pad" style="background:var(--white);">
+    <div class="c">
+      <div class="sh ctr fade-up"><span class="label" style="display:block;text-align:center;">Sourcing Network</span><h2>Built on Trust. Enforced by Process.</h2><div class="divider divider-c"></div><p style="margin:0 auto;">320+ pre-qualified suppliers across 18 countries — every one audited, tested, and approved.</p></div>
+      <div class="stats3 fade-up"><div class="s3"><div class="n">47</div><div class="l">Point Vendor Audit</div></div><div class="s3"><div class="n">320+</div><div class="l">Approved Suppliers</div></div><div class="s3"><div class="n">100%</div><div class="l">Batch Lab Tested</div></div></div>
+    </div>
+  </section>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="sh ctr fade-up"><span class="label" style="display:block;text-align:center;">The Team</span><h2>Expertise You Can Rely On</h2><div class="divider divider-c"></div></div>
+      <div class="team-grid">
+        <div class="team-c fade-up delay-1"><div class="team-ava">👨‍💼</div><div class="team-body"><h3>Rajiv Mehta</h3><div class="team-role">Managing Director</div><p>18 years in international commodity trade. Expert in complex multi-origin sourcing, risk management, and long-term buyer relationships.</p></div></div>
+        <div class="team-c fade-up delay-2"><div class="team-ava">👩‍🔬</div><div class="team-body"><h3>Dr. Priya Nair</h3><div class="team-role">Head of Quality & Compliance</div><p>PhD in Food Science. Certified REACH auditor. Oversees all third-party lab testing and certification management across our supplier network.</p></div></div>
+        <div class="team-c fade-up delay-3"><div class="team-ava">👨‍✈️</div><div class="team-body"><h3>Arjun Shetty</h3><div class="team-role">Head of Global Logistics</div><p>12 years in freight forwarding and customs brokerage. Manages logistics across 42 countries and all major shipping lanes.</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="pg-csr" class="pg">
+  <div class="pg-hero" style="background:linear-gradient(150deg,#081910 0%,var(--navy) 60%);"><div class="c pg-hero-in ctr"><span class="label" style="display:block;text-align:center;color:#4ade80;">Corporate Responsibility</span><h1 style="color:var(--white);">Trade That <em style="font-style:italic;color:#4ade80;">Creates Good</em></h1><div class="divider divider-c" style="background:#4ade80;"></div><p style="color:rgba(255,255,255,.5);max-width:540px;margin:0 auto;">Responsible global trade is not optional — it is the foundation of sustainable partnerships. Our CSR commitments are embedded in every stage of our supply chain.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="csr-grid fade-up">
+        <div class="csr-c grn" style="grid-row:span 2;"><div class="csr-i">🤝</div><span class="label" style="color:#4ade80;">Community Impact</span><h2 style="font-size:2rem;margin-bottom:12px;color:var(--white);">Ethical Labour.<br>Thriving Communities.</h2><p>We enforce a zero-tolerance policy on child labour and forced labour across our entire supplier network. Sourcing contracts include binding social compliance clauses, and we conduct unannounced worker welfare audits at all primary processing facilities.</p><div class="m-row"><div><div class="m-n">100%</div><div class="m-l">Suppliers Audited</div></div><div><div class="m-n">0</div><div class="m-l">Violations 2024</div></div><div><div class="m-n">3,200+</div><div class="m-l">Workers Covered</div></div></div></div>
+        <div class="csr-c"><div class="csr-i">🌱</div><h3>Fair Trade Sourcing</h3><p>We actively seek suppliers who pay fair farm-gate prices to smallholder farmers, ensuring communities at the origin share in the value created by global trade.</p></div>
+        <div class="csr-c"><div class="csr-i">🏫</div><h3>Community Investment</h3><p>Through our NovaTrade Foundation, 1% of annual revenue funds education and infrastructure projects in our primary sourcing regions.</p></div>
+      </div>
+      <div class="csr-grid fade-up" style="margin-top:20px;">
+        <div class="csr-c"><div class="csr-i">♻️</div><h3>Eco-Friendly Packaging</h3><p>80% of our export packaging has transitioned to recyclable or biodegradable materials, with a target of 100% by 2026.</p></div>
+        <div class="csr-c"><div class="csr-i">🌊</div><h3>Carbon-Conscious Shipping</h3><p>We optimise container loading to maximise utilisation and reduce per-tonne carbon emissions on every shipment.</p></div>
+        <div class="csr-c dk" style="grid-column:1/-1;"><div style="display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap;"><div style="font-size:2.2rem;">⚖️</div><div style="flex:1;"><span class="label">Governance</span><h3 style="color:var(--white);font-size:1.12rem;margin-bottom:9px;">Transparent Business. Zero Tolerance for Corruption.</h3><p>NovaTrade Global maintains a strict anti-bribery and anti-corruption policy compliant with the UK Bribery Act and FCPA. Annual governance reviews, transparent financial reporting, and a confidential whistleblower channel for all stakeholders.</p></div><div style="display:flex;flex-direction:column;gap:10px;min-width:145px;"><div><div class="m-n" style="font-size:1.55rem;">-32%</div><div class="m-l">Carbon Intensity 2021–24</div></div><div><div class="m-n" style="font-size:1.55rem;">80%</div><div class="m-l">Eco Packaging Rate</div></div></div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="pg-process" class="pg">
+  <div class="pg-hero"><div class="c pg-hero-in ctr"><span class="label" style="display:block;text-align:center;">Full Transparency</span><h1 style="color:var(--white);">From Origin to <em style="font-style:italic;color:var(--gold);">Your Port.</em></h1><div class="divider divider-c"></div><p style="color:rgba(255,255,255,.5);max-width:560px;margin:0 auto;">Our procurement-to-delivery process is engineered for quality at every handoff — here is exactly how we work.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="timeline">
+        <div class="tl-spine"></div>
+        <div class="tl-row fade-up"><div class="tl-left"><div class="tl-card"><div class="tl-stage">Stage 01</div><h3>Raw Material Sourcing & Vendor Audits</h3><p>Every sourcing cycle begins with an exhaustive supplier evaluation. Our procurement team verifies current certification status and requests CoA for the specific lot being sourced.</p><div class="tl-feats"><div class="tl-feat">47-point pre-shipment vendor audit</div><div class="tl-feat">Unannounced facility inspection rights</div><div class="tl-feat">Multi-origin cross-sourcing for resilience</div><div class="tl-feat">Pesticide & heavy metal pre-screening</div></div></div></div><div class="tl-dc"><div class="tl-dot">01</div></div><div class="tl-right"></div></div>
+        <div class="tl-row fade-up"><div class="tl-left"></div><div class="tl-dc"><div class="tl-dot">02</div></div><div class="tl-right"><div class="tl-card"><div class="tl-stage">Stage 02</div><h3>Processing, Manufacturing & Hygiene Control</h3><p>All processing is conducted in GMP-certified facilities with documented HACCP plans. On-site QA representatives monitor critical control points throughout production.</p><div class="tl-feats"><div class="tl-feat">GMP & HACCP certified facilities</div><div class="tl-feat">In-line purity & particle size monitoring</div><div class="tl-feat">Dedicated allergen-segregated lines</div><div class="tl-feat">Scalable: 5 MT to 500 MT per consignment</div></div></div></div></div>
+        <div class="tl-row fade-up"><div class="tl-left"><div class="tl-card"><div class="tl-stage">Stage 03</div><h3>Custom Packaging & Private Labeling (OEM)</h3><p>Your brand, our expertise. Full OEM packaging service — from bulk sacks and flexi-tanks to retail-ready jars. Labeling reviewed by our compliance team before printing.</p><div class="tl-feats"><div class="tl-feat">Bulk, industrial & retail formats</div><div class="tl-feat">Private label & white-label available</div><div class="tl-feat">Label compliance: EU, FDA, SFDA, FSSAI</div><div class="tl-feat">Tamper-evident food-grade packaging</div></div></div></div><div class="tl-dc"><div class="tl-dot">03</div></div><div class="tl-right"></div></div>
+        <div class="tl-row fade-up"><div class="tl-left"></div><div class="tl-dc"><div class="tl-dot">04</div></div><div class="tl-right"><div class="tl-card"><div class="tl-stage">Stage 04</div><h3>Final QC, Container Stuffing & Freight Dispatch</h3><p>Every shipment undergoes pre-loading inspection by a third-party surveyor. Container stuffing is supervised and photographed. All shipping documents reviewed before the vessel departs.</p><div class="tl-feats"><div class="tl-feat">Third-party PSI (SGS / Bureau Veritas)</div><div class="tl-feat">Supervised & photographic stuffing record</div><div class="tl-feat">Full document pack: CoA, B/L, Phyto, Origin</div><div class="tl-feat">Real-time shipment tracking for buyers</div></div></div></div></div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-band"><div class="c ctr"><h2>Ready to Start Your First Order?</h2><p style="margin:12px auto 28px;max-width:420px;">Our trade desk will guide you through the process and provide a sourcing proposal within 12 hours.</p><button class="btn btn-navy btn-lg" onclick="openModal()">Request a Quote →</button></div></div>
+</div>
+
+<div id="pg-industries" class="pg">
+  <div class="pg-hero"><div class="c pg-hero-in ctr"><span class="label" style="display:block;text-align:center;">Sector Expertise</span><h1 style="color:var(--white);">Industries We <em style="font-style:italic;color:var(--gold);">Power.</em></h1><div class="divider divider-c"></div><p style="color:rgba(255,255,255,.5);max-width:520px;margin:0 auto;">Our products and sourcing expertise are tailored to the specific regulatory, purity, and performance standards of each industry we serve.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="ind-grid">
+        <div class="ind-c fade-up delay-1"><div class="ind-em">🍽️</div><h3>Food & Beverage</h3><p>Food-grade ingredients compliant with EU 1333/2008, FDA 21 CFR, and FSSAI. Full traceability and HACCP-certified supply chains as standard.</p><div class="ind-tags"><span class="ind-tag">HACCP</span><span class="ind-tag">FDA 21 CFR</span><span class="ind-tag">EU Compliant</span><span class="ind-tag">Halal/Kosher</span></div></div>
+        <div class="ind-c fade-up delay-2"><div class="ind-em">💊</div><h3>Pharmaceuticals & Nutraceuticals</h3><p>USP/EP/BP grade excipients and active botanical ingredients from GMP-certified manufacturers. Full DMF documentation available.</p><div class="ind-tags"><span class="ind-tag">GMP</span><span class="ind-tag">USP/EP Grade</span><span class="ind-tag">DMF Available</span><span class="ind-tag">CoA per Batch</span></div></div>
+        <div class="ind-c fade-up delay-3"><div class="ind-em">💄</div><h3>Cosmetics & Personal Care</h3><p>REACH-compliant cosmetic-grade raw materials from ISO 22716 certified suppliers. Safety data sheets and IFRA compliance documentation provided.</p><div class="ind-tags"><span class="ind-tag">REACH</span><span class="ind-tag">ISO 22716</span><span class="ind-tag">IFRA Compliant</span><span class="ind-tag">SDS Available</span></div></div>
+        <div class="ind-c fade-up"><div class="ind-em">🌾</div><h3>Agriculture & Crop Science</h3><p>Bulk agricultural commodities sourced to international phytosanitary standards. Fumigation and phytosanitary certificates issued on every shipment.</p><div class="ind-tags"><span class="ind-tag">Phytosanitary</span><span class="ind-tag">IPPC Compliant</span><span class="ind-tag">Fumigation Cert</span><span class="ind-tag">Organic Options</span></div></div>
+        <div class="ind-c fade-up delay-1"><div class="ind-em">⚙️</div><h3>Industrial & Specialty Chemicals</h3><p>Bulk industrial chemicals with full REACH registration documentation and supply chain security audits for all classified substances.</p><div class="ind-tags"><span class="ind-tag">REACH Reg.</span><span class="ind-tag">GHS/SDS</span><span class="ind-tag">ISO 9001</span><span class="ind-tag">UN-Certified Pkg</span></div></div>
+        <div class="ind-c fade-up delay-2"><div class="ind-em">🐾</div><h3>Animal Nutrition & Feed</h3><p>High-purity feed-grade ingredients compliant with EU 767/2009 and AAFCO. Mycotoxin testing and salmonella screening as standard.</p><div class="ind-tags"><span class="ind-tag">EU 767/2009</span><span class="ind-tag">AAFCO</span><span class="ind-tag">Mycotoxin Tested</span><span class="ind-tag">Feed Grade</span></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="pg-products" class="pg">
+  <div class="prod-top"><div class="c"><span class="label">Product Catalogue</span><h1>Premium Products. <em style="font-style:italic;color:var(--gold);">Verified Quality.</em></h1><div class="divider" style="margin-top:18px;"></div><p style="max-width:500px;">Browse 800+ verified products. Every listing includes technical specifications, packaging options, and MOQ.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="filter-row"><button class="f-btn act" onclick="filterP('all',this)">All Products</button><button class="f-btn" onclick="filterP('agri',this)">Agri Commodities</button><button class="f-btn" onclick="filterP('chemicals',this)">Chemicals</button><button class="f-btn" onclick="filterP('extracts',this)">Natural Extracts</button><button class="f-btn" onclick="filterP('food',this)">Food Ingredients</button></div>
+      <div class="prod-grid" id="prod-grid"></div>
+    </div>
+  </section>
+</div>
+
+<div id="pg-quality" class="pg">
+  <div class="pg-hero"><div class="c pg-hero-in ctr"><span class="label" style="display:block;text-align:center;">Quality & Compliance</span><h1 style="color:var(--white);">Uncompromising Standards. <em style="font-style:italic;color:var(--gold);">Every Shipment.</em></h1><div class="divider divider-c"></div><p style="color:rgba(255,255,255,.5);max-width:560px;margin:0 auto;">Quality at NovaTrade Global is a company-wide culture enforced at every stage through documented processes and independent third-party verification.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="q-split">
+        <div>
+          <div class="sh fade-up"><span class="label">Quality System</span><h2>Multi-Stage Quality Assurance</h2><div class="divider"></div><p>Independent verification at every critical control point — we do not rely on supplier declarations alone.</p></div>
+          <div class="fade-up">
+            <div class="qc-step"><div class="qc-n">01</div><div><h3>Supplier Pre-Qualification Audit</h3><p>Every supplier passes our 47-point facility and compliance audit before any material is sourced. Covers GMP adherence, calibration records, and environmental compliance. Conducted annually.</p></div></div>
+            <div class="qc-step"><div class="qc-n">02</div><div><h3>In-Process Monitoring & Lot Sampling</h3><p>On-site QA representatives collect samples at defined production intervals, testing for moisture, particle size, colour, and pH before each lot is approved for packing.</p></div></div>
+            <div class="qc-step"><div class="qc-n">03</div><div><h3>Third-Party Laboratory Testing</h3><p>Every outgoing shipment tested by an accredited third-party lab (SGS, Eurofins, or Bureau Veritas). Panels are customised by product and destination market requirements.</p></div></div>
+            <div class="qc-step"><div class="qc-n">04</div><div><h3>Pre-Shipment Inspection & Container Survey</h3><p>An independent PSI verifies the final product against purchase specification before loading, confirming quantity, quality, packaging integrity, and marks & numbers.</p></div></div>
+            <div class="qc-step" style="border-bottom:none;"><div class="qc-n">05</div><div><h3>Non-Conformance Protocol</h3><p>In the event of a quality issue: written response within 24 hours, root cause investigation within 7 days, corrective action plan within 14 days. We stand behind every shipment.</p></div></div>
+          </div>
+        </div>
+        <div class="fade-up delay-2">
+          <div class="doc-sidebar">
+            <span class="label">Document Pack</span>
+            <h3 style="color:var(--white);margin-bottom:20px;font-size:1.05rem;">Every shipment includes:</h3>
+            <div class="doc-item">Certificate of Analysis (CoA)</div>
+            <div class="doc-item">Bill of Lading (B/L)</div>
+            <div class="doc-item">Phytosanitary Certificate</div>
+            <div class="doc-item">Certificate of Origin</div>
+            <div class="doc-item">PSI Report (SGS / Bureau Veritas)</div>
+            <div class="doc-item">Container Stuffing Photographs</div>
+            <div class="doc-item">MSDS / SDS (where applicable)</div>
+            <button class="btn btn-gold" style="width:100%;justify-content:center;margin-top:24px;" onclick="openModal()">Request Sample CoA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pad" style="background:var(--white);">
+    <div class="c">
+      <div class="sh ctr fade-up"><span class="label" style="display:block;text-align:center;">Certification Library</span><h2>The Standards We Uphold</h2><div class="divider divider-c"></div><p style="margin:0 auto;">Copies of all certificates available on request for any product in our catalogue.</p></div>
+      <div class="cert-grid">
+        <div class="cert-c fade-up delay-1"><div class="cert-seal">ISO</div><h3>ISO 9001:2015</h3><p>Quality management system certified to ISO 9001:2015, audited annually by an accredited certification body.</p></div>
+        <div class="cert-c fade-up delay-2"><div class="cert-seal">GMP</div><h3>Good Manufacturing Practice</h3><p>All processing and handling facilities operate under documented GMP protocols covering hygiene and personnel training.</p></div>
+        <div class="cert-c fade-up delay-3"><div class="cert-seal">REA</div><h3>REACH Compliance</h3><p>Full REACH registration and dossier management for all applicable chemical substances exported to the European Economic Area.</p></div>
+        <div class="cert-c fade-up"><div class="cert-seal">HAL</div><h3>Halal Certification</h3><p>Certified by internationally accredited Halal bodies. Full traceability to certified facilities where relevant.</p></div>
+        <div class="cert-c fade-up delay-1"><div class="cert-seal">KOS</div><h3>Kosher Certification</h3><p>Supervised by recognised Kashrut authorities. Certification letters and current validity status available on request.</p></div>
+        <div class="cert-c fade-up delay-2"><div class="cert-seal">ORG</div><h3>Organic Certification</h3><p>Certified under EU 848/2018 and USDA NOP. Transaction certificates available per shipment.</p></div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-band"><div class="c ctr"><h2>Secure Your Supply Chain — Get a Quote Today.</h2><p style="margin:12px auto 28px;max-width:450px;">Our compliance team will walk you through all relevant certification documentation for your target market.</p><button class="btn btn-navy btn-lg" onclick="openModal()">Get a Quote →</button></div></div>
+</div>
+
+<div id="pg-brochure" class="pg">
+  <div class="pg-hero" style="background:var(--navy-mid);"><div class="c pg-hero-in ctr"><span class="label" style="display:block;text-align:center;">Digital Resources</span><h1 style="color:var(--white);">Our Interactive <em style="font-style:italic;color:var(--gold);">E-Brochure</em></h1><div class="divider divider-c"></div><p style="color:rgba(255,255,255,.5);max-width:500px;margin:0 auto;">Browse our complete product range or download the high-resolution PDF catalogue for offline review by your procurement team.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="flipbook fade-up">
+        <div class="fb-bar"><div class="fb-dots"><div class="fb-dot" style="background:#ff5f56;"></div><div class="fb-dot" style="background:#febc2d;"></div><div class="fb-dot" style="background:#27c93f;"></div></div><span style="color:rgba(255,255,255,.45);font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.07em;">NovaTrade Global — Product Catalogue 2024–25 · Page <span id="fb-pn">1</span> of 12</span><span style="color:rgba(255,255,255,.28);font-size:.68rem;font-family:'DM Mono',monospace;">Interactive Preview</span></div>
+        <div class="fb-body" id="fb-body"></div>
+        <div class="fb-ctrl"><button class="fbbtn" onclick="fbFlip(-1)">←</button><span style="font-size:.78rem;color:var(--gray-400);letter-spacing:.06em;font-family:'DM Mono',monospace;">Page <span id="fb-c">1</span> of <span id="fb-t">12</span></span><button class="fbbtn" onclick="fbFlip(1)">→</button></div>
+      </div>
+      <div style="text-align:center;margin-top:40px;">
+        <div style="display:flex;gap:13px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-gold btn-lg" onclick="alert('Downloading catalogue PDF...')">⬇ Download Full Catalogue (PDF)</button>
+          <button class="btn btn-outline-gold btn-lg" onclick="go('contact')">Request Physical Copy</button>
+        </div>
+        <p style="margin-top:12px;font-size:.76rem;color:var(--gray-400);">High-resolution PDF · 48 pages · 12.4 MB · Updated October 2024</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="pg-downloads" class="pg">
+  <div class="prod-top"><div class="c"><span class="label">Buyer Portal</span><h1>Company Profile <em style="font-style:italic;color:var(--gold);">& Downloads</em></h1><div class="divider" style="margin-top:18px;"></div><p style="max-width:490px;">Everything your purchasing department needs — company profile, spec sheets, compliance overviews, and quality documents — in one place.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="dl-grid">
+        <div class="dl-c fade-up delay-1"><div class="dl-ic">📋</div><h3>Company Profile Deck</h3><p>Official presentation including company overview, capabilities, certifications, and key clients by sector.</p><div class="dl-meta"><span class="dl-tag">PDF</span><span class="dl-tag">28 Pages</span><span class="dl-tag">4.2 MB</span></div><button class="btn btn-gold btn-sm" onclick="alert('Downloading...')">⬇ Download</button></div>
+        <div class="dl-c fade-up delay-2"><div class="dl-ic">🧪</div><h3>Blank Specification Sheets</h3><p>Standard product specification templates. Complete and share with our trade desk to initiate sourcing.</p><div class="dl-meta"><span class="dl-tag">XLSX</span><span class="dl-tag">Editable</span><span class="dl-tag">0.8 MB</span></div><button class="btn btn-gold btn-sm" onclick="alert('Downloading...')">⬇ Download</button></div>
+        <div class="dl-c fade-up delay-3"><div class="dl-ic">📜</div><h3>Compliance Overview</h3><p>Summary of our certification status, regulatory framework adherence, and key compliance policies for vendor qualification.</p><div class="dl-meta"><span class="dl-tag">PDF</span><span class="dl-tag">12 Pages</span><span class="dl-tag">2.1 MB</span></div><button class="btn btn-gold btn-sm" onclick="alert('Downloading...')">⬇ Download</button></div>
+        <div class="dl-c fade-up"><div class="dl-ic">🚢</div><h3>Incoterms & Trade Guide</h3><p>Plain-language guide to Incoterms 2020 with worked examples for commonly traded routes and destinations.</p><div class="dl-meta"><span class="dl-tag">PDF</span><span class="dl-tag">8 Pages</span><span class="dl-tag">1.4 MB</span></div><button class="btn btn-gold btn-sm" onclick="alert('Downloading...')">⬇ Download</button></div>
+        <div class="dl-c fade-up delay-1"><div class="dl-ic">📦</div><h3>Packaging Options Catalogue</h3><p>Full visual catalogue of available packaging configurations — from 25kg sacks to IBC tanks — with technical dimensions and MOQs.</p><div class="dl-meta"><span class="dl-tag">PDF</span><span class="dl-tag">16 Pages</span><span class="dl-tag">5.6 MB</span></div><button class="btn btn-gold btn-sm" onclick="alert('Downloading...')">⬇ Download</button></div>
+        <div class="dl-c fade-up delay-2"><div class="dl-ic">🧾</div><h3>Sample RFQ Template</h3><p>Pre-formatted Request for Quotation template. Return to our trade desk for a formal quotation within 12 hours.</p><div class="dl-meta"><span class="dl-tag">DOCX</span><span class="dl-tag">Editable</span><span class="dl-tag">0.3 MB</span></div><button class="btn btn-gold btn-sm" onclick="alert('Downloading...')">⬇ Download</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="pg-faq" class="pg">
+  <div class="pg-hero"><div class="c pg-hero-in ctr"><span class="label" style="display:block;text-align:center;">Buyer Resources</span><h1 style="color:var(--white);">Trade with <em style="font-style:italic;color:var(--gold);">Confidence.</em></h1><div class="divider divider-c"></div><p style="color:rgba(255,255,255,.5);max-width:510px;margin:0 auto;">Essential trade tools, reference guides, and answers to the most common questions from our international buyers.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="sh fade-up"><span class="label">Trade Tools</span><h2>Incoterms 2020 Reference</h2><div class="divider"></div><p>The right Incoterm determines your cost, risk, and responsibility. The most commonly used terms in our trade:</p></div>
+      <div class="inco-grid fade-up">
+        <div class="inco-c"><div class="inco-code">FOB</div><div class="inco-name">Free On Board</div><div class="inco-desc">Seller delivers on board the vessel at named port. Risk transfers to buyer once on board. Buyer arranges freight & insurance.</div></div>
+        <div class="inco-c"><div class="inco-code">CIF</div><div class="inco-name">Cost, Insurance & Freight</div><div class="inco-desc">Seller pays cost and freight to destination port and procures marine insurance. Risk transfers when goods are on board.</div></div>
+        <div class="inco-c"><div class="inco-code">DAP</div><div class="inco-name">Delivered at Place</div><div class="inco-desc">Seller delivers at named destination, ready for unloading. Seller bears all costs to destination. Buyer handles import duties.</div></div>
+        <div class="inco-c"><div class="inco-code">EXW</div><div class="inco-name">Ex Works</div><div class="inco-desc">Minimum seller obligation. Goods available at seller's premises. Buyer bears all costs and risks from pickup onwards.</div></div>
+        <div class="inco-c"><div class="inco-code">CFR</div><div class="inco-name">Cost & Freight</div><div class="inco-desc">Seller pays cost and freight to destination port. Buyer arranges marine cargo insurance on their own account.</div></div>
+        <div class="inco-c"><div class="inco-code">DDP</div><div class="inco-name">Delivered Duty Paid</div><div class="inco-desc">Maximum seller obligation. All duties and taxes paid. Highest cost for seller but lowest risk for buyer at named destination.</div></div>
+      </div>
+      <div class="sh fade-up" style="margin-top:24px;"><span class="label">Shipping Reference</span><h2>Standard Container Dimensions</h2><div class="divider"></div></div>
+      <div class="dim-grid fade-up">
+        <div class="dim-c"><h3 style="margin-bottom:14px;">📦 20ft Standard Container (1 TEU)</h3><table class="dim-tbl"><tr><th>Dimension</th><th>Internal</th><th>Door Opening</th></tr><tr><td>Length</td><td>5.900 m</td><td>—</td></tr><tr><td>Width</td><td>2.352 m</td><td>2.340 m</td></tr><tr><td>Height</td><td>2.395 m</td><td>2.280 m</td></tr><tr><td>Volume</td><td>33.2 m³</td><td>—</td></tr><tr><td>Max Payload</td><td>28,200 kg</td><td>—</td></tr></table></div>
+        <div class="dim-c"><h3 style="margin-bottom:14px;">📦 40ft Standard Container (2 TEU)</h3><table class="dim-tbl"><tr><th>Dimension</th><th>Internal</th><th>Door Opening</th></tr><tr><td>Length</td><td>12.025 m</td><td>—</td></tr><tr><td>Width</td><td>2.352 m</td><td>2.340 m</td></tr><tr><td>Height</td><td>2.395 m</td><td>2.280 m</td></tr><tr><td>Volume</td><td>67.7 m³</td><td>—</td></tr><tr><td>Max Payload</td><td>26,700 kg</td><td>—</td></tr></table></div>
+      </div>
+      <div class="sh fade-up" style="margin-top:68px;"><span class="label">FAQ</span><h2>Frequently Asked Questions</h2><div class="divider"></div></div>
+      <div id="faq-acc" class="fade-up"></div>
+    </div>
+  </section>
+</div>
+
+<div id="pg-contact" class="pg">
+  <div class="pg-hero"><div class="c pg-hero-in ctr"><span class="label" style="display:block;text-align:center;">Get In Touch</span><h1 style="color:var(--white);">Submit Your <em style="font-style:italic;color:var(--gold);">Request for Quotation</em></h1><div class="divider divider-c"></div><p style="color:rgba(255,255,255,.5);max-width:510px;margin:0 auto;">Complete the Smart RFQ form and our trade desk will respond with a tailored sourcing proposal within 12 business hours.</p></div></div>
+  <section class="pad" style="background:var(--off-white);">
+    <div class="c">
+      <div class="rfq-wrap">
+        <div class="fade-up">
+          <div class="rfq-form">
+            <span class="label">Smart RFQ Form</span>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;margin-bottom:26px;font-weight:600;">Tell Us What You Need</h3>
+            <div class="frow2"><div class="fg"><label>Company Name *</label><input type="text" placeholder="Your company name"></div><div class="fg"><label>Your Name *</label><input type="text" placeholder="Your full name"></div></div>
+            <div class="frow2"><div class="fg"><label>Business Email *</label><input type="email" placeholder="purchasing@company.com"></div><div class="fg"><label>Phone / WhatsApp</label><input type="tel" placeholder="+1 (555) 000-0000"></div></div>
+            <div class="frow2"><div class="fg"><label>Country</label><input type="text" placeholder="Country of your company"></div><div class="fg"><label>Industry / Sector</label><select><option value="">Select your industry</option><option>Food & Beverage</option><option>Pharmaceuticals & Nutraceuticals</option><option>Cosmetics & Personal Care</option><option>Agriculture</option><option>Industrial Chemicals</option><option>Animal Nutrition</option><option>Other</option></select></div></div>
+            <div class="fg"><label>Product(s) Required *</label><input type="text" placeholder="e.g. Turmeric Powder, Citric Acid, Aloe Vera Extract"></div>
+            <div class="frow2"><div class="fg"><label>Quantity Required</label><input type="text" placeholder="e.g. 5 MT, 1 × 20ft FCL"></div><div class="fg"><label>Preferred Incoterm</label><select><option value="">Select Incoterm</option><option>FOB</option><option>CIF</option><option>DAP</option><option>CFR</option><option>EXW</option><option>DDP</option><option>Not Sure — Please Advise</option></select></div></div>
+            <div class="fg"><label>Target Destination Port</label><input type="text" placeholder="e.g. Port of Hamburg, Port of Los Angeles"></div>
+            <div class="fg"><label>Special Requirements / Notes</label><textarea placeholder="Specific purity grade, certifications needed, packaging preferences, delivery timeline..."></textarea></div>
+            <div class="fg"><label>Upload Specification Sheet (Optional)</label><div class="upload-box" onclick="alert('File upload functionality ready for backend integration.')"><div style="font-size:1.8rem;margin-bottom:8px;">📎</div><div style="font-size:.84rem;color:var(--gray-600);">Drop your spec sheet here or click to browse</div><div style="font-size:.74rem;color:var(--gray-400);margin-top:4px;">PDF, XLSX, DOCX · Max 10 MB</div></div></div>
+            <button class="btn btn-gold btn-lg" style="width:100%;justify-content:center;" onclick="alert('✅ RFQ submitted!\nOur trade desk will respond within 12 business hours.')">Submit RFQ — Response Within 12 Hours →</button>
+            <p style="text-align:center;font-size:.74rem;color:var(--gray-400);margin-top:10px;">🔒 Your information is confidential and will never be shared with third parties.</p>
+          </div>
+        </div>
+        <div class="contact-side fade-up delay-2">
+          <div class="rg-card"><div class="rg-num">12 Hrs</div><h3>Response Guarantee</h3><p>Every RFQ receives a tailored sourcing proposal — not an auto-reply — within 12 business hours.</p></div>
+          <div class="ca-card"><h3>📍 Global Offices</h3><div class="c-row"><span>🇮🇳</span><div><div style="font-weight:600;font-size:.85rem;">Head Office — India</div><div style="font-size:.8rem;color:var(--gray-600);">NovaTrade Tower, Trade District, Mumbai 400001</div></div></div><div class="c-row"><span>🇦🇪</span><div><div style="font-weight:600;font-size:.85rem;">Regional Office — UAE</div><div style="font-size:.8rem;color:var(--gray-600);">DMCC, Jumeirah Lakes Towers, Dubai</div></div></div><div class="c-row"><span>🇬🇧</span><div><div style="font-weight:600;font-size:.85rem;">Liaison Office — UK</div><div style="font-size:.8rem;color:var(--gray-600);">5 Canada Square, Canary Wharf, London E14</div></div></div></div>
+          <div class="ca-card"><h3>📬 Direct Contact</h3><div class="c-row"><span>📧</span><span style="font-size:.85rem;font-weight:500;">trade@novatradeglobal.com</span></div><div class="c-row"><span>📞</span><span style="font-size:.85rem;font-weight:500;">+91 22 4000 0000</span></div><div class="c-row"><span>💬</span><span style="font-size:.85rem;font-weight:500;">WhatsApp: +91 98765 43210</span></div></div>
+          <div class="ca-card"><h3>⏰ Working Hours</h3><div class="c-row"><span style="font-size:.84rem;color:var(--gray-600);">Mon – Fri: 09:00 – 19:00 IST</span></div><div class="c-row"><span style="font-size:.84rem;color:var(--gray-600);">Sat: 09:00 – 14:00 IST</span></div><div class="c-row"><span style="font-size:.82rem;color:var(--gray-400);">Emergency queries handled 24/7 via WhatsApp.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="c">
+    <div class="footer-top">
+      <div class="fb-brand">
+        <div class="logo" onclick="go('home')" style="margin-bottom:0;">
+          <div class="logo-mark"><svg viewBox="0 0 34 34" fill="none"><polygon points="17,1.5 32.5,9.5 32.5,24.5 17,32.5 1.5,24.5 1.5,9.5" fill="none" stroke="#c9a84c" stroke-width="1.4"/><circle cx="17" cy="17" r="3.2" fill="#c9a84c"/></svg></div>
+          <div><div class="logo-name">Nova<em>Trade</em></div><div class="logo-sub">Global Exports</div></div>
+        </div>
+        <p>Your reliable global partner for premium, compliant commodity and ingredient sourcing. Trusted by 500+ buyers across 42 countries since 2008.</p>
+        <div class="soc-row"><div class="soc-b">in</div><div class="soc-b">tw</div><div class="soc-b">wa</div><div class="soc-b">yt</div></div>
+      </div>
+      <div class="fc"><h4>Company</h4><ul><li><a href="#" onclick="go('about');return false;">About Us</a></li><li><a href="#" onclick="go('csr');return false;">CSR & Sustainability</a></li><li><a href="#" onclick="go('downloads');return false;">Company Profile</a></li><li><a href="#">Careers</a></li><li><a href="#">News</a></li></ul></div>
+      <div class="fc"><h4>Products</h4><ul><li><a href="#" onclick="go('products');return false;">Product Catalogue</a></li><li><a href="#" onclick="go('industries');return false;">Industries Served</a></li><li><a href="#" onclick="go('process');return false;">Our Process</a></li><li><a href="#" onclick="go('quality');return false;">Quality & Compliance</a></li><li><a href="#" onclick="go('brochure');return false;">E-Brochure</a></li></ul></div>
+      <div class="fc"><h4>Buyers</h4><ul><li><a href="#" onclick="go('faq');return false;">FAQ</a></li><li><a href="#" onclick="go('faq');return false;">Incoterms Guide</a></li><li><a href="#" onclick="go('downloads');return false;">Downloads</a></li><li><a href="#" onclick="go('contact');return false;">Submit RFQ</a></li><li><a href="#">Track Shipment</a></li></ul></div>
+    </div>
+    <div class="footer-bot">
+      <p>© 2025 NovaTrade Global Pvt. Ltd. All rights reserved.</p>
+      <div class="chips"><span class="chip">ISO 9001</span><span class="chip">GMP</span><span class="chip">REACH</span><span class="chip">Halal</span></div>
+      <p style="color:rgba(255,255,255,.22);font-size:.7rem;">Privacy Policy · Terms of Trade</p>
+    </div>
+  </div>
+</footer>
+
+<div class="wa-float" title="Chat on WhatsApp" onclick="alert('Opening WhatsApp...')">💬</div>
+<div class="mob-bar" id="mob-bar">
+  <button class="btn btn-gold" onclick="openModal()">Get Quote</button>
+  <div class="mob-wa" onclick="alert('Opening WhatsApp...')">💬</div>
+</div>
+
+<div class="modal-ov" id="modal" onclick="handleOv(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <span class="label">Quick Quote Request</span>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;margin-bottom:24px;font-weight:600;">Get a Tailored Quote</h3>
+    <div class="fg"><label>Company Name *</label><input type="text" placeholder="Your company"></div>
+    <div class="fg"><label>Business Email *</label><input type="email" placeholder="you@company.com"></div>
+    <div class="fg"><label>Product(s) Required *</label><input type="text" placeholder="e.g. Turmeric Powder, Citric Acid"></div>
+    <div class="frow2"><div class="fg"><label>Quantity</label><input type="text" placeholder="e.g. 5 MT"></div><div class="fg"><label>Destination Country</label><input type="text" placeholder="e.g. Germany"></div></div>
+    <div class="fg"><label>Notes</label><textarea placeholder="Purity requirements, certifications needed, timeline..." style="min-height:74px;"></textarea></div>
+    <button class="btn btn-gold btn-lg" style="width:100%;justify-content:center;" onclick="alert('✅ Quote request submitted!\nOur trade desk will respond within 12 business hours.');closeModal();">Send Quote Request →</button>
+    <p style="text-align:center;font-size:.73rem;color:var(--gray-400);margin-top:10px;">Response within 12 business hours. 🔒 Confidential.</p>
+  </div>
+</div>
+
+<script>
+/* ── PAGE NAV ─────────────────────────────────── */
+const pages=['home','about','csr','process','industries','products','quality','brochure','downloads','faq','contact'];
+
+function go(id){
+  // Hide all pages
+  pages.forEach(p=>{
+    const el=document.getElementById('pg-'+p);
+    if(el)el.classList.remove('on');
+  });
+  // Show target
+  const el=document.getElementById('pg-'+id);
+  if(el){el.classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
+  // Update nav active state
+  pages.forEach(p=>{
+    const navEl=document.getElementById('nav-'+p);
+    if(navEl)navEl.classList.toggle('active',p===id);
+  });
+  // Page-specific builds
+  if(id==='products')buildProds();
+  if(id==='brochure')buildFB();
+  if(id==='faq')buildFAQ();
+  // Close mobile menu
+  const mn=document.getElementById('mob-nav');
+  if(mn.style.display==='flex')mn.style.display='none';
+  // Trigger scroll animations
+  setTimeout(initFU,120);
+}
+
+/* ── MOBILE MENU ───────────────────────────────── */
+function toggleMob(){
+  const m=document.getElementById('mob-nav');
+  m.style.display=m.style.display==='flex'?'none':'flex';
+}
+
+/* ── LANGUAGE TOGGLE ───────────────────────────── */
+const langs=['🌐 EN','🌐 ES','🌐 AR','🌐 FR','🌐 ZH'];
+let li=0;
+function cycleLang(){
+  li=(li+1)%langs.length;
+  document.querySelectorAll('.lang-btn').forEach(e=>e.textContent=langs[li]);
+}
+
+/* ── MODAL ─────────────────────────────────────── */
+function openModal(){document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';}
+function handleOv(e){if(e.target===document.getElementById('modal'))closeModal();}
+
+/* ── SCROLL ANIMATIONS ─────────────────────────── */
+let fuObs;
+function initFU(){
+  if(fuObs)fuObs.disconnect();
+  fuObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('visible');fuObs.unobserve(e.target);}
+    });
+  },{threshold:0.07});
+  document.querySelectorAll('.pg.on .fade-up').forEach(el=>fuObs.observe(el));
+}
+
+/* ── PRODUCTS ──────────────────────────────────── */
+const prods=[
+  {name:'Turmeric Powder',cat:'agri',emoji:'🌿',badge:'Organic',purity:'≥3.5% Curcumin',moq:'500 kg',pkg:'25kg bags / 500kg sacks',desc:'Premium Indian origin, high curcumin content. Food & pharma grade.'},
+  {name:'Citric Acid Anhydrous',cat:'food',emoji:'⚗️',badge:'Food Grade',purity:'≥99.5%',moq:'1 MT',pkg:'25kg bags, 1000kg BigBag',desc:'BP/FCC/E330 grade for food, pharma, and industrial applications.'},
+  {name:'Aloe Vera Extract 200X',cat:'extracts',emoji:'🌱',badge:'Kosher',purity:'200:1 Ratio',moq:'25 kg',pkg:'1kg, 5kg, 25kg drums',desc:'Spray-dried, HPLC verified. Ideal for cosmetics and nutraceuticals.'},
+  {name:'Castor Oil (Refined)',cat:'agri',emoji:'🫙',badge:'Export Grade',purity:'≥99% Purity',moq:'1 MT',pkg:'IBC Tanks, 200L drums',desc:'Solvent-extracted and refined. Food, pharma & industrial grade.'},
+  {name:'Sodium Bicarbonate',cat:'chemicals',emoji:'🧪',badge:'FCC Grade',purity:'≥99.0%',moq:'2 MT',pkg:'25kg bags, 1MT bigbag',desc:'Food and pharmaceutical grade. Low heavy metal profile.'},
+  {name:'Guar Gum Powder',cat:'food',emoji:'🌾',badge:'Halal',purity:'≥80% Galactomannan',moq:'500 kg',pkg:'25kg bags, 500kg sacks',desc:'Rajasthan origin. E412 grade. Oil, food & textile applications.'},
+  {name:'Ashwagandha Root Extract',cat:'extracts',emoji:'🌿',badge:'Organic',purity:'5% Withanolides',moq:'10 kg',pkg:'1kg, 5kg, 25kg drums',desc:'Standardized adaptogen extract, HPLC tested. Nutraceutical grade.'},
+  {name:'Zinc Sulphate Monohydrate',cat:'chemicals',emoji:'⚗️',badge:'Feed Grade',purity:'≥35.5% Zn',moq:'1 MT',pkg:'25kg bags, 1MT bigbag',desc:'Animal feed, agricultural fertilisers & industrial applications.'},
+  {name:'Sesame Seeds (Hulled)',cat:'agri',emoji:'🌰',badge:'Export Grade',purity:'≥99.95% purity',moq:'1 MT',pkg:'25kg bags, 50kg bags',desc:'Ethiopian / Indian origin. Microbiologically tested. Food grade.'},
+];
+let curCat='all';
+function buildProds(){
+  const g=document.getElementById('prod-grid');
+  if(!g)return;
+  const list=curCat==='all'?prods:prods.filter(p=>p.cat===curCat);
+  g.innerHTML=list.map(p=>`
+    <div class="prod-c">
+      <div class="prod-img">${p.emoji}<span class="prod-badge">${p.badge}</span></div>
+      <div class="prod-body">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="prod-specs">
+          <div class="sp-r"><span class="sp-k">Purity / Grade</span><span class="sp-v">${p.purity}</span></div>
+          <div class="sp-r"><span class="sp-k">Min. Order Qty</span><span class="sp-v">${p.moq}</span></div>
+          <div class="sp-r"><span class="sp-k">Packaging</span><span class="sp-v">${p.pkg}</span></div>
+        </div>
+        <button class="btn btn-gold btn-sm" style="width:100%;justify-content:center;" onclick="openModal()">Request Pricing →</button>
+      </div>
+    </div>
+  `).join('');
+}
+function filterP(cat,btn){
+  curCat=cat;
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('act'));
+  btn.classList.add('act');
+  buildProds();
+}
+
+/* ── FLIPBOOK ──────────────────────────────────── */
+const fbPages=[
+  {cover:true,title:'NovaTrade Global',sub:'Product Catalogue 2024–25',emoji:'🌐'},
+  {title:'Company Overview',body:'Established 2008. 42 countries served. 800+ products. 320+ approved suppliers. Your trusted global sourcing partner.'},
+  {title:'Agri Commodities',body:'Spices, grains, oilseeds, pulses, and dried fruits from certified farms across India, Ethiopia, and Southeast Asia.'},
+  {title:'Industrial Chemicals',body:'REACH-registered specialty and bulk chemicals for industrial, agricultural, and pharmaceutical applications.'},
+  {title:'Natural Extracts',body:'Standardized botanical extracts, essential oils, and herbal powders — all HPLC verified with full CoA.'},
+  {title:'Food Ingredients',body:'Starches, hydrocolloids, emulsifiers, functional additives, and specialty ingredients for F&B manufacturers.'},
+  {title:'Quality Certifications',body:'ISO 9001:2015 · GMP · REACH · Halal · Kosher · Organic · HACCP. Full documentation provided per shipment.'},
+  {title:'OEM Packaging',body:'Custom private label and white-label packaging. All formats from 1kg retail to 1MT big bags and IBC tanks.'},
+  {title:'Logistics Capabilities',body:'FCL, LCL, and bulk shipments. FOB, CIF, DAP, DDP. 15,000+ MT monthly export capacity. Real-time tracking.'},
+  {title:'Industries We Serve',body:'Food & Beverage · Pharma & Nutra · Cosmetics · Agriculture · Industrial · Animal Nutrition.'},
+  {title:'CSR & Sustainability',body:'Ethical sourcing, fair trade, zero child labour, eco-friendly packaging, and carbon-conscious logistics.'},
+  {title:'Contact & RFQ',body:'trade@novatradeglobal.com | +91 22 4000 0000\nMumbai · Dubai · London\n12-hour response guarantee.'},
+];
+let fbCur=0;
+function buildFB(){
+  const body=document.getElementById('fb-body');
+  if(!body)return;
+  const L=fbPages[fbCur],R=fbPages[fbCur+1];
+  body.innerHTML='';
+  if(L){
+    const d=document.createElement('div');
+    d.className='fb-pg'+(L.cover?' cover':'');
+    if(L.cover){
+      d.innerHTML=`<div style="font-size:3rem;margin-bottom:16px;">${L.emoji}</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;color:var(--white);margin-bottom:6px;">${L.title}</div>
+        <div style="font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.14em;color:var(--gold);">${L.sub}</div>`;
+    } else {
+      d.innerHTML=`<span style="font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;margin-bottom:13px;"><span style="width:22px;height:1.5px;background:var(--gold);display:block;"></span>${L.title}</span>
+        <p style="font-size:.87rem;color:var(--gray-600);line-height:1.8;">${L.body}</p>`;
+    }
+    body.appendChild(d);
+  }
+  if(R){
+    const d=document.createElement('div');
+    d.className='fb-pg';
+    d.innerHTML=`<span style="font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;margin-bottom:13px;"><span style="width:22px;height:1.5px;background:var(--gold);display:block;"></span>${R.title}</span>
+      <p style="font-size:.87rem;color:var(--gray-600);line-height:1.8;">${R.body}</p>`;
+    body.appendChild(d);
+  }
+  document.getElementById('fb-pn').textContent=fbCur+1;
+  document.getElementById('fb-c').textContent=fbCur+1;
+  document.getElementById('fb-t').textContent=fbPages.length;
+}
+function fbFlip(d){
+  const np=fbCur+(d*2);
+  if(np>=0&&np<fbPages.length){fbCur=np;buildFB();}
+}
+
+/* ── FAQ ───────────────────────────────────────── */
+const faqs=[
+  {q:'What are your payment terms?',a:'We accept Telegraphic Transfer (T/T), Letters of Credit (L/C at sight or usance), and Documents against Payment (D/P). For new buyers, 30% advance with the balance against Bill of Lading copy is our standard starting point. Payment terms are negotiable based on order volume and relationship history.'},
+  {q:'What is your sample policy?',a:'We provide samples (up to 500g for most products) at no charge. The buyer is responsible for courier costs. For large or heavy samples, we may charge a nominal fee refundable against the first order. Dispatch is typically within 3–5 business days of request confirmation.'},
+  {q:'What are your typical lead times?',a:'Lead times vary by product and quantity. For products in stock, shipment-ready time is 7–14 days after order confirmation and payment receipt. For bulk or made-to-order quantities, lead times are typically 21–35 days. We confirm the exact lead time in your quotation.'},
+  {q:'Do you provide Certificates of Analysis (CoA)?',a:'Yes. A full CoA from an accredited third-party laboratory is provided for every batch. The CoA is issued against the specific lot being shipped and is available before shipment for buyer approval.'},
+  {q:'Can you accommodate private label / OEM packaging?',a:'Yes, we offer a complete OEM and private label packaging service. This includes custom printed bags, boxes, jars, and sachets. MOQs for OEM packaging typically start at 500kg. Lead time for custom artwork is 5–7 days; production lead time for packaged goods is 14–21 days after artwork approval.'},
+  {q:'Which countries do you export to?',a:'We currently export to 42 countries across Europe, North America, GCC and MENA, Asia Pacific, and Sub-Saharan Africa. We handle all export documentation, customs clearance at origin, and arrange freight to any major port worldwide.'},
+  {q:'What certifications do you hold?',a:'Our quality management system is certified to ISO 9001:2015. Suppliers hold GMP, HACCP, Halal, Kosher, and Organic certifications as applicable. We also maintain full REACH registration for chemical exports to the EU. Copies of all certificates are available on request.'},
+  {q:'Can I visit your facilities?',a:'We welcome buyer due diligence visits. Please contact our trade desk at least 2 weeks in advance. We can organise access to our logistics hub and representative processing facilities in India.'},
+];
+function buildFAQ(){
+  const acc=document.getElementById('faq-acc');
+  if(!acc||acc.children.length>0)return;
+  acc.innerHTML=faqs.map((f,i)=>`
+    <div class="faq-item" id="fi${i}">
+      <div class="faq-q" onclick="toggleFAQ(${i})">${f.q}<button class="faq-tog">+</button></div>
+      <div class="faq-a">${f.a}</div>
+    </div>
+  `).join('');
+}
+function toggleFAQ(i){
+  const it=document.getElementById('fi'+i);
+  const was=it.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(x=>x.classList.remove('open'));
+  if(!was)it.classList.add('open');
+}
+
+/* ── INIT ──────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded',()=>{
+  buildProds();
+  initFU();
+});
+</script>
+</body>
+</html>
